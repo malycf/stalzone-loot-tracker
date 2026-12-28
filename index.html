@@ -91,7 +91,7 @@ border:1px solid #51564d!important;box-shadow:0 18px 48px #000b!important}
 <main class="wrap">
  <section class="hero">
   <div class="hero-main"><div class="eyebrow">STREFA OKAZJI / RAPORT Z TERENU</div><h2>Nie trać czasu na grind.<br><em>Poluj na darmowe fanty.</em></h2><p>Kody, konkursy, Twitch Drops, akcje twórców i inne krótkie okazje dla graczy STALZONE. Liczą się konkretne nagrody i sprawdzone źródła.</p></div>
-  <div class="hero-side"><div><div class="stat-label">AKTYWNE WPISY W TABLICY</div><div class="stat" id="activeCount">—</div><div class="small">Liczba pozycji nieoznaczonych jako wygasłe</div></div><div><div class="stat-label">OSTATNIA AKTUALIZACJA</div><div style="font-weight:700;margin-top:7px" id="updated">—</div><div class="small">Data lokalna przeglądarki</div></div></div>
+  <div class="hero-side"><div><div class="stat-label">AKTYWNE WPISY W TABLICY</div><div class="stat" id="activeCount">—</div><div class="small">Liczba aktywnych, potwierdzonych wpisów</div></div><div><div class="stat-label">OSTATNIA AKTUALIZACJA</div><div style="font-weight:700;margin-top:7px" id="updated">—</div><div class="small">Data lokalna przeglądarki</div></div></div>
  </section>
 
  <section class="crate-section" id="crateHub">
@@ -104,19 +104,22 @@ border:1px solid #51564d!important;box-shadow:0 18px 48px #000b!important}
  </section>
  <section class="guide-page" id="guidePage" hidden aria-live="polite"></section>
 
- <div class="section-head"><div><div class="eyebrow">FIELD INTEL // DROPS & REWARDS</div><h3>Tablica okazji</h3></div><p>Filtruj, sprawdzaj wymagania i przechodź do źródła.</p></div>
+ <div class="section-head"><div><div class="eyebrow">FIELD INTEL // DROPS & REWARDS</div><h3>Tablica okazji</h3></div><p>Każdy wpis ma termin, warunki i źródło pierwotne.</p></div>
  <div class="toolbar">
   <input id="search" type="search" placeholder="Szukaj nagrody, kodu, twórcy…">
-  <select id="category"><option value="all">Wszystkie typy</option><option value="Kod">Kody</option><option value="Giveaway">Giveaway</option><option value="Twitch Drops">Twitch Drops</option><option value="Konkurs">Konkursy</option><option value="Promocja">Promocje</option><option value="Twórca">Akcje twórców</option></select>
+  <select id="category"><option value="all">Wszystkie typy</option><option value="Kod">Kody</option><option value="Giveaway">Giveaway</option><option value="Twitch Drops">Twitch Drops</option><option value="Konkurs">Konkursy</option><option value="Promocja">Promocje</option><option value="Wydarzenie">Wydarzenia</option></select>
   <select id="status"><option value="all">Wszystkie statusy</option><option value="Potwierdzone">Potwierdzone</option><option value="Niepewne">Niepewne</option><option value="Wygasłe">Wygasłe</option></select>
  </div>
  <section class="cards" id="cards" aria-live="polite"></section>
- <div class="notice"><b>UWAGA, STALKERZE:</b> Tablica zawiera okazje sprawdzone w dostępnych źródłach. Kampanie i kody mogą wygasać lub zmieniać warunki — przed udziałem sprawdź źródło. Automatyczny import raportów jest jeszcze w przygotowaniu.</div>
+ <div class="notice"><b>UWAGA, STALKERZE:</b> STANDARD WERYFIKACJI: publikujemy jako aktywne wyłącznie wpisy z datami i źródłem pierwotnym (komunikat EXBO / STALZONE). Daty podajemy dokładnie w strefie wskazanej przez organizatora (UTC lub czas serwera). Po terminie wpis znika z aktywnej tablicy — nie przedłużamy go na podstawie starych poradników. Ostatnia kontrola tej listy: 28.12.2026. Przed odebraniem nagrody sprawdź komunikat źródłowy, bo organizator może zmienić warunki.</div>
 </main>
 <footer class="wrap footer"><span><b>STALZONE // LOOT TRACKER</b> — COMMUNITY INTEL BOARD</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH EXBO</span></footer>
 <script>
 const opportunities = [
- {title:"Winter 2027 — Twitch Drops, tydzień 3",type:"Twitch Drops",status:"Potwierdzone",reward:"5 nagród Twitch Shards: pojemniki odblokowywane po 3, 6, 9, 12 i 15 godzinach oglądania. Każdy pojemnik zawiera 800 Twitch Fragments do wymiany u Handlarza.",requirements:"Połącz konto Twitch z kontem EXBO. Oglądaj transmisje STALZONE z etykietą Drops Enabled na kanałach objętych kampanią. Odbierz każdą nagrodę w Twitch Drops Inventory, a następnie porozmawiaj z Kurierem w bezpiecznej strefie (nie na Bagnach).",deadline:"Do 30 grudnia 2026, 12:59 UTC",code:"",source:"https://ttvdrops.org/twitch/campaigns/cb35feb6-7cdc-4ca2-a147-81b4cfeb64c8"}
+ {title:"Kod świąteczny — SZ-CHRISTMAS-2026",type:"Kod",status:"Potwierdzone",reward:"Świąteczny kod promocyjny od zespołu EXBO. Nagrody: szczegóły w oficjalnym komunikacie.",requirements:"Wpisz kod na koncie STALZONE. Jednorazowa aktywacja na konto.",deadline:"Do 7 stycznia 2027, 20:59 UTC",code:"SZ-CHRISTMAS-2026",source:"https://t.me/s/stalzone_eng",checked:"28.12.2026",basis:"Oficjalny kanał STALZONE | ENG"},
+ {title:"Christmas Chaos — świąteczne wyzwania",type:"Wydarzenie",status:"Potwierdzone",reward:"Nagrody za wyzwania w Events Hub: świąteczne potrawy do dekoracji kryjówki, punkty Season Pass, Season Crates i prezenty.",requirements:"Wykonuj świąteczne wyzwania w Events Hub: walcz z NPC i mutantami oraz badaj Proto-Discharges. Sprawdź cele bezpośrednio w grze.",deadline:"17 grudnia 2026, 08:00 UTC – 1 stycznia 2027, 08:00 UTC",code:"",source:"https://t.me/s/stalzone_eng",checked:"28.12.2026",basis:"Oficjalny kanał STALZONE | ENG"},
+ {title:"X-Mas Tree — dekorowanie i nagrody",type:"Wydarzenie",status:"Potwierdzone",reward:"Rozwijanie świątecznego drzewka, nagrody za ligi oraz prezenty zdobywane różnymi aktywnościami.",requirements:"Zdobywaj prezenty, dekoruj drzewko i realizuj cele wydarzenia. Rankingi Platinum i Ice mają osobny, wcześniejszy termin zakończenia.",deadline:"Wydarzenie do 13 stycznia 2027; rankingi Platinum i Ice do 30 grudnia 2026, 23:59 czasu serwera",code:"",source:"https://store.steampowered.com/news/app/1818450/view/719049336226320024",checked:"28.12.2026",basis:"Oficjalne Patch Notes [09.12.26] na Steam"},
+ {title:"Gift Zone — sklep świąteczny",type:"Promocja",status:"Potwierdzone",reward:"Wymiana specjalnej waluty Wrappers na kosmetyki, materiały eksploatacyjne i rzadkie przedmioty.",requirements:"Zdobądź Wrappers w wydarzeniu i wymień je w Gift Zone. Niewykorzystana waluta zostanie przeliczona na walutę sezonową po zamknięciu sklepu.",deadline:"Sklep czynny do 28 stycznia 2027",code:"",source:"https://store.steampowered.com/news/app/1818450/view/719049336226320024",checked:"28.12.2026",basis:"Oficjalne Patch Notes [09.12.26] na Steam"}
 ];
 const $ = id => document.getElementById(id);
 
@@ -142,9 +145,9 @@ document.querySelectorAll("[data-guide]").forEach(b=>b.addEventListener("click",
 function render(){
  const q=$("search").value.trim().toLowerCase(), cat=$("category").value, stat=$("status").value;
  const filtered=opportunities.filter(x=>(cat==="all"||x.type===cat)&&(stat==="all"||x.status===stat)&&[x.title,x.reward,x.requirements,x.code,x.type].join(" ").toLowerCase().includes(q));
- $("activeCount").textContent=opportunities.filter(x=>x.status!=="Wygasłe").length;
+ $("activeCount").textContent=opportunities.filter(x=>x.status==="Potwierdzone").length;
  $("updated").textContent=new Date().toLocaleDateString("pl-PL",{year:"numeric",month:"short",day:"numeric"});
- $("cards").innerHTML=filtered.length?filtered.map(x=>`<article class="loot-card"><div class="card-top"><span class="tag">${escapeHtml(x.type)}</span><span class="status ${x.status==="Potwierdzone"?"confirmed":x.status==="Wygasłe"?"expired":"uncertain"}">${escapeHtml(x.status)}</span></div><h4>${escapeHtml(x.title)}</h4><p>${escapeHtml(x.reward)}</p><div class="meta"><div>WYMAGANIA<b>${escapeHtml(x.requirements)}</b></div><div>TERMIN / CZAS<b>${escapeHtml(x.deadline)}</b></div></div><div class="card-actions"><span class="code">${escapeHtml(x.code||"")}</span>${x.source&&x.source!=="#" ? `<a class="link" href="${escapeAttr(x.source)}" target="_blank" rel="noopener">ŹRÓDŁO ↗</a>`:"<span class='small'>Brak zweryfikowanego źródła</span>"}</div></article>`).join(""):`<div class="empty">Brak wpisów pasujących do filtrów. Spróbuj zmienić kryteria.</div>`;
+ $("cards").innerHTML=filtered.length?filtered.map(x=>`<article class="loot-card"><div class="card-top"><span class="tag">${escapeHtml(x.type)}</span><span class="status ${x.status==="Potwierdzone"?"confirmed":x.status==="Wygasłe"?"expired":"uncertain"}">${escapeHtml(x.status)}</span></div><h4>${escapeHtml(x.title)}</h4><p>${escapeHtml(x.reward)}</p><div class="meta"><div>WYMAGANIA<b>${escapeHtml(x.requirements)}</b></div><div>TERMIN / CZAS<b>${escapeHtml(x.deadline)}</b></div><div>WERYFIKACJA<b>${escapeHtml(x.checked||"Brak daty")}</b></div></div><div class="card-actions"><span class="code">${escapeHtml(x.code||"")}</span><span class="small">${escapeHtml(x.basis||"Źródło")}</span>${x.source&&x.source!=="#" ? `<a class="link" href="${escapeAttr(x.source)}" target="_blank" rel="noopener">ŹRÓDŁO ↗</a>`:"<span class='small'>Brak zweryfikowanego źródła</span>"}</div></article>`).join(""):`<div class="empty">Brak wpisów pasujących do filtrów. Spróbuj zmienić kryteria.</div>`;
 }
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function escapeAttr(s){return escapeHtml(s);}
