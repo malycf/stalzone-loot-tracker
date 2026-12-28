@@ -66,6 +66,21 @@ border:1px solid #51564d!important;box-shadow:0 18px 48px #000b!important}
 .notice{background:#211e17!important;border-left-color:#c49a5c!important}
 @media(max-width:760px){.hero-main{min-height:290px!important;background-position:56% center!important}}
 
+
+/* INTERACTIVE FIELD CRATES */
+.crate-section{margin:30px 0 26px}.crate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.crate-tile{appearance:none;text-align:left;padding:0;overflow:hidden;cursor:pointer;color:var(--text);background:#171d19;border:1px solid #50594f;border-radius:4px;box-shadow:0 12px 32px #0008;transition:transform .2s,border-color .2s}
+.crate-tile:hover,.crate-tile:focus-visible{transform:translateY(-4px);border-color:#c7b17e;outline:none}
+.crate-art{height:180px;background:#0b0e0c;overflow:hidden}.crate-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.crate-tile:hover img{transform:scale(1.045)}
+.crate-copy{padding:14px 15px 16px}.crate-copy .eyebrow{font-size:10px}.crate-copy h4{margin:7px 0 5px;font-size:17px}.crate-copy p{margin:0;color:#aeb7ad;font-size:12px}.crate-open{display:inline-block;margin-top:12px;color:#d7c28f;font:700 11px ui-monospace,monospace;letter-spacing:.08em}
+.guide-page{margin:28px 0 32px;padding:clamp(18px,4vw,32px);background:linear-gradient(145deg,#202722,#111713);border:1px solid #596254;box-shadow:0 18px 48px #0009}
+.guide-back{appearance:none;border:1px solid #827354;background:#171b17;color:#dfcca0;padding:9px 12px;cursor:pointer;font:700 11px ui-monospace,monospace;letter-spacing:.08em}
+.guide-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.8fr);gap:22px;align-items:start;margin-top:20px}
+.guide-layout img{width:100%;max-height:330px;object-fit:contain;background:#0b0d0b;border:1px solid #414a40}
+.guide-page h2{font-size:clamp(25px,4vw,36px);margin:9px 0}.guide-page p,.guide-page li{color:#c0c8bd;font-size:14px}.guide-page h3{font-size:14px;color:#d9c79d;letter-spacing:.1em;text-transform:uppercase;margin:22px 0 8px}.guide-note{padding:12px 14px;background:#292419;border-left:3px solid #c49a5c;color:#d5cbb5;font-size:12px;margin-top:16px}.guide-source{color:#e0ca91;text-decoration:none;border-bottom:1px solid #8d7953}
+@media(max-width:800px){.crate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-layout{grid-template-columns:1fr}}
+@media(max-width:520px){.crate-grid{grid-template-columns:1fr}.crate-art{height:200px}}
+
 </style>
 </head>
 <body>
@@ -78,7 +93,18 @@ border:1px solid #51564d!important;box-shadow:0 18px 48px #000b!important}
   <div class="hero-main"><div class="eyebrow">STREFA OKAZJI / RAPORT Z TERENU</div><h2>Nie trać czasu na grind.<br><em>Poluj na darmowe fanty.</em></h2><p>Kody, konkursy, Twitch Drops, akcje twórców i inne krótkie okazje dla graczy STALZONE. Liczą się konkretne nagrody i sprawdzone źródła.</p></div>
   <div class="hero-side"><div><div class="stat-label">AKTYWNE WPISY W TABLICY</div><div class="stat" id="activeCount">—</div><div class="small">Liczba pozycji nieoznaczonych jako wygasłe</div></div><div><div class="stat-label">OSTATNIA AKTUALIZACJA</div><div style="font-weight:700;margin-top:7px" id="updated">—</div><div class="small">Data lokalna przeglądarki</div></div></div>
  </section>
- <div class="section-head"><div><div class="eyebrow">PIXEL INTEL // DROPS & REWARDS</div><h3>Tablica okazji</h3></div><p>Filtruj, sprawdzaj wymagania i przechodź do źródła.</p></div>
+
+ <section class="crate-section" id="crateHub">
+  <div class="section-head"><div><div class="eyebrow">STASH // EVENT ARCHIVE</div><h3>Skrzynie i łupy ze Strefy</h3></div><p>Wybierz skrzynię, aby otworzyć poradnik.</p></div>
+  <div class="crate-grid">
+   <button class="crate-tile" data-guide="perun" type="button"><div class="crate-art"><img src="https://clan.fastly.steamstatic.com/images/41581512/4fe0e597d7da75fe527f66f5cb1213d5c97cedbf.png" alt="Skrzynia Grace of Perun"></div><div class="crate-copy"><div class="eyebrow">BATTLE PASS</div><h4>Grace of Perun</h4><p>Skrzynia sezonowa z charakterystycznymi czerwonymi pasami.</p><span class="crate-open">OTWÓRZ PORADNIK →</span></div></button>
+   <button class="crate-tile" data-guide="tactical" type="button"><div class="crate-art"><img src="https://clan.akamai.steamstatic.com/images/41581512/53023c64e0de2bd1b767510632ca2fd7f1afee51.png" alt="Skrzynia Tactical Reserve"></div><div class="crate-copy"><div class="eyebrow">ZAOPATRZENIE</div><h4>Tactical Reserve</h4><p>Wojskowa skrzynia z losowym wyposażeniem.</p><span class="crate-open">OTWÓRZ PORADNIK →</span></div></button>
+   <button class="crate-tile" data-guide="holiday" type="button"><div class="crate-art"><img src="https://pbs.twimg.com/media/GgH3sr8XEAAb07t.jpg" alt="Zestaw świątecznych skrzyń promocyjnych STALZONE"></div><div class="crate-copy"><div class="eyebrow">EVENT / SEZON</div><h4>Świąteczne skrzynie</h4><p>Prezenty, sezonowe pojemniki i łupy z zimowych wydarzeń.</p><span class="crate-open">OTWÓRZ PORADNIK →</span></div></button>
+  </div>
+ </section>
+ <section class="guide-page" id="guidePage" hidden aria-live="polite"></section>
+
+ <div class="section-head"><div><div class="eyebrow">FIELD INTEL // DROPS & REWARDS</div><h3>Tablica okazji</h3></div><p>Filtruj, sprawdzaj wymagania i przechodź do źródła.</p></div>
  <div class="toolbar">
   <input id="search" type="search" placeholder="Szukaj nagrody, kodu, twórcy…">
   <select id="category"><option value="all">Wszystkie typy</option><option value="Kod">Kody</option><option value="Giveaway">Giveaway</option><option value="Twitch Drops">Twitch Drops</option><option value="Konkurs">Konkursy</option><option value="Promocja">Promocje</option><option value="Twórca">Akcje twórców</option></select>
@@ -93,6 +119,26 @@ const opportunities = [
  {title:"Winter 2027 — Twitch Drops, tydzień 3",type:"Twitch Drops",status:"Potwierdzone",reward:"5 nagród Twitch Shards: pojemniki odblokowywane po 3, 6, 9, 12 i 15 godzinach oglądania. Każdy pojemnik zawiera 800 Twitch Fragments do wymiany u Handlarza.",requirements:"Połącz konto Twitch z kontem EXBO. Oglądaj transmisje STALZONE z etykietą Drops Enabled na kanałach objętych kampanią. Odbierz każdą nagrodę w Twitch Drops Inventory, a następnie porozmawiaj z Kurierem w bezpiecznej strefie (nie na Bagnach).",deadline:"Do 30 grudnia 2026, 12:59 UTC",code:"",source:"https://ttvdrops.org/twitch/campaigns/cb35feb6-7cdc-4ca2-a147-81b4cfeb64c8"}
 ];
 const $ = id => document.getElementById(id);
+
+const crateGuides = {
+ perun:{label:"BATTLE PASS CRATE",title:"Grace of Perun",img:"https://clan.fastly.steamstatic.com/images/41581512/4fe0e597d7da75fe527f66f5cb1213d5c97cedbf.png",intro:"Skrzynia sezonowej przepustki z ciemnego drewna, czerwonymi pasami i oznaczeniem wydarzenia.",where:"Powiązana z nagrodami przepustki bojowej. Dostępność konkretnej skrzyni zależy od sezonu i aktualnej oferty gry.",how:["Sprawdź aktywną przepustkę i jej listę nagród.","Zweryfikuj, czy skrzynia jest dostępna w bieżącym sezonie.","Po zdobyciu sprawdź opis przedmiotu w ekwipunku i otwórz ją zgodnie z instrukcją w grze."],note:"To karta archiwalna opisująca znany wariant skrzyni. Nie oznacza, że nagroda jest obecnie dostępna.",url:"https://steamcommunity.com/games/1818450/announcements/detail/4148449131827347890",source:"Notatki aktualizacji STALCRAFT: X"},
+ tactical:{label:"ZAOPATRZENIE",title:"Tactical Reserve",img:"https://clan.akamai.steamstatic.com/images/41581512/53023c64e0de2bd1b767510632ca2fd7f1afee51.png",intro:"Skrzynia z zaopatrzeniem, z której można otrzymać losowe elementy wyposażenia, części i akcesoria.",where:"Według opisu przedmiotu skrzynia była dostępna przez wymieniacze oraz jako nagroda przepustki bojowej.",how:["Sprawdź wymieniacze w bazach i aktualne nagrody przepustki.","Przed wymianą porównaj koszt z zawartością i własnymi potrzebami.","Po zdobyciu sprawdź listę możliwych przedmiotów w opisie skrzyni."],note:"Zawartość i sposoby zdobycia mogą zmieniać się wraz z aktualizacjami. Przed działaniem sprawdź aktualny opis w grze.",url:"https://steamcommunity.com/app/1818450/allnews/",source:"Oficjalne materiały STALZONE na Steam"},
+ holiday:{label:"WYDARZENIE SEZONOWE",title:"Świąteczne skrzynie i prezenty",img:"https://pbs.twimg.com/media/GgH3sr8XEAAb07t.jpg",intro:"Zestaw promocyjny z zimowej akcji STALZONE. Wydarzenia sezonowe mogą oferować skrzynie, paczki prezentowe i dodatkowe nagrody.",where:"W zależności od konkretnego wydarzenia prezenty mogą pochodzić z aktywności w otwartym świecie, zrzutów, codziennych logowań, przepustki lub sklepu.",how:["Otwórz aktualny komunikat wydarzenia i sprawdź daty.","Sprawdź wymienione w nim sposoby zdobywania prezentów i skrzyń.","Odbieraj nagrody w grze przed końcem wydarzenia — część przedmiotów może zostać usunięta po jego zakończeniu."],note:"Grafika przedstawia archiwalną promocję noworoczną. Nie jest potwierdzeniem aktywności tej samej oferty w tej chwili.",url:"https://stalverse.com/news/patchnotes",source:"Przegląd aktualizacji i wydarzeń STALZONE"}
+};
+function showGuide(key){
+ const g=crateGuides[key]; if(!g)return;
+ $("crateHub").hidden=true;
+ $("guidePage").hidden=false;
+ $("guidePage").innerHTML=`<button class="guide-back" type="button" id="guideBack">← WRÓĆ DO SKRZYŃ</button><div class="guide-layout"><div><div class="eyebrow">${g.label}</div><h2>${g.title}</h2><p>${g.intro}</p><h3>Gdzie tego szukać?</h3><p>${g.where}</p><h3>Co zrobić krok po kroku?</h3><ol>${g.how.map(x=>`<li>${x}</li>`).join("")}</ol><div class="guide-note">${g.note}</div><p style="margin-top:18px"><a class="guide-source" href="${g.url}" target="_blank" rel="noopener">${g.source} ↗</a></p></div><div><img src="${g.img}" alt="${g.title}"></div></div>`;
+ $("guideBack").addEventListener("click",closeGuide);
+ history.replaceState(null,"","#poradnik-"+key);
+ $("guidePage").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeGuide(){
+ $("guidePage").hidden=true;$("crateHub").hidden=false;history.replaceState(null,"",location.pathname+location.search);$("crateHub").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll("[data-guide]").forEach(b=>b.addEventListener("click",()=>showGuide(b.dataset.guide)));
+
 function render(){
  const q=$("search").value.trim().toLowerCase(), cat=$("category").value, stat=$("status").value;
  const filtered=opportunities.filter(x=>(cat==="all"||x.type===cat)&&(stat==="all"||x.status===stat)&&[x.title,x.reward,x.requirements,x.code,x.type].join(" ").toLowerCase().includes(q));
