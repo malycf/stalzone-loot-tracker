@@ -30,12 +30,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;ba
   <select id="status"><option value="all">Wszystkie statusy</option><option value="Potwierdzone">Potwierdzone</option><option value="Niepewne">Niepewne</option><option value="Wygasłe">Wygasłe</option></select>
  </div>
  <section class="cards" id="cards" aria-live="polite"></section>
- <div class="notice"><b>UWAGA, STALKERZE:</b> To startowa wersja tablicy z przykładowym wpisem demonstracyjnym. Nie zawiera jeszcze potwierdzonych, aktualnych kodów ani automatycznego importu raportów. Nie traktuj wpisu demonstracyjnego jako działającej okazji.</div>
+ <div class="notice"><b>UWAGA, STALKERZE:</b> Tablica zawiera okazje sprawdzone w dostępnych źródłach. Kampanie i kody mogą wygasać lub zmieniać warunki — przed udziałem sprawdź źródło. Automatyczny import raportów jest jeszcze w przygotowaniu.</div>
 </main>
 <footer class="wrap footer"><span><b>STALZONE // LOOT TRACKER</b> — COMMUNITY INTEL BOARD</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH EXBO</span></footer>
 <script>
 const opportunities = [
- {title:"Przykładowy wpis — miejsce na nową okazję",type:"Kod",status:"Niepewne",reward:"Przykładowa nagroda",requirements:"Wpis demonstracyjny. Zastąp go zweryfikowaną okazją.",deadline:"Brak potwierdzonego terminu",code:"DEMO-CODE",source:"#"}
+ {title:"Zimowe Twitch Drops — tydzień 3",type:"Twitch Drops",status:"Potwierdzone",reward:"Twitch Shards — fragmenty do wymiany na przedmioty u handlarza",requirements:"Połącz konto Twitch z kontem EXBO. Oglądaj transmisje STALZONE oznaczone jako Drops Enabled; po odebraniu nagrody na Twitchu odbierz ją u kuriera w grze.",deadline:"Do 30 grudnia 2026, 13:00 UTC",code:"",source:"https://www.twitchdrops.app/game/stalcraft"}
 ];
 const $ = id => document.getElementById(id);
 function render(){
