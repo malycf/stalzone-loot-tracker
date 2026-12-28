@@ -67,6 +67,11 @@ border:1px solid #51564d!important;box-shadow:0 18px 48px #000b!important}
 @media(max-width:760px){.hero-main{min-height:290px!important;background-position:56% center!important}}
 
 
+.archive-section{margin:34px 0 26px;padding-top:8px;border-top:1px solid #50594f}
+.archive-section .section-head{margin-top:22px}
+.archive-empty{padding:22px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#1b211d,#111613);border:1px dashed #50594f;grid-column:1/-1;font-size:13px}
+.archive-section .loot-card{opacity:.88}
+.archive-section .status.expired{color:#e1a08f;border-color:#936357}
 /* INTERACTIVE FIELD CRATES */
 .crate-section{margin:30px 0 26px}.crate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .crate-tile{appearance:none;text-align:left;padding:0;overflow:hidden;cursor:pointer;color:var(--text);background:#171d19;border:1px solid #50594f;border-radius:4px;box-shadow:0 12px 32px #0008;transition:transform .2s,border-color .2s}
@@ -111,7 +116,11 @@ border:1px solid #51564d!important;box-shadow:0 18px 48px #000b!important}
   <select id="status"><option value="all">Wszystkie statusy</option><option value="Potwierdzone">Potwierdzone</option><option value="Niepewne">Niepewne</option><option value="Wygasłe">Wygasłe</option></select>
  </div>
  <section class="cards" id="cards" aria-live="polite"></section>
- <div class="notice"><b>UWAGA, STALKERZE:</b> STANDARD WERYFIKACJI: publikujemy jako aktywne wyłącznie wpisy z datami i źródłem pierwotnym (komunikat EXBO / STALZONE). Daty podajemy dokładnie w strefie wskazanej przez organizatora (UTC lub czas serwera). Po terminie wpis znika z aktywnej tablicy — nie przedłużamy go na podstawie starych poradników. Ostatnia kontrola tej listy: 28.12.2026. Przed odebraniem nagrody sprawdź komunikat źródłowy, bo organizator może zmienić warunki.</div>
+ <section class="archive-section" id="archiveSection">
+  <div class="section-head"><div><div class="eyebrow">RECORDS // LAST 30 DAYS</div><h3>Archiwum promocji</h3></div><p>Zakończone akcje z ostatnich 30 dni — zachowujemy pełną historię w tym okresie.</p></div>
+  <div class="cards" id="archiveCards" aria-live="polite"></div>
+ </section>
+ <div class="notice"><b>UWAGA, STALKERZE:</b> STANDARD WERYFIKACJI: publikujemy jako aktywne wyłącznie wpisy z datami i źródłem pierwotnym (komunikat EXBO / STALZONE). Daty podajemy dokładnie w strefie wskazanej przez organizatora (UTC lub czas serwera). Po terminie wpis trafia do archiwum promocji i pozostaje tam przez 30 dni od daty zakończenia; starsze wpisy są usuwane automatycznie. Nie przedłużamy go na podstawie starych poradników. Ostatnia kontrola tej listy: 28.12.2026. Przed odebraniem nagrody sprawdź komunikat źródłowy, bo organizator może zmienić warunki.</div>
 </main>
 <footer class="wrap footer"><span><b>STALZONE // LOOT TRACKER</b> — COMMUNITY INTEL BOARD</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH EXBO</span></footer>
 <script>
@@ -121,6 +130,8 @@ const opportunities = [
  {title:"X-Mas Tree — dekorowanie i nagrody",type:"Wydarzenie",status:"Potwierdzone",reward:"Rozwijanie świątecznego drzewka, nagrody za ligi oraz prezenty zdobywane różnymi aktywnościami.",requirements:"Zdobywaj prezenty, dekoruj drzewko i realizuj cele wydarzenia. Rankingi Platinum i Ice mają osobny, wcześniejszy termin zakończenia.",deadline:"Wydarzenie do 13 stycznia 2027; rankingi Platinum i Ice do 30 grudnia 2026, 23:59 czasu serwera",code:"",source:"https://store.steampowered.com/news/app/1818450/view/719049336226320024",checked:"28.12.2026",basis:"Oficjalne Patch Notes [09.12.26] na Steam"},
  {title:"Gift Zone — sklep świąteczny",type:"Promocja",status:"Potwierdzone",reward:"Wymiana specjalnej waluty Wrappers na kosmetyki, materiały eksploatacyjne i rzadkie przedmioty.",requirements:"Zdobądź Wrappers w wydarzeniu i wymień je w Gift Zone. Niewykorzystana waluta zostanie przeliczona na walutę sezonową po zamknięciu sklepu.",deadline:"Sklep czynny do 28 stycznia 2027",code:"",source:"https://store.steampowered.com/news/app/1818450/view/719049336226320024",checked:"28.12.2026",basis:"Oficjalne Patch Notes [09.12.26] na Steam"}
 ];
+// Zakończone promocje z ostatnich 30 dni; starsze wpisy są usuwane z archiwum.
+const archive = [];
 const $ = id => document.getElementById(id);
 
 const crateGuides = {
@@ -145,9 +156,15 @@ document.querySelectorAll("[data-guide]").forEach(b=>b.addEventListener("click",
 function render(){
  const q=$("search").value.trim().toLowerCase(), cat=$("category").value, stat=$("status").value;
  const filtered=opportunities.filter(x=>(cat==="all"||x.type===cat)&&(stat==="all"||x.status===stat)&&[x.title,x.reward,x.requirements,x.code,x.type].join(" ").toLowerCase().includes(q));
+ const archived=archive.filter(x=>{
+  const ended=Date.parse(x.endedAt||"");
+  const withinWindow=Number.isFinite(ended)&&ended>=Date.now()-30*24*60*60*1000&&ended<=Date.now();
+  return withinWindow&&(cat==="all"||x.type===cat)&&(stat==="all"||stat==="Wygasłe")&&[x.title,x.reward,x.requirements,x.code,x.type].join(" ").toLowerCase().includes(q);
+ });
  $("activeCount").textContent=opportunities.filter(x=>x.status==="Potwierdzone").length;
  $("updated").textContent=new Date().toLocaleDateString("pl-PL",{year:"numeric",month:"short",day:"numeric"});
  $("cards").innerHTML=filtered.length?filtered.map(x=>`<article class="loot-card"><div class="card-top"><span class="tag">${escapeHtml(x.type)}</span><span class="status ${x.status==="Potwierdzone"?"confirmed":x.status==="Wygasłe"?"expired":"uncertain"}">${escapeHtml(x.status)}</span></div><h4>${escapeHtml(x.title)}</h4><p>${escapeHtml(x.reward)}</p><div class="meta"><div>WYMAGANIA<b>${escapeHtml(x.requirements)}</b></div><div>TERMIN / CZAS<b>${escapeHtml(x.deadline)}</b></div><div>WERYFIKACJA<b>${escapeHtml(x.checked||"Brak daty")}</b></div></div><div class="card-actions"><span class="code">${escapeHtml(x.code||"")}</span><span class="small">${escapeHtml(x.basis||"Źródło")}</span>${x.source&&x.source!=="#" ? `<a class="link" href="${escapeAttr(x.source)}" target="_blank" rel="noopener">ŹRÓDŁO ↗</a>`:"<span class='small'>Brak zweryfikowanego źródła</span>"}</div></article>`).join(""):`<div class="empty">Brak wpisów pasujących do filtrów. Spróbuj zmienić kryteria.</div>`;
+ $("archiveCards").innerHTML=archived.length?archived.sort((a,b)=>Date.parse(b.endedAt)-Date.parse(a.endedAt)).map(x=>`<article class="loot-card"><div class="card-top"><span class="tag">${escapeHtml(x.type)}</span><span class="status expired">Zakończone</span></div><h4>${escapeHtml(x.title)}</h4><p>${escapeHtml(x.reward)}</p><div class="meta"><div>WYMAGANIA<b>${escapeHtml(x.requirements)}</b></div><div>ZAKOŃCZENIE<b>${escapeHtml(x.deadline)}</b></div><div>DATA WERYFIKACJI<b>${escapeHtml(x.checked||"Brak daty")}</b></div></div><div class="card-actions"><span class="code">${escapeHtml(x.code||"")}</span><span class="small">${escapeHtml(x.basis||"Źródło")}</span>${x.source&&x.source!=="#" ? `<a class="link" href="${escapeAttr(x.source)}" target="_blank" rel="noopener">ŹRÓDŁO ↗</a>`:"<span class='small'>Brak zweryfikowanego źródła</span>"}</div></article>`).join(""):`<div class="archive-empty">Archiwum jest gotowe. Zakończone promocje będą tu przechowywane przez 30 dni od daty zakończenia.</div>`;
 }
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function escapeAttr(s){return escapeHtml(s);}
