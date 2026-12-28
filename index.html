@@ -11,19 +11,52 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#263628 0,transparent 38%),linear-gradient(135deg,#0a0e0b,#111813 55%,#0a0e0b);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#71816d22 1px,transparent 1px),linear-gradient(90deg,#71816d22 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
 .wrap{width:min(1160px,calc(100% - 32px));margin:auto;position:relative}.top{padding:24px 0 16px;border-bottom:1px solid #354338}.brand{display:flex;align-items:center;gap:14px}.sigil{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--lime);color:var(--lime);font-weight:900;font-size:21px;transform:rotate(-3deg);box-shadow:4px 4px 0 #71833b33}.eyebrow{color:var(--lime);font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.2em}.brand h1{margin:3px 0 0;font-size:clamp(21px,4vw,31px);letter-spacing:.035em}.brand h1 span{color:var(--lime)}.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:17px;color:var(--muted);font:11px ui-monospace,monospace;letter-spacing:.09em}.live{color:var(--lime)}.hero{padding:34px 0 24px;display:grid;grid-template-columns:1.35fr .65fr;gap:18px}.hero-main,.hero-side,.toolbar,.loot-card,.empty{background:linear-gradient(145deg,#1b261eeb,#111813f2);border:1px solid var(--line);box-shadow:var(--shadow)}.hero-main{padding:26px;position:relative;overflow:hidden}.hero-main:after{content:"ZONE // EU";position:absolute;right:16px;bottom:0;color:#b7ca9b0c;font:900 55px ui-monospace,monospace;letter-spacing:-.08em}.hero h2{font-size:clamp(24px,4vw,38px);line-height:1.1;margin:10px 0 12px;max-width:650px}.hero h2 em{font-style:normal;color:var(--lime)}.hero p{color:var(--muted);max-width:600px;margin:0}.hero-side{padding:22px;display:flex;flex-direction:column;justify-content:space-between}.stat-label{color:var(--muted);font:11px ui-monospace,monospace;letter-spacing:.13em}.stat{font-size:36px;font-weight:800;color:var(--lime);line-height:1.2;margin:7px 0}.small{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 12px}.section-head h3{margin:0;font-size:19px;letter-spacing:.04em}.section-head p{margin:0;color:var(--muted);font-size:12px}.toolbar{padding:12px;display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{background:#0c120e;color:var(--text);border:1px solid #405144;border-radius:3px;padding:10px 12px;font:inherit;min-height:40px}.toolbar input{flex:1;min-width:180px}.toolbar select{min-width:145px}.toolbar input:focus,.toolbar select:focus{outline:1px solid var(--lime);border-color:var(--lime)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.loot-card{padding:18px;position:relative}.card-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:11px}.tag,.status{font:700 10px ui-monospace,monospace;letter-spacing:.08em;padding:5px 8px;border:1px solid #52624e;text-transform:uppercase}.tag{color:var(--blue)}.status.confirmed{color:var(--lime);border-color:#718b49}.status.uncertain{color:var(--amber);border-color:#8b713e}.status.expired{color:var(--red);border-color:#8a4b40}.loot-card h4{font-size:19px;margin:0 0 7px}.loot-card p{margin:0 0 13px;color:var(--muted);font-size:13px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-top:12px;border-top:1px solid #344438;color:var(--muted);font-size:12px}.meta b{display:block;color:var(--text);font-weight:600;margin-top:2px}.card-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.code{font:700 13px ui-monospace,monospace;color:var(--lime);letter-spacing:.06em}.link{color:var(--lime);text-decoration:none;font-size:12px;border-bottom:1px solid #819a4e;padding-bottom:2px}.link:hover{color:white}.empty{padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}.notice{border-left:3px solid var(--amber);padding:12px 15px;background:#1b1b12;color:#c9c2a8;font-size:12px;margin:18px 0 30px}.footer{border-top:1px solid var(--line);padding:20px 0 30px;color:#849184;font:11px ui-monospace,monospace;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer b{color:var(--lime)}@media(max-width:760px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero-main{padding:21px}.hero-side{gap:15px}.section-head{align-items:start;flex-direction:column}.meta{grid-template-columns:1fr 1fr}}
+
+/* STALZONE block-world visual pass */
+:root{--lime:#b7d66b;--amber:#e3a64b;--line:#485443;--shadow:8px 8px 0 #050806,0 18px 40px #0009}
+body{background-color:#111710;background-image:linear-gradient(180deg,#18231a 0%,#0a100d 65%);image-rendering:pixelated}
+body:before{opacity:.18;background-image:linear-gradient(#a3bd8120 1px,transparent 1px),linear-gradient(90deg,#a3bd8120 1px,transparent 1px);background-size:16px 16px}
+.top{background:#111912;border-bottom:4px solid #52623e;box-shadow:0 5px 0 #080b08}
+.sigil{border:3px solid var(--lime);border-radius:0;transform:none;box-shadow:4px 4px 0 #080b08;background:#263322;clip-path:polygon(0 0,75% 0,100% 25%,100% 100%,25% 100%,0 75%)}
+.brand h1{font-family:ui-monospace,monospace;letter-spacing:.07em;text-shadow:3px 3px 0 #050705}
+.hero-main,.hero-side,.toolbar,.loot-card,.empty{border:2px solid #536149;border-radius:0;box-shadow:6px 6px 0 #050806,0 16px 30px #0008}
+.hero-main{background:linear-gradient(90deg,#111a13f2,#111a13d9),repeating-linear-gradient(0deg,#71855b12 0 3px,transparent 3px 8px),linear-gradient(135deg,#536349,#1b2a1e 55%,#5a472b);min-height:260px}
+.hero-main:before{content:"";position:absolute;inset:auto 22px 0 auto;width:210px;height:150px;opacity:.65;background:
+linear-gradient(#1b291d 0 0) 88px 0/30px 30px,
+linear-gradient(#253a27 0 0) 58px 30px/90px 30px,
+linear-gradient(#34472c 0 0) 28px 60px/150px 30px,
+linear-gradient(#5b6240 0 0) 0 90px/210px 60px;
+background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(7px 7px 0 #050806)}
+.hero-main:after{content:"STALZONE // EU";font-size:16px;color:#d1df9b35;letter-spacing:.14em}
+.hero h2{font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:-.04em;text-shadow:3px 3px 0 #050705}
+.hero h2 em{color:#c4e27b}
+.hero-side{background:repeating-linear-gradient(0deg,#202c20 0 8px,#1b261c 8px 16px)}
+.stat{font-family:ui-monospace,monospace;text-shadow:3px 3px 0 #050805}
+.section-head h3{font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+.toolbar{background:#151e17}
+.toolbar input,.toolbar select{border:2px solid #52634a;border-radius:0;background:#0c130e;box-shadow:3px 3px 0 #050806}
+.loot-card{background:linear-gradient(135deg,#202c21,#111a14);border-left:6px solid #879b59;position:relative}
+.loot-card:before{content:"";position:absolute;right:0;top:0;width:24px;height:24px;background:linear-gradient(225deg,#718257 0 50%,transparent 51%)}
+.loot-card h4{font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:-.025em}
+.tag,.status{border-radius:0;box-shadow:2px 2px 0 #050806}
+.link{display:inline-block;border:2px solid #8fa85c;border-radius:0;padding:7px 10px;text-transform:uppercase;font:700 10px ui-monospace,monospace;box-shadow:3px 3px 0 #050806}
+.notice{border-left:6px solid var(--amber);border-radius:0;background:#252316;box-shadow:4px 4px 0 #050806}
+.footer{font-family:ui-monospace,monospace}
+@media(max-width:760px){.hero-main:before{opacity:.25;right:-20px}.hero h2{max-width:95%}}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div class="brand"><div class="sigil">SZ</div><div><div class="eyebrow">FIELD INTELLIGENCE // EU SECTOR</div><h1>STALZONE <span>LOOT TRACKER</span></h1></div></div>
+ <div class="brand"><div class="sigil">SZ</div><div><div class="eyebrow">BLOCKWORLD INTEL // EU SECTOR</div><h1>STALZONE <span>LOOT TRACKER</span></h1></div></div>
  <div class="topline"><span>EXBO LAUNCHER // REGION EU</span><span class="live">● SYSTEM ONLINE — PUBLIC BOARD</span></div>
 </div></header>
 <main class="wrap">
  <section class="hero">
-  <div class="hero-main"><div class="eyebrow">STREFA OKAZJI / RAPORT ŁOWCY</div><h2>Nie trać czasu na grind.<br><em>Poluj na darmowe fanty.</em></h2><p>Kody, konkursy, Twitch Drops, akcje twórców i inne krótkie okazje dla graczy STALZONE. Liczą się konkretne nagrody i sprawdzone źródła.</p></div>
+  <div class="hero-main"><div class="eyebrow">STREFA OKAZJI / RAPORT Z TERENU</div><h2>Nie trać czasu na grind.<br><em>Poluj na darmowe fanty.</em></h2><p>Kody, konkursy, Twitch Drops, akcje twórców i inne krótkie okazje dla graczy STALZONE. Liczą się konkretne nagrody i sprawdzone źródła.</p></div>
   <div class="hero-side"><div><div class="stat-label">AKTYWNE WPISY W TABLICY</div><div class="stat" id="activeCount">—</div><div class="small">Liczba pozycji nieoznaczonych jako wygasłe</div></div><div><div class="stat-label">OSTATNIA AKTUALIZACJA</div><div style="font-weight:700;margin-top:7px" id="updated">—</div><div class="small">Data lokalna przeglądarki</div></div></div>
  </section>
- <div class="section-head"><div><div class="eyebrow">INTEL // DROPS & REWARDS</div><h3>Tablica okazji</h3></div><p>Filtruj, sprawdzaj wymagania i przechodź do źródła.</p></div>
+ <div class="section-head"><div><div class="eyebrow">PIXEL INTEL // DROPS & REWARDS</div><h3>Tablica okazji</h3></div><p>Filtruj, sprawdzaj wymagania i przechodź do źródła.</p></div>
  <div class="toolbar">
   <input id="search" type="search" placeholder="Szukaj nagrody, kodu, twórcy…">
   <select id="category"><option value="all">Wszystkie typy</option><option value="Kod">Kody</option><option value="Giveaway">Giveaway</option><option value="Twitch Drops">Twitch Drops</option><option value="Konkurs">Konkursy</option><option value="Promocja">Promocje</option><option value="Twórca">Akcje twórców</option></select>
