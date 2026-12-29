@@ -10,7 +10,9 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
   page.on('pageerror', error => pageErrors.push(error.message));
 
   try {
-    await page.goto('${BASE_URL}/build-calculator.html', { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded' });
+    await page.locator('a[href="build-calculator.html"]').click();
+    await page.waitForURL('**/build-calculator.html');
     await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) >= 400, { timeout: 30000 });
     assert.match(await page.locator('#status').textContent(), /Katalog załadowany/);
 
@@ -71,7 +73,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     // Corrupt inventory JSON must remain untouched when the inventory toggle is used.
     const corrupt = await browser.newPage();
     await corrupt.addInitScript(() => localStorage.setItem('sz-build-inventory', '{broken-json'));
-    await corrupt.goto('${BASE_URL}/build-calculator.html', { waitUntil: 'domcontentloaded' });
+    await corrupt.goto(`${BASE_URL}/build-calculator.html`, { waitUntil: 'domcontentloaded' });
     await corrupt.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) >= 400, { timeout: 30000 });
     await corrupt.locator('#category').selectOption('artefact');
     await corrupt.locator('#search').fill('Cycle');
