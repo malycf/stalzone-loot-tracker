@@ -4,7 +4,7 @@ const state={listing:[],selected:null,items:{armor:null,container:null,artifacts
 const groups=[['armor','Pancerze'],['containers','Kontenery'],['backpacks','Plecaki'],['artefact','Artefakty'],['supply/food','Jedzenie'],['supply/drink','Napoje'],['supply/medicine','Medycyna']];
 const plPath=x=>x.data.replace(/^\//,'');
 const en=x=>x?.lines?.en||x?.text||'Unknown item';
-function categoryOf(path){return path.replace(/^\\//,'').split('/').slice(1,-1).join('/')}
+function categoryOf(path){return path.split('/').filter(Boolean).slice(1,-1).join('/')}
 function groupLabel(c){return groups.find(x=>x[0]===c)?.[1]||c}
 function showStatus(t){$('#status').textContent=t}
 async function loadListing(){showStatus('Pobieram katalog EXBO…');const r=await fetch(DB+'/listing.json');if(!r.ok)throw Error('Nie udało się pobrać katalogu EXBO ('+r.status+')');const all=await r.json();state.listing=all.filter(x=>groups.some(([g])=>categoryOf(x.data)===g));$('#catalogCount').textContent=state.listing.length;$('#category').innerHTML=groups.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');showStatus('Katalog załadowany: '+state.listing.length+' pozycji. Szczegóły pobierane są po wybraniu przedmiotu.');renderList()}
