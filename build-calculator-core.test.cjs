@@ -36,7 +36,8 @@ test('beneficial negative contamination is scaled by quality and level, not cont
  const purge=hazards.find(x=>x.key.endsWith('psycho_accumulation'));
  assert.ok(Math.abs(purge.min-(-39))<1e-9);
  assert.ok(Math.abs(purge.max-(-29.25))<1e-9);
- assert.ok(Math.abs(purge.afterInnerProtection.min-(-39))<1e-9);\n assert.ok(Math.abs(purge.afterInnerProtection.max-(-29.25))<1e-9);
+ assert.ok(Math.abs(purge.afterInnerProtection.min-(-39))<1e-9);
+ assert.ok(Math.abs(purge.afterInnerProtection.max-(-29.25))<1e-9);
 });
 
 test('container properties read capacity, effectiveness and inner protection',()=>{
