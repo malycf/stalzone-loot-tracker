@@ -29,3 +29,22 @@ jobs:
         run: python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/build-lab-server.log 2>&1 &
       - name: Run browser checks
         run: node build-calculator-browser.test.cjs
+      - name: Wait for published GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          BASE_URL: https://malycf.github.io/stalzone-loot-tracker
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl -fsS "$BASE_URL/build-calculator.html" -o /dev/null; then
+              echo "GitHub Pages is serving Build Lab."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "GitHub Pages did not publish Build Lab within five minutes."
+          exit 1
+      - name: Test the deployed GitHub Pages site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          BASE_URL: https://malycf.github.io/stalzone-loot-tracker
+        run: node build-calculator-browser.test.cjs
