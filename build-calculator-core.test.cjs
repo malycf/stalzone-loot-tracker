@@ -129,7 +129,7 @@ test('consumables are selectable, saved, and previewed without assumed stacking'
  assert.match(ui,/supplies:state\.items\.supplies\.map/);
  assert.match(ui,/data-clear="supply"/);
  assert.match(html,/id="supplies"/);
- assert.match(html,/Unconfirmed stacking rules are not assumed/);
+ assert.match(html,/Nie zakładamy niepotwierdzonych zasad kumulacji/);
 });
 test('artifact quality and level sliders have live value labels',()=>{
  const fs=require('node:fs');
@@ -158,7 +158,7 @@ test('local storage reads are guarded and reject malformed or non-array data',()
  assert.match(ui,/const wasOwned=state\.inventory\.has\(button\.dataset\.own\);wasOwned\?state\.inventory\.delete\(button\.dataset\.own\):state\.inventory\.add\(button\.dataset\.own\);if\(!saveInventory\(\)\)\{wasOwned\?state\.inventory\.add\(button\.dataset\.own\):state\.inventory\.delete\(button\.dataset\.own\)\}/);
  assert.match(ui,/localStorage\.setItem\('sz-build-inventory'/);
  assert.match(ui,/inventoryCorrupt:initialInventory===null/);
- assert.match(ui,/function saveInventory\(\)\{if\(state\.inventoryCorrupt\)\{showStatus\('Inventory data is corrupted\. It has not been overwritten\.'/);
+ assert.match(ui,/function saveInventory\(\)\{if\(state\.inventoryCorrupt\)\{showStatus\('Dane ekwipunku są uszkodzone\. Nie zostały nadpisane\.'/);
  assert.match(ui,/function renderSaved\(\)\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
  assert.match(ui,/saved\.map\(\(item,index\)=>item&&typeof item==='object'&&!Array\.isArray\(item\)/);
  assert.match(ui,/function saveBuild\(\)\{try\{/);
@@ -169,8 +169,8 @@ test('local storage reads are guarded and reject malformed or non-array data',()
 test('loading a saved build is transactional and handles corrupt local storage',()=>{
  const fs=require('node:fs');
  const ui=fs.readFileSync('build-calculator.js','utf8');
- assert.ok(ui.includes("const saved=readStoredArray('sz-build-saved');if(saved===null){showStatus('Saved build data is corrupted.');return}const build=saved[index]"));
- assert.ok(ui.includes("if(!build){showStatus('Saved build not found.');return}"));
+ assert.ok(ui.includes("const saved=readStoredArray('sz-build-saved');if(saved===null){showStatus('Dane zapisanych zestawów są uszkodzone.');return}const build=saved[index]"));
+ assert.ok(ui.includes("if(!build){showStatus('Nie znaleziono zapisanego zestawu.');return}"));
  assert.ok(ui.includes('const next={armor:null,container:null,artifacts:[],supplies:[]}'));
  assert.ok(ui.includes('next.artifacts.push(artifact)'));
  assert.ok(ui.includes('next.supplies.push(item)'));
