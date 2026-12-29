@@ -105,6 +105,7 @@ test('local storage reads are guarded and reject malformed or non-array data',()
  assert.match(ui,/inventory:new Set\(initialInventory\|\|\[\]\)/);
  assert.match(ui,/function saveInventory\(\)\{try\{localStorage\.setItem/);
  assert.match(ui,/function renderSaved\(\)\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
+ assert.match(ui,/saved\.map\(\(x,i\)=>x&&typeof x==='object'&&!Array\.isArray\(x\)/);
  assert.match(ui,/function saveBuild\(\)\{try\{/);
  assert.match(ui,/if\(saved===null\)\{showStatus\('Zapisane buildy są uszkodzone\. Nie nadpisano danych\.'\);return\}/);
  assert.match(ui,/async function loadBuild\(i\)\{try\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
