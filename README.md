@@ -43,7 +43,7 @@ Testy przeglądarkowe wymagają Playwright i Chromium:
 ```bash
 npm install --no-save playwright@1.57.0
 npx playwright install --with-deps chromium
-python3 -m http.server 4173
+python3 -m http.server 4173 > /tmp/build-lab-server.log 2>&1 &
 node build-calculator-browser.test.cjs
 ```
 
