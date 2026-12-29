@@ -1,42 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="STALZONE Build Lab — equipment and artifact build calculator">
+<meta name="description" content="STALZONE Build Lab — kalkulator wyposażenia i artefaktów">
 <title>STALZONE | Build Lab</title><link rel="stylesheet" href="build-calculator.css">
 </head>
 <body>
 <header class="topbar"><div class="shell topbar-inner"><a class="brand" href="index.html"><span class="brand-mark">SZ</span><span>STALZONE <b>BUILD LAB</b></span></a><a class="back-link" href="index.html">← Loot Tracker</a></div></header>
 <main class="shell">
-<section class="intro"><div class="eyebrow">EQUIPMENT CONFIGURATOR</div><h1>Build your loadout</h1><p>Choose equipment, configure artifacts and review your build statistics.</p><div class="notice">Item data and icons are loaded from the official EXBO database. Your inventory and saved builds stay in this browser.</div><div id="status" class="status" role="status">Loading item database…</div></section>
+<section class="intro"><div class="eyebrow">KONFIGURATOR WYPOSAŻENIA</div><h1>Zbuduj swój zestaw</h1><p>Wybierz wyposażenie, skonfiguruj artefakty i sprawdź statystyki zestawu.</p><div class="notice">Dane przedmiotów i ikony pochodzą z oficjalnej bazy EXBO. Ekwipunek i zapisane zestawy pozostają w tej przeglądarce.</div><div id="status" class="status" role="status">Ładowanie bazy przedmiotów…</div></section>
 <div class="workspace">
 <section class="panel catalog-panel">
-<div class="panel-heading"><div><div class="eyebrow">DATABASE</div><h2>Item selection</h2></div><span class="count-pill" id="catalogCount">…</span></div>
-<div class="tabs" id="mode"><button data-mode="all" aria-pressed="true">All items</button><button data-mode="owned" aria-pressed="false">My inventory</button></div>
-<nav class="category-tabs" id="categoryTabs" aria-label="Item categories">
-<button data-category="armor" aria-pressed="true">Armor</button>
-<button data-category="backpack-container" aria-pressed="false">Backpack / Container</button>
-<button data-category="artefact" aria-pressed="false">Artifacts</button>
-<button data-category="buffs" aria-pressed="false">Buffs</button>
+<div class="panel-heading"><div><div class="eyebrow">BAZA DANYCH</div><h2>Wybór przedmiotów</h2></div><span class="count-pill" id="catalogCount">…</span></div>
+<div class="tabs" id="mode"><button data-mode="all" aria-pressed="true">Wszystkie</button><button data-mode="owned" aria-pressed="false">Mój ekwipunek</button></div>
+<nav class="category-tabs" id="categoryTabs" aria-label="Kategorie przedmiotów">
+<button data-category="armor" aria-pressed="true">Pancerz</button>
+<button data-category="backpack-container" aria-pressed="false">Plecak / kontener</button>
+<button data-category="artefact" aria-pressed="false">Artefakty</button>
+<button data-category="buffs" aria-pressed="false">Buffy</button>
 </nav>
-<div class="search-wrap"><span>⌕</span><input id="search" placeholder="Search items…" autocomplete="off"></div>
-<div id="items" class="item-grid"><div class="empty">Loading items…</div></div>
-<p id="more" class="hint"></p><p class="hint inventory-hint">Use “Owned” to add an item to My inventory.</p>
+<div class="search-wrap"><span>⌕</span><input id="search" placeholder="Szukaj przedmiotów…" autocomplete="off"></div>
+<div id="items" class="item-grid"><div class="empty">Ładowanie przedmiotów…</div></div>
+<p id="more" class="hint"></p><p class="hint inventory-hint">Użyj „Mam”, aby dodać przedmiot do ekwipunku.</p>
 </section>
 <aside class="panel build-panel">
-<div class="panel-heading"><div><div class="eyebrow">YOUR CONFIGURATION</div><h2>Current build</h2></div><button id="reset" class="quiet-button">Clear all</button></div>
+<div class="panel-heading"><div><div class="eyebrow">TWÓJ ZESTAW</div><h2>Aktualny zestaw</h2></div><button id="reset" class="quiet-button">Wyczyść</button></div>
 <div id="chosen" class="selected-items"></div>
 <p id="slotInfo" class="hint"></p>
-<div class="quick-stats"><div class="quick-stat"><span>Container effectiveness</span><b id="effectiveness">—</b></div><div class="quick-stat"><span>Inner protection</span><b id="inner">—</b></div></div>
-<section class="stats-section"><h3>Item properties</h3><div id="stats" class="stat-grid"></div></section>
-<section class="stats-section"><h3>Artifact totals</h3><div id="totals" class="stat-grid"></div></section>
-<section class="stats-section"><h3>Contamination</h3><div id="hazards" class="stat-grid"></div></section>
-<section class="stats-section"><h3>Buffs</h3><div id="supplies"></div><p class="hint">Consumable effects are listed separately. Unconfirmed stacking rules are not assumed.</p></section>
-<div id="artifactNote" class="notice" hidden>Positive artifact stats use the upper value of a range: value × quality × level × container effectiveness. Contamination is handled separately.</div>
-<div class="save-row"><input id="buildName" placeholder="Build name"><button id="save" class="primary-button">Save build</button></div>
-<section class="stats-section saved-section"><h3>Saved builds</h3><div id="saved"></div></section>
+<div class="quick-stats"><div class="quick-stat"><span>Efektywność kontenera</span><b id="effectiveness">—</b></div><div class="quick-stat"><span>Ochrona wewnętrzna</span><b id="inner">—</b></div></div>
+<section class="stats-section"><h3>Parametry przedmiotów</h3><div id="stats" class="stat-grid"></div></section>
+<section class="stats-section"><h3>Suma z artefaktów</h3><div id="totals" class="stat-grid"></div></section>
+<section class="stats-section"><h3>Skażenia</h3><div id="hazards" class="stat-grid"></div></section>
+<section class="stats-section"><h3>Buffs</h3><div id="supplies"></div><p class="hint">Efekty przedmiotów zużywalnych są prezentowane osobno. Nie zakładamy niepotwierdzonych zasad kumulacji.</p></section>
+<div id="artifactNote" class="notice" hidden>Dodatnie statystyki artefaktów korzystają z górnej wartości zakresu: wartość × jakość × poziom × efektywność kontenera. Skażenia są obliczane osobno.</div>
+<div class="save-row"><input id="buildName" placeholder="Nazwa zestawu"><button id="save" class="primary-button">Zapisz zestaw</button></div>
+<section class="stats-section saved-section"><h3>Zapisane zestawy</h3><div id="saved"></div></section>
 </aside></div>
-<footer class="footer">Data source: <a href="https://github.com/EXBO-Studio/stalzone-database" target="_blank" rel="noopener">EXBO Studio · stalzone-database</a>. Build and inventory data are stored locally in your browser.</footer>
+<footer class="footer">Źródło danych: <a href="https://github.com/EXBO-Studio/stalzone-database" target="_blank" rel="noopener">EXBO Studio · stalzone-database</a>. Dane zestawów i ekwipunku są przechowywane lokalnie w przeglądarce.</footer>
 </main>
 <script src="build-calculator-core.js" defer></script><script src="build-calculator.js" defer></script>
 </body></html>
