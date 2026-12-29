@@ -95,3 +95,10 @@ a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer;color:var(
 .rank-filter:hover{transform:translateY(-1px)}
 .rank-filter[aria-pressed=true]{background:#253242;box-shadow:0 0 0 2px currentColor,inset 0 0 0 1px #ffffff22}
 .rank-filter-picklock{color:#c0c5cc;border-color:#92979e}.rank-filter-newbie{color:#7cdb91;border-color:#54b76a}.rank-filter-stalker{color:#80baff;border-color:#4c91d7}.rank-filter-veteran{color:#b88af0;border-color:#9865d5}.rank-filter-master{color:#ff7882;border-color:#d94d59}.rank-filter-legend{color:#f4d76c;border-color:#d8b83f}
+
+/* Sterowanie poziomem ulepszenia wybranego pancerza */
+.armor-upgrade-controls{margin:7px 0 4px 68px;padding:10px 11px;background:#101722;border:1px solid var(--line);border-radius:7px}
+.armor-upgrade-controls .level-control>label{display:block;font-size:11px;color:var(--text);font-weight:700;margin-bottom:7px}
+.armor-upgrade-controls .stepper{grid-template-columns:34px minmax(65px,95px) 34px auto;max-width:230px}
+.armor-upgrade-controls .stepper input{margin:0}
+@media(max-width:600px){.armor-upgrade-controls{margin-left:58px;padding:8px}}
