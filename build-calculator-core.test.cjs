@@ -97,10 +97,23 @@ test('removing a container does not silently discard selected artifacts',()=>{
  assert.doesNotMatch(ui,/if\(b\.dataset\.clear==='container'\)\{state\.items\.container=null;state\.items\.artifacts=\[\]\}/);
 });
 
+test('local storage reads are guarded and reject malformed or non-array data',()=>{
+ const fs=require('node:fs');
+ const ui=fs.readFileSync('build-calculator.js','utf8');
+ assert.match(ui,/function readStoredArray\(key\)\{try\{const raw=localStorage\.getItem\(key\);if\(raw===null\)return \[\];const value=JSON\.parse\(raw\);if\(!Array\.isArray\(value\)\)throw Error/);
+ assert.match(ui,/const initialInventory=readStoredArray\('sz-build-inventory'\)/);
+ assert.match(ui,/inventory:new Set\(initialInventory\|\|\[\]\)/);
+ assert.match(ui,/function saveInventory\(\)\{try\{localStorage\.setItem/);
+ assert.match(ui,/function renderSaved\(\)\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
+ assert.match(ui,/function saveBuild\(\)\{try\{/);
+ assert.match(ui,/if\(saved===null\)\{showStatus\('Zapisane buildy są uszkodzone\. Nie nadpisano danych\.'\);return\}/);
+ assert.match(ui,/async function loadBuild\(i\)\{try\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
+});
+
 test('loading a saved build is transactional and handles corrupt local storage',()=>{
  const fs=require('node:fs');
  const ui=fs.readFileSync('build-calculator.js','utf8');
- assert.ok(ui.includes("try{const saved=JSON.parse(localStorage.getItem('sz-build-saved')||'[]');const x=saved[i]"));
+ assert.ok(ui.includes("const saved=readStoredArray('sz-build-saved');if(saved===null){showStatus('Zapisane buildy są uszkodzone.');return}const x=saved[i]"));
  assert.ok(ui.includes("if(!x){showStatus('Nie znaleziono zapisanego buildu.');return}"));
  assert.ok(ui.includes('const next={armor:null,container:null,artifacts:[],supplies:[]}'));
  assert.ok(ui.includes('next.artifacts.push(a)'));
