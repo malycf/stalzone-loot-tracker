@@ -1,0 +1,184 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const C=require('./build-calculator-core.js');
+const tr=(key,en)=>({key,lines:{en}});
+const range=(key,en,min,max,color='53C353')=>({type:'range',name:tr(key,en),min,max,formatted:{nameColor:color,value:{en:'['+min+'; '+max+']'}}});
+const artifact=(quality=150,level=15)=>({_quality:quality,_level:level,infoBlocks:[{elements:[
+ range('stalker.artefact_properties.factor.stamina_bonus','Stamina',10,12),
+ range('stalker.artefact_properties.factor.psycho_accumulation','Psyonics',-20,-15),
+ range('stalker.artefact_properties.factor.health_bonus','Vitality',-8,-6.8,'C15252'),
+ range('stalker.artefact_properties.factor.radiation_accumulation','Radiation',4,6,'C15252'),
+ range('stalker.artefact_properties.factor.frost_accumulation','Frost',3,4,'C15252')
+]}]});
+test('range-valued stats remain ranges after quality and container multipliers',()=>{
+ const a={_quality:175,_level:0,infoBlocks:[{elements:[
+  range('stalker.artefact_properties.factor.stamina_bonus','Stamina',13.09,15.4)
+ ]}]};
+ const result=C.calculateArtifactRange(C.readProperties(a)[0],175,0,97);
+ assert.ok(Math.abs(result.min-22.220275)<1e-9);
+ assert.ok(Math.abs(result.max-26.1415)<1e-9);
+ const totals=C.sumArtifactStats([a],97)[0];
+ assert.equal(totals.range,true);
+ assert.ok(Math.abs(totals.min-22.220275)<1e-9);
+ assert.ok(Math.abs(totals.max-26.1415)<1e-9);
+});
+test('real EXBO translation-shaped item properties are parsed and labels preserved',()=>{
+ const item={infoBlocks:[{elements:[{
+  type:'range',
+  name:{key:'stalker.artefact_properties.factor.stamina_bonus',lines:{en:'Stamina'}},
+  min:13.09,max:15.4,
+  formatted:{value:{en:'[+13.09%; +15.4%]'},nameColor:'53C353'}
+ }]}]};
+ const row=C.readProperties(item)[0];
+ assert.equal(row.key,'stalker.artefact_properties.factor.stamina_bonus');
+ assert.equal(row.label,'Stamina');
+ assert.equal(row.type,'range');
+ assert.equal(C.calculateArtifactRange(row,175,0,97).min,22.220275);
+});
+test('EXBO Cycle and Sheaf Container sample produce a stable build result',()=>{
+ const cycle={_quality:175,_level:0,infoBlocks:[{elements:[
+  {type:'range',name:{key:'stalker.artefact_properties.factor.stamina_bonus',lines:{en:'Stamina'}},min:13.09,max:15.4,formatted:{nameColor:'53C353',value:{en:'[+13.09%; +15.4%]'}}},
+  {type:'range',name:{key:'stalker.artefact_properties.factor.biological_accumulation',lines:{en:'Biological infection'}},min:-81.6,max:-69.36,formatted:{nameColor:'53C353',value:{en:'[-81.6; -69.36]'}}},
+  {type:'range',name:{key:'stalker.artefact_properties.factor.bleeding_accumulation',lines:{en:'Bleeding'}},min:-14,max:-11.9,formatted:{nameColor:'53C353',value:{en:'[-14; -11.9]'}}}
+ ]}]};
+ const sheaf={infoBlocks:[{elements:[
+  {type:'numeric',name:{key:'stalker.tooltip.backpack.info.size',lines:{en:'Capacity'}},value:7},
+  {type:'numeric',name:{key:'stalker.tooltip.backpack.stat_name.effectiveness',lines:{en:'Effectiveness'}},value:97},
+  {type:'numeric',name:{key:'stalker.tooltip.backpack.stat_name.inner_protection',lines:{en:'Inner protection'}},value:60}
+ ]}]};
+ assert.deepEqual(C.containerProperties(sheaf),{capacity:7,effectiveness:97,innerProtection:60});
+ const stamina=C.sumArtifactStats([cycle],C.containerProperties(sheaf).effectiveness)[0];
+ assert.ok(Math.abs(stamina.min-22.220275)<1e-9);
+ assert.ok(Math.abs(stamina.max-26.1415)<1e-9);
+ const hazards=C.contaminationTotals([cycle],60);
+ const bio=hazards.find(x=>x.key.endsWith('biological_accumulation'));
+ assert.ok(Math.abs(bio.min-(-142.8))<1e-9);
+ assert.ok(Math.abs(bio.max-(-121.38))<1e-9);
+ const allTotals=C.sumArtifactStats([cycle],C.containerProperties(sheaf).effectiveness);
+ assert.equal(allTotals.some(x=>x.key.endsWith('biological_accumulation')),false);
+ assert.ok(allTotals.some(x=>x.key.endsWith('bleeding_accumulation')));
+ const bleed=C.sumArtifactStats([cycle],C.containerProperties(sheaf).effectiveness).find(x=>x.key.endsWith('bleeding_accumulation'));
+ assert.ok(Math.abs(bleed.min-(-23.765))<1e-9);
+ assert.ok(Math.abs(bleed.max-(-20.20025))<1e-9);
+});
+test('positive artifact stat uses max range, rarity, level and container effectiveness',()=>{
+ const a=artifact();const row=C.readProperties(a)[0];
+ assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-28.08)<1e-9);
+});
+test('infection purge is not multiplied by container effectiveness',()=>{
+ const a=artifact();const row=C.readProperties(a)[1];
+ assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-(-29.25))<1e-9);
+});
+test('red downside is not incorrectly scaled as a benefit',()=>{
+ const a=artifact();const row=C.readProperties(a)[2];
+ assert.equal(C.calculateArtifactStat(row,150,15,120),null);
+});
+test('inner protection reduces positive non-frost accumulation but never frost',()=>{
+ const hazards=C.contaminationTotals([artifact()],50);
+ const rad=hazards.find(x=>x.key.endsWith('radiation_accumulation'));
+ const frost=hazards.find(x=>x.key.endsWith('frost_accumulation'));
+ assert.deepEqual(rad.afterInnerProtection,{min:2,max:3});
+ assert.deepEqual(frost.afterInnerProtection,{min:3,max:4});
+});
+
+test('beneficial negative contamination is scaled by quality and level, not container effectiveness',()=>{
+ const a=artifact(150,15);
+ const hazards=C.contaminationTotals([a],80);
+ const purge=hazards.find(x=>x.key.endsWith('psycho_accumulation'));
+ assert.ok(Math.abs(purge.min-(-39))<1e-9);
+ assert.ok(Math.abs(purge.max-(-29.25))<1e-9);
+ assert.ok(Math.abs(purge.afterInnerProtection.min-(-39))<1e-9);
+ assert.ok(Math.abs(purge.afterInnerProtection.max-(-29.25))<1e-9);
+});
+
+test('container properties read capacity, effectiveness and inner protection',()=>{
+ const item={infoBlocks:[{elements:[
+ {type:'numeric',name:tr('stalker.tooltip.backpack.info.size','Capacity'),value:7},
+ {type:'numeric',name:tr('stalker.tooltip.backpack.stat_name.effectiveness','Effectiveness'),value:97},
+ {type:'numeric',name:tr('stalker.tooltip.backpack.stat_name.inner_protection','Inner protection'),value:60}
+]}]};
+ assert.deepEqual(C.containerProperties(item),{capacity:7,effectiveness:97,innerProtection:60});
+});
+
+test('range metadata is preserved instead of inventing a single value',()=>{
+ const item={infoBlocks:[{elements:[range('stalker.artefact_properties.factor.stamina_bonus','Stamina',13.09,15.4)]}]};
+ const row=C.readProperties(item)[0];
+ assert.equal(row.type,'range');
+ assert.equal(row.min,13.09);
+ assert.equal(row.max,15.4);
+ assert.equal(row.value,undefined);
+});
+test('threshold blocks are typed separately from numeric properties',()=>{
+ const item={infoBlocks:[{elements:[{type:'threshold',name:tr('stalker.artefact_properties.factor.radiation_accumulation','Radiation'),value:0}]}]};
+ const row=C.readProperties(item)[0];
+ assert.equal(row.type,'threshold');
+ assert.equal(row.value,0);
+ assert.equal(row.property,'radiation_accumulation');
+});
+
+test('browser UI script has valid JavaScript syntax',()=>{
+ const fs=require('node:fs');
+ assert.doesNotThrow(()=>new Function(fs.readFileSync('build-calculator.js','utf8')));
+});
+
+test('consumables are selectable, saved, and previewed without assumed stacking',()=>{
+ const fs=require('node:fs');
+ const ui=fs.readFileSync('build-calculator.js','utf8');
+ const html=fs.readFileSync('build-calculator.html','utf8');
+ assert.match(ui,/function renderSupplies\(\)/);
+ assert.match(ui,/supplies:\(state\.items\.supplies\|\|\[\]\)\.map/);
+ assert.match(ui,/data-clear="supply"/);
+ assert.match(html,/id="supplies"/);
+ assert.match(html,/Nie sumujemy ich automatycznie/);
+});
+test('artifact quality and level sliders have live value labels',()=>{
+ const fs=require('node:fs');
+ const ui=fs.readFileSync('build-calculator.js','utf8');
+ assert.match(ui,/data-quality-value=/);
+ assert.match(ui,/data-level-value=/);
+ assert.match(ui,/\[data-quality-value=/);
+ assert.match(ui,/\[data-level-value=/);
+});
+
+
+test('removing a container does not silently discard selected artifacts',()=>{
+ const fs=require('node:fs');
+ const ui=fs.readFileSync('build-calculator.js','utf8');
+ assert.match(ui,/if\(b\.dataset\.clear==='container'\)\{state\.items\.container=null\}/);
+ assert.doesNotMatch(ui,/if\(b\.dataset\.clear==='container'\)\{state\.items\.container=null;state\.items\.artifacts=\[\]\}/);
+});
+
+test('local storage reads are guarded and reject malformed or non-array data',()=>{
+ const fs=require('node:fs');
+ const ui=fs.readFileSync('build-calculator.js','utf8');
+ assert.match(ui,/function readStoredArray\(key\)\{try\{const raw=localStorage\.getItem\(key\);if\(raw===null\)return \[\];const value=JSON\.parse\(raw\);if\(!Array\.isArray\(value\)\)throw Error/);
+ assert.match(ui,/const initialInventory=readStoredArray\('sz-build-inventory'\)/);
+ assert.match(ui,/inventory:new Set\(initialInventory\|\|\[\]\)/);
+ assert.match(ui,/function saveInventory\(\)\{if\(state\.inventoryCorrupt\)/);
+ assert.match(ui,/const wasOwned=state\.inventory\.has\(b\.dataset\.own\);wasOwned\?state\.inventory\.delete\(b\.dataset\.own\):state\.inventory\.add\(b\.dataset\.own\);if\(!saveInventory\(\)\)\{wasOwned\?state\.inventory\.add\(b\.dataset\.own\):state\.inventory\.delete\(b\.dataset\.own\)\}/);
+ assert.match(ui,/localStorage\.setItem\('sz-build-inventory'/);
+ assert.match(ui,/inventoryCorrupt:initialInventory===null/);
+ assert.match(ui,/function saveInventory\(\)\{if\(state\.inventoryCorrupt\)\{showStatus\('Dane ekwipunku są uszkodzone\. Nie nadpisano ich\.'/);
+ assert.match(ui,/function renderSaved\(\)\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
+ assert.match(ui,/saved\.map\(\(x,i\)=>x&&typeof x==='object'&&!Array\.isArray\(x\)/);
+ assert.match(ui,/function saveBuild\(\)\{try\{/);
+ assert.match(ui,/if\(saved===null\)\{showStatus\('Zapisane buildy są uszkodzone\. Nie nadpisano danych\.'\);return\}/);
+ assert.match(ui,/async function loadBuild\(i\)\{try\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
+});
+
+test('loading a saved build is transactional and handles corrupt local storage',()=>{
+ const fs=require('node:fs');
+ const ui=fs.readFileSync('build-calculator.js','utf8');
+ assert.ok(ui.includes("const saved=readStoredArray('sz-build-saved');if(saved===null){showStatus('Zapisane buildy są uszkodzone.');return}const x=saved[i]"));
+ assert.ok(ui.includes("if(!x){showStatus('Nie znaleziono zapisanego buildu.');return}"));
+ assert.ok(ui.includes('const next={armor:null,container:null,artifacts:[],supplies:[]}'));
+ assert.ok(ui.includes('next.artifacts.push(a)'));
+ assert.ok(ui.includes('next.supplies.push(item)'));
+ assert.ok(ui.includes('state.items=next;renderDetails()'));
+ assert.ok(ui.indexOf('state.items=next;')>ui.indexOf('for(const p of x.supplies||[])'));
+});
+test('HTML loads the calculation core before the UI',()=>{
+ const fs=require('node:fs');
+ const html=fs.readFileSync('build-calculator.html','utf8');
+ assert.ok(html.indexOf('build-calculator-core.js')<html.indexOf('build-calculator.js'));
+});
