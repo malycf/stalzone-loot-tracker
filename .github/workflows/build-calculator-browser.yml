@@ -1,0 +1,31 @@
+name: Build Lab browser tests
+on:
+  push:
+    branches: [feature/build-calculator-foundation]
+    paths:
+      - 'build-calculator.js'
+      - 'build-calculator.html'
+      - 'build-calculator.css'
+      - 'build-calculator-browser.test.cjs'
+      - '.github/workflows/build-calculator-browser.yml'
+  pull_request:
+    paths:
+      - 'build-calculator.js'
+      - 'build-calculator.html'
+      - 'build-calculator.css'
+      - 'build-calculator-browser.test.cjs'
+      - '.github/workflows/build-calculator-browser.yml'
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.57.0
+      - run: npx playwright install --with-deps chromium
+      - name: Start static site
+        run: python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/build-lab-server.log 2>&1 &
+      - name: Run browser checks
+        run: node build-calculator-browser.test.cjs
