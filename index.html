@@ -221,7 +221,7 @@ function renderDetail(){
 document.addEventListener("click",e=>{
  const target=e.target instanceof Element?e.target:null;if(!target)return;
  const back=target.closest("#backHome");
- if(back){e.preventDefault();if(location.hash)history.back();else showHome();return;}
+ if(back){e.preventDefault();if(history.state&&history.state.category)history.back();else{history.replaceState(null,"",location.pathname+location.search);showHome();}return;}
  const tile=target.closest(".category-tile[data-category]");
  if(tile){e.preventDefault();openCategory(tile.dataset.category);}
 });
