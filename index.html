@@ -110,6 +110,23 @@ border:1px solid #51564d!important;box-shadow:0 18px 48px #000b!important}
 
 /* KODY — pełny kadr oficjalnego ekranu nagród po aktywacji kodu */
 .category-tile[data-category="Kod"]{background-image:linear-gradient(0deg,rgba(5,8,7,.88) 0%,rgba(5,8,7,.18) 68%,rgba(5,8,7,.08) 100%),var(--tile-image)!important;background-size:cover,contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#080b09!important}
+
+/* KODY: kompaktowa lista pionowa zamiast osobnych kart */
+.detail-list.code-list{display:flex;flex-direction:column;gap:0;border:1px solid #4b554b;background:#121815}
+.code-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 18px;border-bottom:1px solid #3b453d;background:linear-gradient(90deg,#202722,#151b17)}
+.code-row:last-child{border-bottom:0}
+.code-row-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.code-row-title strong{font-size:15px;color:#ecefe7}
+.code-state{font:700 9px ui-monospace,monospace;letter-spacing:.08em;padding:4px 6px;border:1px solid}
+.code-state.confirmed{color:#c4d79a;border-color:#71845c}
+.code-state.uncertain{color:#e0b77b;border-color:#927347}
+.code-row p{margin:6px 0;color:#b9c3b7;font-size:12px}
+.code-row-meta{display:flex;gap:8px 18px;flex-wrap:wrap;color:#a5b09f;font-size:11px}
+.code-row-foot{margin-top:7px;color:#899588;font:10px ui-monospace,monospace}
+.code-row-foot a{color:#d7c28f;text-decoration:none}
+.code-row-action{display:flex;align-items:center;gap:10px;min-width:190px;justify-content:flex-end}
+.code-row-action code{font:800 13px ui-monospace,monospace;color:#d8c58f;overflow-wrap:anywhere}
+@media(max-width:650px){.code-row{grid-template-columns:1fr;gap:12px}.code-row-action{justify-content:space-between;min-width:0}}
 </style>
 </head>
 <body>
@@ -149,6 +166,11 @@ const opportunities = [
  {title:"X-Mas Tree — prezenty i skrzynie sezonowe",type:"Wydarzenie",status:"Potwierdzone",reward:"Prezenty, dekoracje drzewka, nagrody ligowe i cztery główne skrzynie X-Mas Tree w loterii Snowmana.",requirements:"Zbieraj prezenty w otwartym świecie, wydarzeniach, zrzutach, logowaniu, przepustce i trybach sesyjnych.",deadline:"Wydarzenie do 13 stycznia 2027; ligi Platinum i Ice do 30 grudnia 2026, 23:59 czasu serwera.",source:"https://store.steampowered.com/news/app/1818450/view/719049336226320024",checked:"28.12.2026",basis:"Oficjalne Patch Notes [09.12.26]"},
  {title:"Gift Zone — wymiana Wrappers",type:"Promocja",status:"Potwierdzone",reward:"Sezonowe kosmetyki, materiały eksploatacyjne i rzadkie przedmioty.",requirements:"Zdobądź Wrappers w wydarzeniu i wymień je w Gift Zone. Sprawdź terminy odbioru prezentów w poczcie.",deadline:"Sklep do 28 stycznia 2027; prezenty z poczty otwórz do 21 stycznia.",source:"https://store.steampowered.com/news/app/1818450/view/719049336226320024",checked:"28.12.2026",basis:"Oficjalne Patch Notes [09.12.26]"},
  {title:"This is For New Year's Pack",type:"Promocja",status:"Potwierdzone",reward:"Fireworks Boxes, szampany, pakiet personalizacji profilu, 25 poziomów sezonu, 15 skrzyń sezonowych i prezenty pod X-Mas Tree.",requirements:"Oferta w sklepie gry. Sprawdź cenę i dostępność w kliencie przed zakupem.",deadline:"Start 30 grudnia 2026; końcowej daty nie podano w sprawdzonym komunikacie.",source:"https://stalverse.com/news/patchnotes",checked:"28.12.2026",basis:"Oficjalne Patch Notes [23.12.26]"}
+ {title:"SM26BLUE",type:"Kod",status:"Niepewne",reward:"Kod wymieniany w aktualizowanych zestawieniach społecznościowych. Dokładna zawartość nagrody i termin nie zostały wiarygodnie potwierdzone.",requirements:"Sprawdź w kliencie EU. Jeśli kod nie zadziała, może być wygasły lub mieć ograniczenia konta.",deadline:"Brak potwierdzonego terminu.",code:"SM26BLUE",source:"https://earncodex.com/games/stalzone/",checked:"29.12.2026",basis:"Zestawienie społecznościowe — niepotwierdzony"},
+ {title:"STALZONESTART — kod powitalny",type:"Kod",status:"Potwierdzone",reward:"Bonus powitalny dla nowych graczy. Szczegółowa zawartość nagrody nie została podana w oficjalnym opisie kanału.",requirements:"Kod powitalny; może być dostępny tylko przy rozpoczynaniu gry / na nowych kontach. Jednorazowa aktywacja.",deadline:"Brak terminu podanego przez oficjalny kanał.",code:"STALZONESTART",source:"https://t.me/stalzone_eng",checked:"29.12.2026",basis:"Opis oficjalnego kanału STALZONE | ENG"},
+ {title:"FRND-EPIV-1255 — STALKER (EU)",type:"Kod",status:"Niepewne",reward:"Bonus powitalny / referral dla nowego gracza po stronie STALKER.",requirements:"EU; tylko dla nowych kont i odpowiedniej frakcji. Bonus powitalny można wybrać tylko raz — nie jest to zwykły kod dla każdego konta.",deadline:"Brak potwierdzonego terminu.",code:"FRND-EPIV-1255",source:"https://insider-gaming.com/stalzone-promo-codes-stalcraft-codes/",checked:"29.12.2026",basis:"Lista kodów powitalnych — źródło zewnętrzne"},
+ {title:"FRND-YGCP-7741 — BANDIT (EU)",type:"Kod",status:"Niepewne",reward:"Bonus powitalny / referral dla nowego gracza po stronie BANDIT.",requirements:"EU; tylko dla nowych kont i odpowiedniej frakcji. Bonus powitalny można wybrać tylko raz — nie jest to zwykły kod dla każdego konta.",deadline:"Brak potwierdzonego terminu.",code:"FRND-YGCP-7741",source:"https://insider-gaming.com/stalzone-promo-codes-stalcraft-codes/",checked:"29.12.2026",basis:"Lista kodów powitalnych — źródło zewnętrzne"}
+
 ];
 const archive=[];
 const categories={
@@ -161,6 +183,10 @@ const categories={
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function codeRow(x){
+ const uncertain=x.status!=="Potwierdzone";
+ return `<article class="code-row"><div class="code-row-main"><div class="code-row-title"><strong>${esc(x.title)}</strong><span class="code-state ${uncertain?"uncertain":"confirmed"}">${uncertain?"DO SPRAWDZENIA":"POTWIERDZONY"}</span></div><p>${esc(x.reward)}</p><div class="code-row-meta">${esc(x.requirements)} <span>Termin: ${esc(x.deadline)}</span></div><div class="code-row-foot">${esc(x.basis||"Źródło")} · sprawdzono: ${esc(x.checked||"—")} · <a href="${esc(x.source)}" target="_blank" rel="noopener">ŹRÓDŁO ↗</a></div></div><div class="code-row-action"><code>${esc(x.code||"")}</code><button type="button" class="copy-code" data-copy="${esc(x.code||"")}">KOPIUJ</button></div></article>`;
+}
 function card(x,expired=false){
  return `<article class="detail-card"><div class="detail-card-top"><span class="detail-tag">${esc(x.type)}</span><span class="detail-status ${expired?"ended":"live"}">${expired?"ZAKOŃCZONE":esc(x.status)}</span></div><h4>${esc(x.title)}</h4><p class="detail-reward">${esc(x.reward)}</p>${x.code?`<div class="promo-code"><span>${esc(x.code)}</span><button type="button" class="copy-code" data-copy="${esc(x.code)}">KOPIUJ KOD</button></div>`:""}<div class="detail-meta"><div>WYMAGANIA<strong>${esc(x.requirements)}</strong></div><div>TERMIN<strong>${esc(expired?x.endedAt||x.deadline:x.deadline)}</strong></div><div>SPRAWDZONO<strong>${esc(x.checked||"Brak daty")}</strong></div></div><div class="detail-foot"><span>${esc(x.basis||"Źródło")}</span>${x.source?`<a href="${esc(x.source)}" target="_blank" rel="noopener">ŹRÓDŁO PIERWOTNE ↗</a>`:""}</div></article>`;
 }
@@ -180,7 +206,8 @@ function renderDetail(){
  const q=$("detailSearch").value.trim().toLowerCase();
  let items=key==="Archiwum"?archive.filter(x=>{const t=Date.parse(x.endedAt||"");return Number.isFinite(t)&&t<=Date.now()&&t>=Date.now()-30*86400000;}):opportunities.filter(x=>x.type===key);
  items=items.filter(x=>[x.title,x.reward,x.requirements,x.code,x.deadline].join(" ").toLowerCase().includes(q));
- $("detailList").innerHTML=items.length?items.map(x=>card(x,key==="Archiwum")).join(""):`<div class="detail-empty"><div class="empty-mark">◈</div><h4>${key==="Kod"?"Brak kolejnych potwierdzonych kodów":key==="Twitch Drops"?"Brak potwierdzonej aktywnej kampanii Drops":key==="Giveaway"?"Brak potwierdzonego aktywnego rozdania":"W tej sekcji nie ma obecnie wpisów"}</h4><p>Nie będziemy uzupełniać tej listy starymi lub niezweryfikowanymi informacjami. Wróć później — sekcja zostanie uzupełniona po potwierdzeniu nowej okazji.</p></div>`;
+ $("detailList").classList.toggle("code-list",key==="Kod");
+ $("detailList").innerHTML=items.length?items.map(x=>key==="Kod"?codeRow(x):card(x,key==="Archiwum")).join(""):`<div class="detail-empty"><div class="empty-mark">◈</div><h4>${key==="Kod"?"Brak kolejnych potwierdzonych kodów":key==="Twitch Drops"?"Brak potwierdzonej aktywnej kampanii Drops":key==="Giveaway"?"Brak potwierdzonego aktywnego rozdania":"W tej sekcji nie ma obecnie wpisów"}</h4><p>Nie będziemy uzupełniać tej listy starymi lub niezweryfikowanymi informacjami. Wróć później — sekcja zostanie uzupełniona po potwierdzeniu nowej okazji.</p></div>`;
 }
 document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>openCategory(b.dataset.category)));
 $("backHome").addEventListener("click",()=>{$("categoryView").hidden=true;$("homeView").hidden=false;history.replaceState(null,"",location.pathname+location.search);$("homeView").scrollIntoView({behavior:"smooth",block:"start"});});
