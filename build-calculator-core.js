@@ -20,15 +20,25 @@ function readProperties(item){
 }
 function isBeneficial(row){return /^53C/i.test(row.color)}
 function isContamination(key){return /(radiation|thermal|biological|psycho|frost)_accumulation$/.test(key||'')}
-function calculateArtifactStat(row,quality=175,level=0,effectiveness=100){
+function artifactMultiplier(row,quality=175,level=0,effectiveness=100){
  if(!isBeneficial(row))return null;
- const base=typeof row.max==='number'?row.max:row.value;
- if(typeof base!=='number')return null;
  const q=Math.min(175,Math.max(100,Number(quality)||100))/100;
  const l=Math.min(15,Math.max(0,Number(level)||0));
  const levelMultiplier=1+0.3*l/15;
  const effectMultiplier=isContamination(row.key)?1:(Number(effectiveness)||100)/100;
- return base*q*levelMultiplier*effectMultiplier;
+ return q*levelMultiplier*effectMultiplier;
+}
+function calculateArtifactRange(row,quality=175,level=0,effectiveness=100){
+ const multiplier=artifactMultiplier(row,quality,level,effectiveness);
+ if(multiplier===null)return null;
+ const min=typeof row.min==='number'?row.min:row.value;
+ const max=typeof row.max==='number'?row.max:row.value;
+ if(typeof min!=='number'||typeof max!=='number')return null;
+ return {min:min*multiplier,max:max*multiplier};
+}
+function calculateArtifactStat(row,quality=175,level=0,effectiveness=100){
+ const range=calculateArtifactRange(row,quality,level,effectiveness);
+ return range===null?null:range.max;
 }
 function containerProperties(item){
  const rows=readProperties(item);
@@ -41,10 +51,10 @@ function sumArtifactStats(artifacts,effectiveness=100){
  for(const artifact of artifacts||[]){
   for(const row of readProperties(artifact)){
    if(!row.property)continue;
-   const value=calculateArtifactStat(row,artifact._quality,artifact._level,effectiveness);
-   if(value===null)continue;
-   totals[row.key]??={key:row.key,label:row.label,value:0};
-   totals[row.key].value+=value;
+   const range=calculateArtifactRange(row,artifact._quality,artifact._level,effectiveness);
+   if(range===null)continue;
+   totals[row.key]??={key:row.key,label:row.label,min:0,max:0,value:0};
+   totals[row.key].min+=range.min;totals[row.key].max+=range.max;totals[row.key].value+=range.max;
   }
  }
  return Object.values(totals);
@@ -72,6 +82,6 @@ function contaminationTotals(artifacts,innerProtection=0){
   return {...row,frost,afterInnerProtection:{min:apply(row.min),max:apply(row.max)}};
  });
 }
-root.StalzoneCalculatorCore={readProperties,isBeneficial,isContamination,calculateArtifactStat,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals};
+root.StalzoneCalculatorCore={readProperties,isBeneficial,isContamination,calculateArtifactStat,calculateArtifactRange,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.StalzoneCalculatorCore;
 })(globalThis);
