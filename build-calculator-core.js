@@ -65,5 +65,5 @@ function contaminationTotals(artifacts,innerProtection=0){
   return {...row,frost,afterInnerProtection:{min:apply(row.min),max:apply(row.max)}};
  });
 }
-root.StalzoneCalculatorCore={readProperties,isBeneficial,isContamination,calculateArtifactStat,containerProperties,sumArtifactStats,contaminationTotals};
+root.StalzoneCalculatorCore={readProperties,isBeneficial,isContamination,calculateArtifactStat,containerProperties,sumArtifactStats,contaminationTotals};\nif(typeof module!=='undefined'&&module.exports)module.exports=root.StalzoneCalculatorCore;
 })(globalThis);
