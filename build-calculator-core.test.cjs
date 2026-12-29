@@ -89,6 +89,14 @@ test('artifact quality and level sliders have live value labels',()=>{
  assert.match(ui,/\[data-level-value=/);
 });
 
+
+test('removing a container does not silently discard selected artifacts',()=>{
+ const fs=require('node:fs');
+ const ui=fs.readFileSync('build-calculator.js','utf8');
+ assert.match(ui,/if\(b\.dataset\.clear==='container'\)\{state\.items\.container=null\}/);
+ assert.doesNotMatch(ui,/if\(b\.dataset\.clear==='container'\)\{state\.items\.container=null;state\.items\.artifacts=\[\]\}/);
+});
+
 test('HTML loads the calculation core before the UI',()=>{
  const fs=require('node:fs');
  const html=fs.readFileSync('build-calculator.html','utf8');
