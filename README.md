@@ -21,7 +21,7 @@ Kalkulator wyposażenia znajduje się na osobnej stronie `build-calculator.html`
 
 Katalog przedmiotów jest pobierany z oficjalnej bazy EXBO: https://github.com/EXBO-Studio/stalzone-database
 
-Build Lab uses a Polish interface with English in-game item names and a visual item catalogue with image cards for armor, backpacks/containers, artifacts and buffs (food, drinks and medicine). It loads official item icons from the EXBO database, supports artifact quality and upgrade levels, applies container properties and preserves source value ranges. Inventory and saved builds are stored locally in the user's browser.
+Build Lab ma polski interfejs, angielskie nazwy przedmiotów z gry oraz wizualny katalog kart z grafikami: pancerze, plecaki i kontenery, artefakty oraz buffy (jedzenie, napoje i medycyna). Ikony pochodzą z oficjalnej bazy EXBO. Kalkulator obsługuje jakość i poziomy ulepszeń artefaktów, uwzględnia właściwości kontenerów i zachowuje zakresy wartości ze źródła. Ekwipunek i zapisane zestawy są przechowywane lokalnie w przeglądarce użytkownika.
 
 ### Ważne założenia
 
