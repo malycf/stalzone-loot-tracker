@@ -1,0 +1,39 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const C=require('./build-calculator-core.js');
+const tr=(key,en)=>({key,lines:{en}});
+const range=(key,en,min,max,color='53C353')=>({type:'range',name:tr(key,en),min,max,formatted:{nameColor:color,value:{en:'['+min+'; '+max+']'}}});
+const artifact=(quality=150,level=15)=>({_quality:quality,_level:level,infoBlocks:[{elements:[
+ range('stalker.artefact_properties.factor.stamina_bonus','Stamina',10,12),
+ range('stalker.artefact_properties.factor.psycho_accumulation','Psyonics',-20,-15),
+ range('stalker.artefact_properties.factor.health_bonus','Vitality',-8,-6.8,'C15252'),
+ range('stalker.artefact_properties.factor.radiation_accumulation','Radiation',4,6,'C15252'),
+ range('stalker.artefact_properties.factor.frost_accumulation','Frost',3,4,'C15252')
+]}]});
+test('positive artifact stat uses max range, rarity, level and container effectiveness',()=>{
+ const a=artifact();const row=C.readProperties(a)[0];
+ assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-28.08)<1e-9);
+});
+test('infection purge is not multiplied by container effectiveness',()=>{
+ const a=artifact();const row=C.readProperties(a)[1];
+ assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-(-29.25))<1e-9);
+});
+test('red downside is not incorrectly scaled as a benefit',()=>{
+ const a=artifact();const row=C.readProperties(a)[2];
+ assert.equal(C.calculateArtifactStat(row,150,15,120),null);
+});
+test('inner protection reduces positive non-frost accumulation but never frost',()=>{
+ const hazards=C.contaminationTotals([artifact()],50);
+ const rad=hazards.find(x=>x.key.endsWith('radiation_accumulation'));
+ const frost=hazards.find(x=>x.key.endsWith('frost_accumulation'));
+ assert.deepEqual(rad.afterInnerProtection,{min:2,max:3});
+ assert.deepEqual(frost.afterInnerProtection,{min:3,max:4});
+});
+test('container properties read capacity, effectiveness and inner protection',()=>{
+ const item={infoBlocks:[{elements:[
+ {type:'numeric',name:tr('stalker.tooltip.backpack.info.size','Capacity'),value:7},
+ {type:'numeric',name:tr('stalker.tooltip.backpack.stat_name.effectiveness','Effectiveness'),value:97},
+ {type:'numeric',name:tr('stalker.tooltip.backpack.stat_name.inner_protection','Inner protection'),value:60}
+]}]};
+ assert.deepEqual(C.containerProperties(item),{capacity:7,effectiveness:97,innerProtection:60});
+});
