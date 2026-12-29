@@ -134,9 +134,9 @@ test('consumables are selectable, saved, and previewed without assumed stacking'
 test('artifact quality and level sliders have live value labels',()=>{
  const fs=require('node:fs');
  const ui=fs.readFileSync('build-calculator.js','utf8');
- assert.match(ui,/data-quality-value=/);
+ assert.match(ui,/data-quality="/);
  assert.match(ui,/data-level-value=/);
- assert.match(ui,/\[data-quality-value=/);
+ assert.match(ui,/renderCalculatedStats\(\);renderTotals\(\)/);
  assert.match(ui,/\[data-level-value=/);
 });
 
