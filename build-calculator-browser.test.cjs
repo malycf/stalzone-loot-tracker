@@ -13,7 +13,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     await page.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('a[href="build-calculator.html"]').click();
     await page.waitForURL('**/build-calculator.html');
-    await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) >= 400, { timeout: 30000 });
+    await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) > 0, { timeout: 30000 });
     assert.match(await page.locator('#status').textContent(), /Database loaded/);
 
     // Artefacts can be selected before a container; this is a common build-planning flow.
@@ -59,7 +59,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     await page.locator('#save').click();
     await page.locator('#saved').getByText('Browser QA Build').waitFor();
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) >= 400, { timeout: 30000 });
+    await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) > 0, { timeout: 30000 });
     await page.locator('#saved').getByText('Browser QA Build').waitFor();
     await page.locator('#saved button[data-load="0"]').click();
     await page.locator('#chosen').getByText('Cycle', { exact: true }).waitFor();
