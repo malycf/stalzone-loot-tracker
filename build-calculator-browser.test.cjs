@@ -17,14 +17,14 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     assert.match(await page.locator('#status').textContent(), /Database loaded/);
 
     // Artefacts can be selected before a container; this is a common build-planning flow.
-    await page.locator('#category').selectOption('artefact');
+    await page.locator('#categoryTabs button[data-category="artefact"]').click();
     await page.locator('#search').fill('Cycle');
     const cycleRow = page.locator('.item').filter({ hasText: 'Cycle' }).first();
     await cycleRow.locator('button[data-add]').click();
     await page.locator('#chosen').getByText('Cycle', { exact: true }).waitFor();
     assert.match(await page.locator('#slotInfo').textContent(), /temporary limit: 10 artifacts/);
 
-    await page.locator('#category').selectOption('containers');
+    await page.locator('#categoryTabs button[data-category="backpack-container"]').click();
     await page.locator('#search').fill('Sheaf Container');
     const containerRow = page.locator('.item').filter({ hasText: 'Sheaf Container' }).first();
     await containerRow.locator('button[data-add]').click();
@@ -47,7 +47,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     assert.match(adjustedTotals, /19,05/);
     assert.match(adjustedTotals, /22,41/);
 
-    await page.locator('#category').selectOption('supply/food');
+    await page.locator('#categoryTabs button[data-category="buffs"]').click();
     await page.locator('#search').fill('Chocolate Ice Cream');
     const foodRow = page.locator('.item').filter({ hasText: 'Chocolate Ice Cream' }).first();
     await foodRow.locator('button[data-add]').click();
@@ -75,7 +75,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     await corrupt.addInitScript(() => localStorage.setItem('sz-build-inventory', '{broken-json'));
     await corrupt.goto(`${BASE_URL}/build-calculator.html`, { waitUntil: 'domcontentloaded' });
     await corrupt.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) >= 400, { timeout: 30000 });
-    await corrupt.locator('#category').selectOption('artefact');
+    await corrupt.locator('#categoryTabs button[data-category="artefact"]').click();
     await corrupt.locator('#search').fill('Cycle');
     const corruptRow = corrupt.locator('.item').filter({ hasText: 'Cycle' }).first();
     await corruptRow.locator('button[data-own]').click();
