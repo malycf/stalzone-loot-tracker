@@ -555,3 +555,33 @@ input:focus{border-color:#9eae77;box-shadow:0 0 0 2px #9eae7724,inset 0 2px 5px 
   margin:0;
   color:#dce1d5;
 }
+
+
+/* BUILD LAB — armor upgrade level controls */
+.armor-config{
+  margin:0 0 12px 54px;
+  padding:10px 12px;
+  border:1px solid #65704f;
+  border-left:3px solid #9eae77;
+  background:linear-gradient(110deg,#202720,#171d19);
+  min-width:0;
+}
+.armor-config .level-control{
+  max-width:100%;
+}
+.armor-config .stepper{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  max-width:100%;
+}
+.armor-config .stepper input{
+  width:76px;
+  min-width:60px;
+  text-align:center;
+}
+.armor-config .control-hint{
+  margin:7px 0 0;
+  max-width:760px;
+  line-height:1.45;
+}
