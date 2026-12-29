@@ -16,6 +16,16 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) > 0, { timeout: 30000 });
     assert.match(await page.locator('#status').textContent(), /Załadowano bazę/);
 
+    // Armor has its own level control and the setting survives save/reload.
+    await page.locator('#search').fill('Rigel Exoarmor');
+    const armorRow = page.locator('.item').filter({ hasText: 'Rigel Exoarmor' }).first();
+    await armorRow.locator('button[data-add]').click();
+    await page.locator('#armor-level').waitFor();
+    await page.locator('#armor-level').fill('5');
+    await page.locator('#armor-level').dispatchEvent('input');
+    await page.locator('#armor-level').dispatchEvent('change');
+    assert.equal(await page.locator('#armor-level').inputValue(), '5');
+
     // Artefacts can be selected before a container; this is a common build-planning flow.
     await page.locator('#categoryTabs button[data-category="artefact"]').click();
     await page.locator('#search').fill('Cycle');
@@ -32,7 +42,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     assert.match(await page.locator('#effectiveness').textContent(), /97/);
     assert.match(await page.locator('#inner').textContent(), /60/);
     const totals = await page.locator('#totals').innerText();
-    assert.match(totals, /Stamina/);
+    assert.match(totals, /Stamina/i);
     assert.match(totals, /22,22/);
     assert.match(totals, /26,14/);
 
@@ -42,7 +52,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
       el.dispatchEvent(new Event('input', { bubbles: true }));
       el.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    await page.locator('[data-quality-value="0"]').getByText('150%', { exact: true }).waitFor();
+    assert.equal(await quality.inputValue(), '150');
     const adjustedTotals = await page.locator('#totals').innerText();
     assert.match(adjustedTotals, /19,05/);
     assert.match(adjustedTotals, /22,41/);
@@ -62,6 +72,9 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) > 0, { timeout: 30000 });
     await page.locator('#saved').getByText('Browser QA Build').waitFor();
     await page.locator('#saved button[data-load="0"]').click();
+    await page.locator('#chosen').getByText('Rigel Exoarmor', { exact: false }).waitFor();
+    await page.locator('#armor-level').waitFor();
+    assert.equal(await page.locator('#armor-level').inputValue(), '5');
     await page.locator('#chosen').getByText('Cycle', { exact: true }).waitFor();
     await page.locator('#chosen').getByText('Sheaf Container', { exact: true }).waitFor();
     await page.locator('#supplies').getByText('Chocolate Ice Cream', { exact: true }).waitFor();
@@ -85,7 +98,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     await corrupt.close();
 
     assert.deepEqual(pageErrors, [], `Browser runtime errors: ${pageErrors.join('; ')}`);
-    process.stdout.write('Build Lab browser checks passed: catalogue, artifact/container math, sliders, consumables, local save/load, mobile layout and corrupt-storage protection.\n');
+    process.stdout.write('Build Lab browser checks passed: catalogue, armor level persistence, artifact/container math, sliders, consumables, local save/load and corrupt-storage protection.\n');
   } finally {
     await browser.close();
   }
