@@ -163,7 +163,7 @@ test('local storage reads are guarded and reject malformed or non-array data',()
  assert.match(ui,/saved\.map\(\(item,index\)=>item&&typeof item==='object'&&!Array\.isArray\(item\)/);
  assert.match(ui,/function saveBuild\(\)\{try\{/);
  assert.match(ui,/if\(saved===null\)\{showStatus\('Saved builds are corrupted\. Existing data was not overwritten\.'\);return\}/);
- assert.match(ui,/async function loadBuild\(i\)\{try\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
+ assert.match(ui,/async function loadBuild\(index\)\{try\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
 });
 
 test('loading a saved build is transactional and handles corrupt local storage',()=>{
