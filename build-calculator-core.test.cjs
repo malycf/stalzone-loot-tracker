@@ -53,3 +53,13 @@ test('threshold blocks are typed separately from numeric properties',()=>{
  assert.equal(row.value,0);
  assert.equal(row.property,'radiation_accumulation');
 });
+
+test('browser UI script has valid JavaScript syntax',()=>{
+ const fs=require('node:fs');
+ assert.doesNotThrow(()=>new Function(fs.readFileSync('build-calculator.js','utf8')));
+});
+test('HTML loads the calculation core before the UI',()=>{
+ const fs=require('node:fs');
+ const html=fs.readFileSync('build-calculator.html','utf8');
+ assert.ok(html.indexOf('build-calculator-core.js')<html.indexOf('build-calculator.js'));
+});
