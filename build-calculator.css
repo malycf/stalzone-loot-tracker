@@ -452,3 +452,30 @@ input:focus{border-color:#9eae77;box-shadow:0 0 0 2px #9eae7724,inset 0 2px 5px 
   background:linear-gradient(110deg,#40391f,#292516);
   box-shadow:inset 0 0 0 1px #ddc04d33,0 0 7px #ddc04d22;
 }
+
+
+/* BUILD LAB — symetryczne rozmieszczenie filtrów w katalogu */
+.catalog-panel #categoryTabs{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:8px;
+}
+.catalog-panel #rankFilters{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:8px;
+}
+.catalog-panel #mode{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:8px;
+}
+.catalog-panel #mode button{
+  flex:0 0 auto;
+}
