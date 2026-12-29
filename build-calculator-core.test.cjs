@@ -54,6 +54,9 @@ test('EXBO Cycle and Sheaf Container sample produce a stable build result',()=>{
  const bio=hazards.find(x=>x.key.endsWith('biological_accumulation'));
  assert.ok(Math.abs(bio.min-(-142.8))<1e-9);
  assert.ok(Math.abs(bio.max-(-121.38))<1e-9);
+ const allTotals=C.sumArtifactStats([cycle],C.containerProperties(sheaf).effectiveness);
+ assert.equal(allTotals.some(x=>x.key.endsWith('biological_accumulation')),false);
+ assert.ok(allTotals.some(x=>x.key.endsWith('bleeding_accumulation')));
  const bleed=C.sumArtifactStats([cycle],C.containerProperties(sheaf).effectiveness).find(x=>x.key.endsWith('bleeding_accumulation'));
  assert.ok(Math.abs(bleed.min-(-23.765))<1e-9);
  assert.ok(Math.abs(bleed.max-(-20.20025))<1e-9);
