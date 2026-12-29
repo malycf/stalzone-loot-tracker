@@ -22,7 +22,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     const cycleRow = page.locator('.item').filter({ hasText: 'Cycle' }).first();
     await cycleRow.locator('button[data-add]').click();
     await page.locator('#chosen').getByText('Cycle', { exact: true }).waitFor();
-    assert.match(await page.locator('#slotInfo').textContent(), /tymczasowy limit 10 artefaktów/);
+    assert.match(await page.locator('#slotInfo').textContent(), /tymczasowy limit:? 10 artefaktów/);
 
     await page.locator('#categoryTabs button[data-category="backpack-container"]').click();
     await page.locator('#search').fill('Sheaf Container');
