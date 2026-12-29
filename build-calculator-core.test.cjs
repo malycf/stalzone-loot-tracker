@@ -10,6 +10,31 @@ const artifact=(quality=150,level=15)=>({_quality:quality,_level:level,infoBlock
  range('stalker.artefact_properties.factor.radiation_accumulation','Radiation',4,6,'C15252'),
  range('stalker.artefact_properties.factor.frost_accumulation','Frost',3,4,'C15252')
 ]}]});
+test('range-valued stats remain ranges after quality and container multipliers',()=>{
+ const a={_quality:175,_level:0,infoBlocks:[{elements:[
+  range('stalker.artefact_properties.factor.stamina_bonus','Stamina',13.09,15.4)
+ ]}]};
+ const result=C.calculateArtifactRange(C.readProperties(a)[0],175,0,97);
+ assert.ok(Math.abs(result.min-22.220275)<1e-9);
+ assert.ok(Math.abs(result.max-26.1315)<1e-9);
+ const totals=C.sumArtifactStats([a],97)[0];
+ assert.equal(totals.range,true);
+ assert.ok(Math.abs(totals.min-22.220275)<1e-9);
+ assert.ok(Math.abs(totals.max-26.1315)<1e-9);
+});
+test('real EXBO translation-shaped item properties are parsed and labels preserved',()=>{
+ const item={infoBlocks:[{elements:[{
+  type:'range',
+  name:{key:'stalker.artefact_properties.factor.stamina_bonus',lines:{en:'Stamina'}},
+  min:13.09,max:15.4,
+  formatted:{value:{en:'[+13.09%; +15.4%]'},nameColor:'53C353'}
+ }]}]};
+ const row=C.readProperties(item)[0];
+ assert.equal(row.key,'stalker.artefact_properties.factor.stamina_bonus');
+ assert.equal(row.label,'Stamina');
+ assert.equal(row.type,'range');
+ assert.equal(C.calculateArtifactRange(row,175,0,97).min,22.220275);
+});
 test('positive artifact stat uses max range, rarity, level and container effectiveness',()=>{
  const a=artifact();const row=C.readProperties(a)[0];
  assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-28.08)<1e-9);
