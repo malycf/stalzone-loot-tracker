@@ -9,6 +9,7 @@ const qualityTiers=[{name:'Common',color:'white',value:100,min:90},{name:'Uncomm
 const clamp=(value,min,max)=>Math.min(max,Math.max(min,Number(value)||min));
 const clampQuality=value=>Math.round(clamp(value,90,175)*10)/10;
 const clampArmorLevel=value=>Math.round(clamp(value,0,15));
+// Armor upgrade increments are item-specific; bullet resistance stays at base until its verified table is available.
 const formatQuality=value=>Number(value).toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1});
 const formatRange=(min,max)=>'Min. '+formatNumber(min)+' · Maks. '+formatNumber(max);
 const pathOf=x=>String(x?.data||'').replace(/^\//,'');
