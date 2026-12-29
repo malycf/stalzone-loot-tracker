@@ -1,7 +1,7 @@
 name: Build Lab calculation tests
 on:
   push:
-    branches: [feature/build-calculator-foundation]
+    branches: [main, feature/build-calculator-foundation]
     paths:
       - 'build-calculator-core.js'
       - 'build-calculator-core.test.cjs'
@@ -17,10 +17,10 @@ on:
       - '.github/workflows/build-calculator-tests.yml'
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: node --test build-calculator-core.test.cjs
