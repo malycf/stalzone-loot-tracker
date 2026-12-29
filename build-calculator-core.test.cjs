@@ -97,9 +97,11 @@ test('removing a container does not silently discard selected artifacts',()=>{
  assert.doesNotMatch(ui,/if\(b\.dataset\.clear==='container'\)\{state\.items\.container=null;state\.items\.artifacts=\[\]\}/);
 });
 
-test('loading a saved build is transactional and preserves the current build on fetch failure',()=>{
+test('loading a saved build is transactional and handles corrupt local storage',()=>{
  const fs=require('node:fs');
  const ui=fs.readFileSync('build-calculator.js','utf8');
+ assert.ok(ui.includes("try{const saved=JSON.parse(localStorage.getItem('sz-build-saved')||'[]');const x=saved[i]"));
+ assert.ok(ui.includes("if(!x){showStatus('Nie znaleziono zapisanego buildu.');return}"));
  assert.ok(ui.includes('const next={armor:null,container:null,artifacts:[],supplies:[]}'));
  assert.ok(ui.includes('next.artifacts.push(a)'));
  assert.ok(ui.includes('next.supplies.push(item)'));
