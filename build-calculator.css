@@ -45,7 +45,7 @@ a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer;color:var(
 .quality-preset b{font-size:11px;color:var(--text)}
 .quality-preset.active{box-shadow:inset 0 0 0 1px currentColor;background:#202a36}
 .quality-white{color:#e9edf2;border-color:#8995a2}.quality-green{color:#67c98b;border-color:#39875a}.quality-blue{color:#64aef0;border-color:#397cb7}.quality-purple{color:#b486ec;border-color:#8055ae}.quality-red{color:#ed6872;border-color:#a83d49}.quality-yellow{color:#e9ca59;border-color:#aa8d2f}
-.stepper{display:grid;grid-template-columns:38px minmax(70px,110px) 38px;gap:6px;align-items:center}
+.stepper{display:grid;grid-template-columns:38px minmax(70px,110px) 38px auto;gap:6px;align-items:center}
 .stepper button{font-size:19px;line-height:1;padding:5px}
 .control-hint{font-size:10px;color:var(--muted);margin:6px 0 0}
 .stat{display:flex;justify-content:space-between;align-items:center;gap:12px}
