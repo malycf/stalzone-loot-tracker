@@ -78,6 +78,7 @@ const { chromium } = require('playwright');
     await corruptRow.locator('button[data-own]').click();
     assert.match(await corrupt.locator('#status').textContent(), /Dane ekwipunku są uszkodzone/);
     assert.equal(await corrupt.evaluate(() => localStorage.getItem('sz-build-inventory')), '{broken-json');
+    assert.match(await corrupt.locator('.item').filter({ hasText: 'Cycle' }).first().locator('button[data-own]').innerText(), /＋ Mam/);
     await corrupt.close();
 
     assert.deepEqual(pageErrors, [], `Browser runtime errors: ${pageErrors.join('; ')}`);
