@@ -22,7 +22,7 @@ function isBeneficial(row){return /^53C/i.test(row.color)}
 function isContamination(key){return /(radiation|thermal|biological|psycho|frost)_accumulation$/.test(key||'')}
 function artifactMultiplier(row,quality=175,level=0,effectiveness=100){
  if(!isBeneficial(row))return null;
- const q=Math.min(175,Math.max(100,Number(quality)||100))/100;
+ const q=Math.min(175,Math.max(90,Number(quality)||90))/100;
  const l=Math.min(15,Math.max(0,Number(level)||0));
  const levelMultiplier=1+0.3*l/15;
  const effectMultiplier=isContamination(row.key)?1:(Number(effectiveness)||100)/100;
@@ -67,7 +67,7 @@ function contaminationTotals(artifacts,innerProtection=0){
    const baseMin=typeof row.min==='number'?row.min:row.value;
    const baseMax=typeof row.max==='number'?row.max:row.value;
    if(typeof baseMin!=='number'||typeof baseMax!=='number')continue;
-   const quality=Math.min(175,Math.max(100,Number(artifact._quality)||100))/100;
+   const quality=Math.min(175,Math.max(90,Number(artifact._quality)||90))/100;
    const level=Math.min(15,Math.max(0,Number(artifact._level)||0));
    const purgeMultiplier=isBeneficial(row)?quality*(1+0.3*level/15):1;
    const min=baseMin*purgeMultiplier;
