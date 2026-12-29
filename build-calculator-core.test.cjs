@@ -151,7 +151,8 @@ test('local storage reads are guarded and reject malformed or non-array data',()
  assert.match(ui,/function readStoredArray\(key\)\{try\{const raw=localStorage\.getItem\(key\);if\(raw===null\)return \[\];const value=JSON\.parse\(raw\);if\(!Array\.isArray\(value\)\)throw Error/);
  assert.match(ui,/const initialInventory=readStoredArray\('sz-build-inventory'\)/);
  assert.match(ui,/inventory:new Set\(initialInventory\|\|\[\]\)/);
- assert.match(ui,/function saveInventory\(\)\{try\{localStorage\.setItem/);
+ assert.match(ui,/function saveInventory\(\)\{if\(state\.inventoryCorrupt\)/);
+ assert.match(ui,/localStorage\.setItem\('sz-build-inventory'/);
  assert.match(ui,/inventoryCorrupt:initialInventory===null/);
  assert.match(ui,/function saveInventory\(\)\{if\(state\.inventoryCorrupt\)\{showStatus\('Dane ekwipunku są uszkodzone\. Nie nadpisano ich\.'/);
  assert.match(ui,/function renderSaved\(\)\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
