@@ -486,3 +486,33 @@ input:focus{border-color:#9eae77;box-shadow:0 0 0 2px #9eae7724,inset 0 2px 5px 
   justify-content:center;
   gap:4px;
 }
+
+
+/* BUILD LAB — keep artifact quality controls and value inside their panel */
+.artifact-config,
+.artifact-controls,
+.quality-control{
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.number-control{
+  display:grid;
+  grid-template-columns:32px minmax(0,92px) 32px auto max-content;
+  align-items:center;
+  gap:5px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.number-control input{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.number-control b{
+  min-width:0;
+  white-space:nowrap;
+}
