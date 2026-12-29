@@ -7,9 +7,9 @@ function readProperties(item){
   for(const element of block?.elements||[]){
    const key=element?.name?.key||element?.key?.key||'';
    const name=english(element?.name||element?.key);
-   const match=key.match(/stalker\\.artefact_properties\\.factor\\.(.+)$/);
+   const prefix='stalker.artefact_properties.factor.';const property=key.startsWith(prefix)?key.slice(prefix.length):null;
    const formatted=element?.formatted?.value?.en||element?.formatted?.en||(typeof element?.formatted==='string'?element.formatted:'');
-   const common={key,label:name,property:match?.[1]||null,block:blockIndex,color:element?.formatted?.nameColor||''};
+   const common={key,label:name,property,block:blockIndex,color:element?.formatted?.nameColor||''};
    if(element.type==='numeric'&&typeof element.value==='number')rows.push({...common,type:'numeric',value:element.value,formatted:formatted||String(element.value)});
    else if(element.type==='range'&&typeof element.min==='number'&&typeof element.max==='number')rows.push({...common,type:'range',min:element.min,max:element.max,formatted:formatted||'['+element.min+'; '+element.max+']'});
    else if(element.type==='threshold')rows.push({...common,type:'threshold',value:element.value,limit:element.limit,withinLimit:element.withinLimit,formatted:String(element.value??'')});
