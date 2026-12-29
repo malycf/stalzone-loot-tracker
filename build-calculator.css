@@ -53,3 +53,11 @@ a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer;color:var(
 .stat b{font-size:12px;text-align:right;margin:0;white-space:normal}
 @media(max-width:1120px){.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.catalog-panel{grid-column:1/-1}.item-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.build-panel,.results-panel{position:static;max-height:none}}
 @media(max-width:700px){.workspace{grid-template-columns:1fr}.catalog-panel{grid-column:auto}.item-grid{grid-template-columns:1fr}.build-panel,.results-panel{position:static;max-height:none}}
+
+/* Czytelny układ parametrów i sterowanie jakością artefaktów */
+#stats.stat-grid{grid-template-columns:minmax(0,1fr)}
+.number-control{display:grid;grid-template-columns:34px minmax(65px,100px) 34px auto auto;gap:6px;align-items:center;max-width:260px}
+.number-control button{font-size:18px;line-height:1;padding:5px}
+.number-control input{margin:0;min-width:0}
+.number-control span{margin-left:-2px}
+.number-control b{white-space:nowrap}
