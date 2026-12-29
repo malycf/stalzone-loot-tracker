@@ -190,7 +190,11 @@ function codeRow(x){
 function card(x,expired=false){
  return `<article class="detail-card"><div class="detail-card-top"><span class="detail-tag">${esc(x.type)}</span><span class="detail-status ${expired?"ended":"live"}">${expired?"ZAKOŃCZONE":esc(x.status)}</span></div><h4>${esc(x.title)}</h4><p class="detail-reward">${esc(x.reward)}</p>${x.code?`<div class="promo-code"><span>${esc(x.code)}</span><button type="button" class="copy-code" data-copy="${esc(x.code)}">KOPIUJ KOD</button></div>`:""}<div class="detail-meta"><div>WYMAGANIA<strong>${esc(x.requirements)}</strong></div><div>TERMIN<strong>${esc(expired?x.endedAt||x.deadline:x.deadline)}</strong></div><div>SPRAWDZONO<strong>${esc(x.checked||"Brak daty")}</strong></div></div><div class="detail-foot"><span>${esc(x.basis||"Źródło")}</span>${x.source?`<a href="${esc(x.source)}" target="_blank" rel="noopener">ŹRÓDŁO PIERWOTNE ↗</a>`:""}</div></article>`;
 }
-function openCategory(key){
+function showHome(){
+ $("categoryView").hidden=true;$("homeView").hidden=false;
+ $("homeView").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function openCategory(key,addHistory=true){
  const cfg=categories[key];if(!cfg)return;
  $("homeView").hidden=true;$("categoryView").hidden=false;
  $("categoryEyebrow").textContent=cfg.eyebrow;$("categoryTitle").textContent=cfg.title;$("categoryIntro").textContent=cfg.intro;
@@ -198,8 +202,13 @@ function openCategory(key){
  $("detailTools").hidden=key==="Archiwum";
  $("categoryView").dataset.category=key;
  renderDetail();
- history.replaceState(null,"","#"+key.toLowerCase().replaceAll(" ","-"));
+ const hash="#"+key.toLowerCase().replaceAll(" ","-");
+ if(addHistory&&location.hash!==hash)history.pushState({category:key},"",hash);
  $("categoryView").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function syncViewWithHistory(){
+ const key=Object.keys(categories).find(k=>"#"+k.toLowerCase().replaceAll(" ","-")===location.hash);
+ if(key)openCategory(key,false);else showHome();
 }
 function renderDetail(){
  const key=$("categoryView").dataset.category;
@@ -209,12 +218,19 @@ function renderDetail(){
  $("detailList").classList.toggle("code-list",key==="Kod");
  $("detailList").innerHTML=items.length?items.map(x=>key==="Kod"?codeRow(x):card(x,key==="Archiwum")).join(""):`<div class="detail-empty"><div class="empty-mark">◈</div><h4>${key==="Kod"?"Brak kolejnych potwierdzonych kodów":key==="Twitch Drops"?"Brak potwierdzonej aktywnej kampanii Drops":key==="Giveaway"?"Brak potwierdzonego aktywnego rozdania":"W tej sekcji nie ma obecnie wpisów"}</h4><p>Nie będziemy uzupełniać tej listy starymi lub niezweryfikowanymi informacjami. Wróć później — sekcja zostanie uzupełniona po potwierdzeniu nowej okazji.</p></div>`;
 }
-document.addEventListener("click",e=>{const b=e.target.closest(".category-tile[data-category]");if(!b)return;e.preventDefault();openCategory(b.dataset.category);});
-$("backHome").addEventListener("click",()=>{$("categoryView").hidden=true;$("homeView").hidden=false;history.replaceState(null,"",location.pathname+location.search);$("homeView").scrollIntoView({behavior:"smooth",block:"start"});});
+document.addEventListener("click",e=>{
+ const target=e.target instanceof Element?e.target:null;if(!target)return;
+ const back=target.closest("#backHome");
+ if(back){e.preventDefault();if(location.hash)history.back();else showHome();return;}
+ const tile=target.closest(".category-tile[data-category]");
+ if(tile){e.preventDefault();openCategory(tile.dataset.category);}
+});
+window.addEventListener("popstate",syncViewWithHistory);
+window.addEventListener("hashchange",syncViewWithHistory);
 $("detailSearch").addEventListener("input",renderDetail);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){navigator.clipboard?.writeText(b.dataset.copy);b.textContent="SKOPIOWANO";setTimeout(()=>b.textContent="KOPIUJ KOD",1400);}});
 $("activeCount").textContent=opportunities.filter(x=>x.status==="Potwierdzone").length;
 $("updated").textContent="28.12.2026";
-if(location.hash){const key=Object.keys(categories).find(k=>"#"+k.toLowerCase().replaceAll(" ","-")===location.hash);if(key)openCategory(key);}
+if(location.hash){const key=Object.keys(categories).find(k=>"#"+k.toLowerCase().replaceAll(" ","-")===location.hash);if(key)openCategory(key,false);}
 </script>
 </body></html>
