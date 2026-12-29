@@ -209,7 +209,7 @@ function renderDetail(){
  $("detailList").classList.toggle("code-list",key==="Kod");
  $("detailList").innerHTML=items.length?items.map(x=>key==="Kod"?codeRow(x):card(x,key==="Archiwum")).join(""):`<div class="detail-empty"><div class="empty-mark">◈</div><h4>${key==="Kod"?"Brak kolejnych potwierdzonych kodów":key==="Twitch Drops"?"Brak potwierdzonej aktywnej kampanii Drops":key==="Giveaway"?"Brak potwierdzonego aktywnego rozdania":"W tej sekcji nie ma obecnie wpisów"}</h4><p>Nie będziemy uzupełniać tej listy starymi lub niezweryfikowanymi informacjami. Wróć później — sekcja zostanie uzupełniona po potwierdzeniu nowej okazji.</p></div>`;
 }
-document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>openCategory(b.dataset.category)));
+document.addEventListener("click",e=>{const b=e.target.closest(".category-tile[data-category]");if(!b)return;e.preventDefault();openCategory(b.dataset.category);});
 $("backHome").addEventListener("click",()=>{$("categoryView").hidden=true;$("homeView").hidden=false;history.replaceState(null,"",location.pathname+location.search);$("homeView").scrollIntoView({behavior:"smooth",block:"start"});});
 $("detailSearch").addEventListener("input",renderDetail);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){navigator.clipboard?.writeText(b.dataset.copy);b.textContent="SKOPIOWANO";setTimeout(()=>b.textContent="KOPIUJ KOD",1400);}});
