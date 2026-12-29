@@ -12,7 +12,7 @@ function readProperties(item){
    const common={key,label:name,property,block:blockIndex,color:element?.formatted?.nameColor||''};
    if(element.type==='numeric'&&typeof element.value==='number')rows.push({...common,type:'numeric',value:element.value,formatted:formatted||String(element.value)});
    else if(element.type==='range'&&typeof element.min==='number'&&typeof element.max==='number')rows.push({...common,type:'range',min:element.min,max:element.max,formatted:formatted||'['+element.min+'; '+element.max+']'});
-   else if(element.type==='threshold')rows.push({...common,type:'threshold',value:element.value,limit:element.limit,withinLimit:element.withinLimit,formatted:String(element.value??'')});
+   else if(element.type==='key-value')rows.push({...common,type:'key-value',valueText:english(element.value)});\n   else if(element.type==='threshold')rows.push({...common,type:'threshold',value:element.value,limit:element.limit,withinLimit:element.withinLimit,formatted:String(element.value??'')});
   }
  }
  return rows;
@@ -34,7 +34,7 @@ function containerProperties(item){
  const value=(needle)=>rows.find(row=>row.key.includes(needle))?.value??null;
  return {capacity:Number(value('backpack.info.size'))||0,effectiveness:Number(value('effectiveness'))||100,innerProtection:Number(value('inner_protection'))||0};
 }
-function sumArtifactStats(artifacts,effectiveness=100){
+function sumRawStats(items){const totals={};for(const item of items||[]){for(const row of readProperties(item)){if(!row.property||typeof row.value!=='number')continue;totals[row.key]??={key:row.key,label:row.label,value:0};totals[row.key].value+=row.value}}return Object.values(totals)}\nfunction sumArtifactStats(artifacts,effectiveness=100){
  const totals={};
  for(const artifact of artifacts||[]){
   for(const row of readProperties(artifact)){
@@ -65,6 +65,6 @@ function contaminationTotals(artifacts,innerProtection=0){
   return {...row,frost,afterInnerProtection:{min:apply(row.min),max:apply(row.max)}};
  });
 }
-root.StalzoneCalculatorCore={readProperties,isBeneficial,isContamination,calculateArtifactStat,containerProperties,sumArtifactStats,contaminationTotals};
+root.StalzoneCalculatorCore={readProperties,isBeneficial,isContamination,calculateArtifactStat,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.StalzoneCalculatorCore;
 })(globalThis);
