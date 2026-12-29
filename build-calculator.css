@@ -395,3 +395,27 @@ input:focus{border-color:#9eae77;box-shadow:0 0 0 2px #9eae7724,inset 0 2px 5px 
   .item-grid{grid-template-columns:minmax(0,1fr);max-height:none}
 }
 
+/* BUILD LAB — ograniczona lista przedmiotów z przewijaniem w katalogu */
+@media(min-width:1121px){
+  .catalog-panel .item-grid{
+    max-height:min(560px,calc(100vh - 350px));
+    min-height:220px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding:2px 8px 2px 0;
+    scrollbar-width:thin;
+    scrollbar-color:#77845e #171d16;
+  }
+  .catalog-panel .item-grid::-webkit-scrollbar{width:9px}
+  .catalog-panel .item-grid::-webkit-scrollbar-track{
+    background:#171d16;
+    border-left:1px solid #394436;
+  }
+  .catalog-panel .item-grid::-webkit-scrollbar-thumb{
+    background:#64724f;
+    border:2px solid #171d16;
+    border-radius:2px;
+  }
+  .catalog-panel .item-grid::-webkit-scrollbar-thumb:hover{background:#91a174}
+}
+
