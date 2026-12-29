@@ -479,3 +479,10 @@ input:focus{border-color:#9eae77;box-shadow:0 0 0 2px #9eae7724,inset 0 2px 5px 
 .catalog-panel #mode button{
   flex:0 0 auto;
 }
+
+
+/* BUILD LAB — kompaktowy, wyśrodkowany rząd filtrów jakości/rangi */
+.catalog-panel #rankFilters{
+  justify-content:center;
+  gap:4px;
+}
