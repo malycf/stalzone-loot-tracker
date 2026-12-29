@@ -35,6 +35,29 @@ test('real EXBO translation-shaped item properties are parsed and labels preserv
  assert.equal(row.type,'range');
  assert.equal(C.calculateArtifactRange(row,175,0,97).min,22.220275);
 });
+test('EXBO Cycle and Sheaf Container sample produce a stable build result',()=>{
+ const cycle={_quality:175,_level:0,infoBlocks:[{elements:[
+  {type:'range',name:{key:'stalker.artefact_properties.factor.stamina_bonus',lines:{en:'Stamina'}},min:13.09,max:15.4,formatted:{nameColor:'53C353',value:{en:'[+13.09%; +15.4%]'}}},
+  {type:'range',name:{key:'stalker.artefact_properties.factor.biological_accumulation',lines:{en:'Biological infection'}},min:-81.6,max:-69.36,formatted:{nameColor:'53C353',value:{en:'[-81.6; -69.36]'}}},
+  {type:'range',name:{key:'stalker.artefact_properties.factor.bleeding_accumulation',lines:{en:'Bleeding'}},min:-14,max:-11.9,formatted:{nameColor:'53C353',value:{en:'[-14; -11.9]'}}}
+ ]}]};
+ const sheaf={infoBlocks:[{elements:[
+  {type:'numeric',name:{key:'stalker.tooltip.backpack.info.size',lines:{en:'Capacity'}},value:7},
+  {type:'numeric',name:{key:'stalker.tooltip.backpack.stat_name.effectiveness',lines:{en:'Effectiveness'}},value:97},
+  {type:'numeric',name:{key:'stalker.tooltip.backpack.stat_name.inner_protection',lines:{en:'Inner protection'}},value:60}
+ ]}]};
+ assert.deepEqual(C.containerProperties(sheaf),{capacity:7,effectiveness:97,innerProtection:60});
+ const stamina=C.sumArtifactStats([cycle],C.containerProperties(sheaf).effectiveness)[0];
+ assert.ok(Math.abs(stamina.min-22.220275)<1e-9);
+ assert.ok(Math.abs(stamina.max-26.1415)<1e-9);
+ const hazards=C.contaminationTotals([cycle],60);
+ const bio=hazards.find(x=>x.key.endsWith('biological_accumulation'));
+ const bleed=hazards.find(x=>x.key.endsWith('bleeding_accumulation'));
+ assert.ok(Math.abs(bio.min-(-142.8))<1e-9);
+ assert.ok(Math.abs(bio.max-(-121.38))<1e-9);
+ assert.ok(Math.abs(bleed.min-(-24.5))<1e-9);
+ assert.ok(Math.abs(bleed.max-(-20.825))<1e-9);
+});
 test('positive artifact stat uses max range, rarity, level and container effectiveness',()=>{
  const a=artifact();const row=C.readProperties(a)[0];
  assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-28.08)<1e-9);
