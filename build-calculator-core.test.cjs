@@ -97,7 +97,7 @@ test('removing a container does not silently discard selected artifacts',()=>{
  assert.doesNotMatch(ui,/if\(b\.dataset\.clear==='container'\)\{state\.items\.container=null;state\.items\.artifacts=\[\]\}/);
 });
 
-test('HTML loads the calculation core before the UI',()=>{
+test('loading a saved build is transactional and preserves the current build on fetch failure',()=>{\n const fs=require('node:fs');\n const ui=fs.readFileSync('build-calculator.js','utf8');\n assert.match(ui,/const next=\\{armor:null,container:null,artifacts:\\[\\],supplies:\\[\\]\\}/);\n assert.match(ui,/next\\.artifacts\\.push\\(a\\)/);\n assert.match(ui,/next\\.supplies\\.push\\(item\\)/);\n assert.match(ui,/state\\.items=next;renderDetails\\(\\)/);\n assert.ok(ui.indexOf('state.items=next;')>ui.indexOf('for(const p of x.supplies||[])'));\n});\n\ntest('HTML loads the calculation core before the UI',()=>{
  const fs=require('node:fs');
  const html=fs.readFileSync('build-calculator.html','utf8');
  assert.ok(html.indexOf('build-calculator-core.js')<html.indexOf('build-calculator.js'));
