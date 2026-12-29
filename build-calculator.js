@@ -1,4 +1,5 @@
-const DB='https://raw.githubusercontent.com/EXBO-Studio/stalzone-database/main/global';\nconst Core=window.StalzoneCalculatorCore;
+const DB='https://raw.githubusercontent.com/EXBO-Studio/stalzone-database/main/global';
+const Core=window.StalzoneCalculatorCore;
 const $=s=>document.querySelector(s);
 const state={listing:[],selected:null,items:{armor:null,container:null,artifacts:[]},inventory:new Set(JSON.parse(localStorage.getItem('sz-build-inventory')||'[]')),mode:'all',category:'artefact',busy:false};
 const groups=[['armor','Pancerze'],['containers','Kontenery'],['backpacks','Plecaki'],['artefact','Artefakty'],['supply/food','Jedzenie'],['supply/drink','Napoje'],['supply/medicine','Medycyna']];
