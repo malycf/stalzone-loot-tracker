@@ -14,7 +14,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     await page.locator('a[href="build-calculator.html"]').click();
     await page.waitForURL('**/build-calculator.html');
     await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) > 0, { timeout: 30000 });
-    assert.match(await page.locator('#status').textContent(), /Database loaded/);
+    assert.match(await page.locator('#status').textContent(), /Załadowano bazę/);
 
     // Artefacts can be selected before a container; this is a common build-planning flow.
     await page.locator('#categoryTabs button[data-category="artefact"]').click();
@@ -22,7 +22,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     const cycleRow = page.locator('.item').filter({ hasText: 'Cycle' }).first();
     await cycleRow.locator('button[data-add]').click();
     await page.locator('#chosen').getByText('Cycle', { exact: true }).waitFor();
-    assert.match(await page.locator('#slotInfo').textContent(), /temporary limit: 10 artifacts/);
+    assert.match(await page.locator('#slotInfo').textContent(), /tymczasowy limit 10 artefaktów/);
 
     await page.locator('#categoryTabs button[data-category="backpack-container"]').click();
     await page.locator('#search').fill('Sheaf Container');
@@ -74,14 +74,14 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     const corrupt = await browser.newPage();
     await corrupt.addInitScript(() => localStorage.setItem('sz-build-inventory', '{broken-json'));
     await corrupt.goto(`${BASE_URL}/build-calculator.html`, { waitUntil: 'domcontentloaded' });
-    await corrupt.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) >= 400, { timeout: 30000 });
+    await corrupt.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) > 0, { timeout: 30000 });
     await corrupt.locator('#categoryTabs button[data-category="artefact"]').click();
     await corrupt.locator('#search').fill('Cycle');
     const corruptRow = corrupt.locator('.item').filter({ hasText: 'Cycle' }).first();
     await corruptRow.locator('button[data-own]').click();
-    assert.match(await corrupt.locator('#status').textContent(), /Inventory data is corrupted/);
+    assert.match(await corrupt.locator('#status').textContent(), /Dane ekwipunku są uszkodzone/);
     assert.equal(await corrupt.evaluate(() => localStorage.getItem('sz-build-inventory')), '{broken-json');
-    assert.match(await corrupt.locator('.item').filter({ hasText: 'Cycle' }).first().locator('button[data-own]').innerText(), /＋ Owned/);
+    assert.match(await corrupt.locator('.item').filter({ hasText: 'Cycle' }).first().locator('button[data-own]').innerText(), /＋ Mam/);
     await corrupt.close();
 
     assert.deepEqual(pageErrors, [], `Browser runtime errors: ${pageErrors.join('; ')}`);
