@@ -1,36 +1,54 @@
-# STALZONE Loot Tracker
+# STALZONE Loot Tracker + Build Lab
 
-Startowa, statyczna wersja strony. Nie jest oficjalnym projektem EXBO.
+Statyczny, nieoficjalny projekt społecznościowy dla STALZONE. Nie jest powiązany z EXBO.
 
-## Publikacja przez GitHub Pages (bez Netlify)
+## Opublikowana strona
 
-1. Zaloguj się na GitHub.
-2. Utwórz repozytorium o nazwie `stalzone-loot-tracker`.
-3. Ustaw je jako **Public** i utwórz repozytorium.
-4. W repozytorium wybierz **Add file → Upload files**.
-5. Rozpakuj ZIP i przeciągnij `index.html` do okna GitHuba. Dodaj plik `README.md` opcjonalnie.
-6. Kliknij **Commit changes**.
-7. Wejdź w **Settings → Pages**.
-8. W sekcji **Build and deployment** ustaw:
-   - Source: **Deploy from a branch**
-   - Branch: **main**
-   - Folder: **/(root)**
-   Następnie kliknij **Save**.
-9. Po chwili strona będzie dostępna pod:
-   `https://TWÓJ_LOGIN.github.io/stalzone-loot-tracker/`
+- Loot Tracker: https://malycf.github.io/stalzone-loot-tracker/
+- Build Lab: https://malycf.github.io/stalzone-loot-tracker/build-calculator.html
 
-## Aktualizowanie wpisów
+GitHub Pages publikuje zawartość gałęzi `main`. Wdrożenie uruchamia się automatycznie po zmianach na `main`.
 
-W tej wersji dane są przykładowe i znajdują się w tablicy `opportunities` w dolnej części pliku `index.html`. Edytuj wpis demonstracyjny i dodawaj kolejne obiekty w tym samym formacie:
-- `title` — tytuł okazji
-- `type` — Kod / Giveaway / Twitch Drops / Konkurs / Promocja / Twórca
-- `status` — Potwierdzone / Niepewne / Wygasłe
-- `reward` — nagroda
-- `requirements` — wymagania
-- `deadline` — termin
-- `code` — kod (jeśli dotyczy)
-- `source` — bezpośredni link do źródła
+## Build Lab
 
-## Ważne
+Kalkulator wyposażenia znajduje się na osobnej stronie `build-calculator.html` i korzysta z oddzielnych plików:
 
-GitHub Pages publikuje statyczną stronę. Samo opublikowanie jej nie podłącza automatycznie do raportów z monitoringu. Automatyczny import i publikowanie raportów to kolejny etap konfiguracji.
+- `build-calculator.css` — wygląd i układ.
+- `build-calculator.js` — interfejs, katalog i zapis buildów.
+- `build-calculator-core.js` — czyste funkcje obliczeniowe.
+- `build-calculator-core.test.cjs` — testy logiki obliczeń.
+- `build-calculator-browser.test.cjs` — testy przeglądarkowe Chromium.
+
+Katalog przedmiotów jest pobierany z oficjalnej bazy EXBO: https://github.com/EXBO-Studio/stalzone-database
+
+Kalkulator obsługuje pancerze, kontenery, plecaki, artefakty, jedzenie, napoje i medycynę. Umożliwia ustawianie jakości i poziomu artefaktów, uwzględnia parametry kontenera oraz zachowuje zakresy wartości źródłowych. Ekwipunek i zapisane buildy są przechowywane lokalnie w przeglądarce użytkownika.
+
+### Ważne założenia
+
+- Efekty zużywalne są pokazywane osobno; nie zakładamy niepotwierdzonego kumulowania bonusów.
+- Zakresy z bazy pozostają zakresami — kalkulator nie losuje ani nie zgaduje wartości.
+- Pięć rodzajów skażeń jest liczone oddzielnie od pozostałych statystyk.
+- Buildy i ekwipunek nie są synchronizowane między urządzeniami, ponieważ zapis działa przez `localStorage`.
+
+## Testy lokalne
+
+Wymagany Node.js 22 lub nowszy:
+
+```bash
+node --test build-calculator-core.test.cjs
+```
+
+Testy przeglądarkowe wymagają Playwright i Chromium:
+
+```bash
+npm install --no-save playwright@1.57.0
+npx playwright install --with-deps chromium
+python3 -m http.server 4173
+node build-calculator-browser.test.cjs
+```
+
+GitHub Actions uruchamia testy silnika i testy Chromium dla Pull Requestów oraz zmian na `main`. Dla publikacji na `main` test przeglądarkowy sprawdza również publiczny adres GitHub Pages.
+
+## Loot Tracker
+
+Główna tablica okazji pozostaje w `index.html`. Dane wpisów są utrzymywane w pliku strony; publikacja statyczna nie oznacza automatycznego monitorowania źródeł ani importu raportów.
