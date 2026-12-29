@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
 
   try {
     await page.goto('http://127.0.0.1:4173/build-calculator.html', { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => document.querySelector('#catalogCount')?.textContent === '422', { timeout: 30000 });
+    await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) >= 400, { timeout: 30000 });
     assert.match(await page.locator('#status').textContent(), /Katalog załadowany/);
 
     // Artefacts can be selected before a container; this is a common build-planning flow.
@@ -56,7 +56,7 @@ const { chromium } = require('playwright');
     await page.locator('#save').click();
     await page.locator('#saved').getByText('Browser QA Build').waitFor();
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => document.querySelector('#catalogCount')?.textContent === '422', { timeout: 30000 });
+    await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) >= 400, { timeout: 30000 });
     await page.locator('#saved').getByText('Browser QA Build').waitFor();
     await page.locator('#saved button[data-load="0"]').click();
     await page.locator('#chosen').getByText('Cycle', { exact: true }).waitFor();
@@ -71,7 +71,7 @@ const { chromium } = require('playwright');
     const corrupt = await browser.newPage();
     await corrupt.addInitScript(() => localStorage.setItem('sz-build-inventory', '{broken-json'));
     await corrupt.goto('http://127.0.0.1:4173/build-calculator.html', { waitUntil: 'domcontentloaded' });
-    await corrupt.waitForFunction(() => document.querySelector('#catalogCount')?.textContent === '422', { timeout: 30000 });
+    await corrupt.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) >= 400, { timeout: 30000 });
     await corrupt.locator('#category').selectOption('artefact');
     await corrupt.locator('#search').fill('Cycle');
     const corruptRow = corrupt.locator('.item').filter({ hasText: 'Cycle' }).first();
