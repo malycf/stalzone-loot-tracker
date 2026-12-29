@@ -37,3 +37,19 @@ test('container properties read capacity, effectiveness and inner protection',()
 ]}]};
  assert.deepEqual(C.containerProperties(item),{capacity:7,effectiveness:97,innerProtection:60});
 });
+
+test('range metadata is preserved instead of inventing a single value',()=>{
+ const item={infoBlocks:[{elements:[range('stalker.artefact_properties.factor.stamina_bonus','Stamina',13.09,15.4)]}]};
+ const row=C.readProperties(item)[0];
+ assert.equal(row.type,'range');
+ assert.equal(row.min,13.09);
+ assert.equal(row.max,15.4);
+ assert.equal(row.value,undefined);
+});
+test('threshold blocks are typed separately from numeric properties',()=>{
+ const item={infoBlocks:[{elements:[{type:'threshold',name:tr('stalker.artefact_properties.factor.radiation_accumulation','Radiation'),value:0}]}]};
+ const row=C.readProperties(item)[0];
+ assert.equal(row.type,'threshold');
+ assert.equal(row.value,0);
+ assert.equal(row.property,'radiation_accumulation');
+});
