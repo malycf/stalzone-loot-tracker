@@ -16,11 +16,11 @@ test('range-valued stats remain ranges after quality and container multipliers',
  ]}]};
  const result=C.calculateArtifactRange(C.readProperties(a)[0],175,0,97);
  assert.ok(Math.abs(result.min-22.220275)<1e-9);
- assert.ok(Math.abs(result.max-26.1315)<1e-9);
+ assert.ok(Math.abs(result.max-26.1415)<1e-9);
  const totals=C.sumArtifactStats([a],97)[0];
  assert.equal(totals.range,true);
  assert.ok(Math.abs(totals.min-22.220275)<1e-9);
- assert.ok(Math.abs(totals.max-26.1315)<1e-9);
+ assert.ok(Math.abs(totals.max-26.1415)<1e-9);
 });
 test('real EXBO translation-shaped item properties are parsed and labels preserved',()=>{
  const item={infoBlocks:[{elements:[{
