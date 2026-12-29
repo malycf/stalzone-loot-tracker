@@ -88,3 +88,10 @@ a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer;color:var(
 .artifact-config .selected-card.rank-veteran{border:1px solid #9865d5;background:#20172a}
 .artifact-config .selected-card.rank-master{border:1px solid #d94d59;background:#29171c}
 .artifact-config .selected-card.rank-legend{border:1px solid #d8b83f;background:#292414}
+
+/* Szybkie filtry rang pod kategoriami */
+.rank-filters{display:flex;align-items:center;gap:6px;margin:-4px 0 12px;padding:2px 0}
+.rank-filter{width:27px;height:27px;min-width:27px;padding:0;display:grid;place-items:center;border-radius:6px;font-size:11px;font-weight:800;background:#121923;transition:transform .12s,box-shadow .12s,background .12s}
+.rank-filter:hover{transform:translateY(-1px)}
+.rank-filter[aria-pressed=true]{background:#253242;box-shadow:0 0 0 2px currentColor,inset 0 0 0 1px #ffffff22}
+.rank-filter-picklock{color:#c0c5cc;border-color:#92979e}.rank-filter-newbie{color:#7cdb91;border-color:#54b76a}.rank-filter-stalker{color:#80baff;border-color:#4c91d7}.rank-filter-veteran{color:#b88af0;border-color:#9865d5}.rank-filter-master{color:#ff7882;border-color:#d94d59}.rank-filter-legend{color:#f4d76c;border-color:#d8b83f}
