@@ -21,7 +21,7 @@ Kalkulator wyposażenia znajduje się na osobnej stronie `build-calculator.html`
 
 Katalog przedmiotów jest pobierany z oficjalnej bazy EXBO: https://github.com/EXBO-Studio/stalzone-database
 
-Kalkulator obsługuje pancerze, kontenery, plecaki, artefakty, jedzenie, napoje i medycynę. Umożliwia ustawianie jakości i poziomu artefaktów, uwzględnia parametry kontenera oraz zachowuje zakresy wartości źródłowych. Ekwipunek i zapisane buildy są przechowywane lokalnie w przeglądarce użytkownika.
+Build Lab ma polski interfejs, angielskie nazwy przedmiotów z gry oraz wizualny katalog kart z grafikami: pancerze, plecaki i kontenery, artefakty oraz buffy (jedzenie, napoje i medycyna). Ikony pochodzą z oficjalnej bazy EXBO. Kalkulator obsługuje jakość i poziomy ulepszeń artefaktów, uwzględnia właściwości kontenerów i zachowuje zakresy wartości ze źródła. Ekwipunek i zapisane zestawy są przechowywane lokalnie w przeglądarce użytkownika.
 
 ### Ważne założenia
 

@@ -126,10 +126,10 @@ test('consumables are selectable, saved, and previewed without assumed stacking'
  const ui=fs.readFileSync('build-calculator.js','utf8');
  const html=fs.readFileSync('build-calculator.html','utf8');
  assert.match(ui,/function renderSupplies\(\)/);
- assert.match(ui,/supplies:\(state\.items\.supplies\|\|\[\]\)\.map/);
+ assert.match(ui,/supplies:state\.items\.supplies\.map/);
  assert.match(ui,/data-clear="supply"/);
  assert.match(html,/id="supplies"/);
- assert.match(html,/Nie sumujemy ich automatycznie/);
+ assert.match(html,/Nie zakładamy niepotwierdzonych zasad kumulacji/);
 });
 test('artifact quality and level sliders have live value labels',()=>{
  const fs=require('node:fs');
@@ -144,8 +144,8 @@ test('artifact quality and level sliders have live value labels',()=>{
 test('removing a container does not silently discard selected artifacts',()=>{
  const fs=require('node:fs');
  const ui=fs.readFileSync('build-calculator.js','utf8');
- assert.match(ui,/if\(b\.dataset\.clear==='container'\)\{state\.items\.container=null\}/);
- assert.doesNotMatch(ui,/if\(b\.dataset\.clear==='container'\)\{state\.items\.container=null;state\.items\.artifacts=\[\]\}/);
+ assert.match(ui,/if\(button\.dataset\.clear==='container'\)state\.items\.container=null/);
+ assert.doesNotMatch(ui,/if\(button\.dataset\.clear==='container'\)\{state\.items\.container=null;state\.items\.artifacts=\[\]\}/);
 });
 
 test('local storage reads are guarded and reject malformed or non-array data',()=>{
@@ -155,27 +155,27 @@ test('local storage reads are guarded and reject malformed or non-array data',()
  assert.match(ui,/const initialInventory=readStoredArray\('sz-build-inventory'\)/);
  assert.match(ui,/inventory:new Set\(initialInventory\|\|\[\]\)/);
  assert.match(ui,/function saveInventory\(\)\{if\(state\.inventoryCorrupt\)/);
- assert.match(ui,/const wasOwned=state\.inventory\.has\(b\.dataset\.own\);wasOwned\?state\.inventory\.delete\(b\.dataset\.own\):state\.inventory\.add\(b\.dataset\.own\);if\(!saveInventory\(\)\)\{wasOwned\?state\.inventory\.add\(b\.dataset\.own\):state\.inventory\.delete\(b\.dataset\.own\)\}/);
+ assert.match(ui,/const wasOwned=state\.inventory\.has\(button\.dataset\.own\);wasOwned\?state\.inventory\.delete\(button\.dataset\.own\):state\.inventory\.add\(button\.dataset\.own\);if\(!saveInventory\(\)\)\{wasOwned\?state\.inventory\.add\(button\.dataset\.own\):state\.inventory\.delete\(button\.dataset\.own\)\}/);
  assert.match(ui,/localStorage\.setItem\('sz-build-inventory'/);
  assert.match(ui,/inventoryCorrupt:initialInventory===null/);
- assert.match(ui,/function saveInventory\(\)\{if\(state\.inventoryCorrupt\)\{showStatus\('Dane ekwipunku są uszkodzone\. Nie nadpisano ich\.'/);
+ assert.match(ui,/function saveInventory\(\)\{if\(state\.inventoryCorrupt\)\{showStatus\('Dane ekwipunku są uszkodzone\. Nie zostały nadpisane\.'/);
  assert.match(ui,/function renderSaved\(\)\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
- assert.match(ui,/saved\.map\(\(x,i\)=>x&&typeof x==='object'&&!Array\.isArray\(x\)/);
+ assert.match(ui,/saved\.map\(\(item,index\)=>item&&typeof item==='object'&&!Array\.isArray\(item\)/);
  assert.match(ui,/function saveBuild\(\)\{try\{/);
- assert.match(ui,/if\(saved===null\)\{showStatus\('Zapisane buildy są uszkodzone\. Nie nadpisano danych\.'\);return\}/);
- assert.match(ui,/async function loadBuild\(i\)\{try\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
+ assert.match(ui,/if\(saved===null\)\{showStatus\('Dane zapisanych zestawów są uszkodzone\. Nie zostały nadpisane\.'\);return\}/);
+ assert.match(ui,/async function loadBuild\(index\)\{try\{const saved=readStoredArray\('sz-build-saved'\);if\(saved===null\)/);
 });
 
 test('loading a saved build is transactional and handles corrupt local storage',()=>{
  const fs=require('node:fs');
  const ui=fs.readFileSync('build-calculator.js','utf8');
- assert.ok(ui.includes("const saved=readStoredArray('sz-build-saved');if(saved===null){showStatus('Zapisane buildy są uszkodzone.');return}const x=saved[i]"));
- assert.ok(ui.includes("if(!x){showStatus('Nie znaleziono zapisanego buildu.');return}"));
+ assert.ok(ui.includes("const saved=readStoredArray('sz-build-saved');if(saved===null){showStatus('Dane zapisanych zestawów są uszkodzone.');return}const build=saved[index]"));
+ assert.ok(ui.includes("if(!build){showStatus('Nie znaleziono zapisanego zestawu.');return}"));
  assert.ok(ui.includes('const next={armor:null,container:null,artifacts:[],supplies:[]}'));
- assert.ok(ui.includes('next.artifacts.push(a)'));
+ assert.ok(ui.includes('next.artifacts.push(artifact)'));
  assert.ok(ui.includes('next.supplies.push(item)'));
- assert.ok(ui.includes('state.items=next;renderDetails()'));
- assert.ok(ui.indexOf('state.items=next;')>ui.indexOf('for(const p of x.supplies||[])'));
+ assert.ok(ui.includes('state.items=next;renderDetails();renderList()'));
+ assert.ok(ui.indexOf('state.items=next;')>ui.indexOf('for(const path of build.supplies||[])'));
 });
 test('HTML loads the calculation core before the UI',()=>{
  const fs=require('node:fs');
