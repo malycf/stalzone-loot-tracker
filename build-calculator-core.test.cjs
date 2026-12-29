@@ -144,8 +144,8 @@ test('artifact quality and level sliders have live value labels',()=>{
 test('removing a container does not silently discard selected artifacts',()=>{
  const fs=require('node:fs');
  const ui=fs.readFileSync('build-calculator.js','utf8');
- assert.match(ui,/if\(b\.dataset\.clear==='container'\)\{state\.items\.container=null\}/);
- assert.doesNotMatch(ui,/if\(b\.dataset\.clear==='container'\)\{state\.items\.container=null;state\.items\.artifacts=\[\]\}/);
+ assert.match(ui,/if\(button\.dataset\.clear==='container'\)state\.items\.container=null/);
+ assert.doesNotMatch(ui,/if\(button\.dataset\.clear==='container'\)\{state\.items\.container=null;state\.items\.artifacts=\[\]\}/);
 });
 
 test('local storage reads are guarded and reject malformed or non-array data',()=>{
@@ -155,7 +155,7 @@ test('local storage reads are guarded and reject malformed or non-array data',()
  assert.match(ui,/const initialInventory=readStoredArray\('sz-build-inventory'\)/);
  assert.match(ui,/inventory:new Set\(initialInventory\|\|\[\]\)/);
  assert.match(ui,/function saveInventory\(\)\{if\(state\.inventoryCorrupt\)/);
- assert.match(ui,/const wasOwned=state\.inventory\.has\(b\.dataset\.own\);wasOwned\?state\.inventory\.delete\(b\.dataset\.own\):state\.inventory\.add\(b\.dataset\.own\);if\(!saveInventory\(\)\)\{wasOwned\?state\.inventory\.add\(b\.dataset\.own\):state\.inventory\.delete\(b\.dataset\.own\)\}/);
+ assert.match(ui,/const wasOwned=state\.inventory\.has\(button\.dataset\.own\);wasOwned\?state\.inventory\.delete\(button\.dataset\.own\):state\.inventory\.add\(button\.dataset\.own\);if\(!saveInventory\(\)\)\{wasOwned\?state\.inventory\.add\(button\.dataset\.own\):state\.inventory\.delete\(button\.dataset\.own\)\}/);
  assert.match(ui,/localStorage\.setItem\('sz-build-inventory'/);
  assert.match(ui,/inventoryCorrupt:initialInventory===null/);
  assert.match(ui,/function saveInventory\(\)\{if\(state\.inventoryCorrupt\)\{showStatus\('Inventory data is corrupted\. It has not been overwritten\.'/);
