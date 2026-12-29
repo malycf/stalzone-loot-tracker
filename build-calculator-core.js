@@ -54,9 +54,14 @@ function contaminationTotals(artifacts,innerProtection=0){
  for(const artifact of artifacts||[]){
   for(const row of readProperties(artifact)){
    if(!row.property||!isContamination(row.key))continue;
-   const min=typeof row.min==='number'?row.min:row.value;
-   const max=typeof row.max==='number'?row.max:row.value;
-   if(typeof min!=='number'||typeof max!=='number')continue;
+   const baseMin=typeof row.min==='number'?row.min:row.value;
+   const baseMax=typeof row.max==='number'?row.max:row.value;
+   if(typeof baseMin!=='number'||typeof baseMax!=='number')continue;
+   const quality=Math.min(175,Math.max(100,Number(artifact._quality)||100))/100;
+   const level=Math.min(15,Math.max(0,Number(artifact._level)||0));
+   const purgeMultiplier=isBeneficial(row)?quality*(1+0.3*level/15):1;
+   const min=baseMin*purgeMultiplier;
+   const max=baseMax*purgeMultiplier;
    totals[row.key]??={key:row.key,label:row.label,min:0,max:0};
    totals[row.key].min+=min;totals[row.key].max+=max;
   }
