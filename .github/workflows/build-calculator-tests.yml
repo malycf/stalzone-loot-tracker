@@ -12,6 +12,8 @@ on:
     paths:
       - 'build-calculator-core.js'
       - 'build-calculator-core.test.cjs'
+      - 'build-calculator.js'
+      - 'build-calculator.html'
       - '.github/workflows/build-calculator-tests.yml'
 jobs:
   test:
