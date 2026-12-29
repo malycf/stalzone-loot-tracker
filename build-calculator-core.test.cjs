@@ -52,11 +52,11 @@ test('EXBO Cycle and Sheaf Container sample produce a stable build result',()=>{
  assert.ok(Math.abs(stamina.max-26.1415)<1e-9);
  const hazards=C.contaminationTotals([cycle],60);
  const bio=hazards.find(x=>x.key.endsWith('biological_accumulation'));
- const bleed=hazards.find(x=>x.key.endsWith('bleeding_accumulation'));
  assert.ok(Math.abs(bio.min-(-142.8))<1e-9);
  assert.ok(Math.abs(bio.max-(-121.38))<1e-9);
- assert.ok(Math.abs(bleed.min-(-24.5))<1e-9);
- assert.ok(Math.abs(bleed.max-(-20.825))<1e-9);
+ const bleed=C.sumArtifactStats([cycle],C.containerProperties(sheaf).effectiveness).find(x=>x.key.endsWith('bleeding_accumulation'));
+ assert.ok(Math.abs(bleed.min-(-23.765))<1e-9);
+ assert.ok(Math.abs(bleed.max-(-20.20025))<1e-9);
 });
 test('positive artifact stat uses max range, rarity, level and container effectiveness',()=>{
  const a=artifact();const row=C.readProperties(a)[0];
