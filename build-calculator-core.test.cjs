@@ -29,6 +29,16 @@ test('inner protection reduces positive non-frost accumulation but never frost',
  assert.deepEqual(rad.afterInnerProtection,{min:2,max:3});
  assert.deepEqual(frost.afterInnerProtection,{min:3,max:4});
 });
+
+test('beneficial negative contamination is scaled by quality and level, not container effectiveness',()=>{
+ const a=artifact(150,15);
+ const hazards=C.contaminationTotals([a],80);
+ const purge=hazards.find(x=>x.key.endsWith('biological_accumulation'));
+ assert.ok(Math.abs(purge.min-(-39))<1e-9);
+ assert.ok(Math.abs(purge.max-(-29.25))<1e-9);
+ assert.deepEqual(purge.afterInnerProtection,{min:-39,max:-29.25});
+});
+
 test('container properties read capacity, effectiveness and inner protection',()=>{
  const item={infoBlocks:[{elements:[
  {type:'numeric',name:tr('stalker.tooltip.backpack.info.size','Capacity'),value:7},
