@@ -61,3 +61,30 @@ a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer;color:var(
 .number-control input{margin:0;min-width:0}
 .number-control span{margin-left:-2px}
 .number-control b{white-space:nowrap}
+
+
+/* Pełna paleta rang wyposażenia STALZONE / EXBO */
+.item-card.rank-picklock,.selected-card.rank-picklock{border-color:#92979e;box-shadow:inset 0 0 0 1px #92979e33}
+.item-card.rank-picklock .item-art,.selected-card.rank-picklock img{border-color:#92979e;background:linear-gradient(145deg,#30343a,#171a1e)}
+.item-card.rank-newbie,.selected-card.rank-newbie{border-color:#54b76a;box-shadow:inset 0 0 0 1px #54b76a33}
+.item-card.rank-newbie .item-art,.selected-card.rank-newbie img{border-color:#54b76a;background:linear-gradient(145deg,#203b29,#141d17)}
+.item-card.rank-stalker,.selected-card.rank-stalker{border-color:#4c91d7;box-shadow:inset 0 0 0 1px #4c91d733}
+.item-card.rank-stalker .item-art,.selected-card.rank-stalker img{border-color:#4c91d7;background:linear-gradient(145deg,#20344b,#141b24)}
+.item-card.rank-veteran,.selected-card.rank-veteran{border-color:#9865d5;box-shadow:inset 0 0 0 1px #9865d533}
+.item-card.rank-veteran .item-art,.selected-card.rank-veteran img{border-color:#9865d5;background:linear-gradient(145deg,#30213f,#171321)}
+.item-card.rank-master,.selected-card.rank-master{border-color:#d94d59;box-shadow:inset 0 0 0 1px #d94d5933}
+.item-card.rank-master .item-art,.selected-card.rank-master img{border-color:#d94d59;background:linear-gradient(145deg,#3d2028,#1b141b)}
+.item-card.rank-legend,.selected-card.rank-legend{border-color:#d8b83f;box-shadow:inset 0 0 0 1px #d8b83f33}
+.item-card.rank-legend .item-art,.selected-card.rank-legend img{border-color:#d8b83f;background:linear-gradient(145deg,#3d351d,#1b1912)}
+.item-card.rank-picklock.selected{border-color:#c0c5cc;box-shadow:inset 0 0 0 1px #c0c5cc,0 0 12px #92979e33}
+.item-card.rank-newbie.selected{border-color:#7cdb91;box-shadow:inset 0 0 0 1px #7cdb91,0 0 12px #54b76a33}
+.item-card.rank-stalker.selected{border-color:#80baff;box-shadow:inset 0 0 0 1px #80baff,0 0 12px #4c91d733}
+.item-card.rank-veteran.selected{border-color:#b88af0;box-shadow:inset 0 0 0 1px #b88af0,0 0 12px #9865d533}
+.item-card.rank-master.selected{border-color:#ff7882;box-shadow:inset 0 0 0 1px #ff7882,0 0 12px #d94d5933}
+.item-card.rank-legend.selected{border-color:#f4d76c;box-shadow:inset 0 0 0 1px #f4d76c,0 0 12px #d8b83f33}
+.artifact-config .selected-card.rank-picklock{border:1px solid #92979e;background:#202328}
+.artifact-config .selected-card.rank-newbie{border:1px solid #54b76a;background:#17251b}
+.artifact-config .selected-card.rank-stalker{border:1px solid #4c91d7;background:#17212d}
+.artifact-config .selected-card.rank-veteran{border:1px solid #9865d5;background:#20172a}
+.artifact-config .selected-card.rank-master{border:1px solid #d94d59;background:#29171c}
+.artifact-config .selected-card.rank-legend{border:1px solid #d8b83f;background:#292414}
