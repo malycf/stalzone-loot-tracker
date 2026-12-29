@@ -50,7 +50,7 @@ function sumArtifactStats(artifacts,effectiveness=100){
  const totals={};
  for(const artifact of artifacts||[]){
   for(const row of readProperties(artifact)){
-   if(!row.property)continue;
+   if(!row.property||isContamination(row.key))continue;
    const range=calculateArtifactRange(row,artifact._quality,artifact._level,effectiveness);
    if(range===null)continue;
    totals[row.key]??={key:row.key,label:row.label,min:0,max:0,value:0,range:false};
