@@ -68,6 +68,26 @@ test('browser UI script has valid JavaScript syntax',()=>{
  const fs=require('node:fs');
  assert.doesNotThrow(()=>new Function(fs.readFileSync('build-calculator.js','utf8')));
 });
+
+test('consumables are selectable, saved, and previewed without assumed stacking',()=>{
+ const fs=require('node:fs');
+ const ui=fs.readFileSync('build-calculator.js','utf8');
+ const html=fs.readFileSync('build-calculator.html','utf8');
+ assert.match(ui,/function renderSupplies\(\)/);
+ assert.match(ui,/supplies:\(state\.items\.supplies\|\|\[\]\)\.map/);
+ assert.match(ui,/data-clear="supply"/);
+ assert.match(html,/id="supplies"/);
+ assert.match(html,/Nie sumujemy ich automatycznie/);
+});
+test('artifact quality and level sliders have live value labels',()=>{
+ const fs=require('node:fs');
+ const ui=fs.readFileSync('build-calculator.js','utf8');
+ assert.match(ui,/data-quality-value=/);
+ assert.match(ui,/data-level-value=/);
+ assert.match(ui,/\[data-quality-value=/);
+ assert.match(ui,/\[data-level-value=/);
+});
+
 test('HTML loads the calculation core before the UI',()=>{
  const fs=require('node:fs');
  const html=fs.readFileSync('build-calculator.html','utf8');
