@@ -1,6 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -9,7 +10,7 @@ const { chromium } = require('playwright');
   page.on('pageerror', error => pageErrors.push(error.message));
 
   try {
-    await page.goto('http://127.0.0.1:4173/build-calculator.html', { waitUntil: 'domcontentloaded' });
+    await page.goto('${BASE_URL}/build-calculator.html', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) >= 400, { timeout: 30000 });
     assert.match(await page.locator('#status').textContent(), /Katalog załadowany/);
 
@@ -70,7 +71,7 @@ const { chromium } = require('playwright');
     // Corrupt inventory JSON must remain untouched when the inventory toggle is used.
     const corrupt = await browser.newPage();
     await corrupt.addInitScript(() => localStorage.setItem('sz-build-inventory', '{broken-json'));
-    await corrupt.goto('http://127.0.0.1:4173/build-calculator.html', { waitUntil: 'domcontentloaded' });
+    await corrupt.goto('${BASE_URL}/build-calculator.html', { waitUntil: 'domcontentloaded' });
     await corrupt.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) >= 400, { timeout: 30000 });
     await corrupt.locator('#category').selectOption('artefact');
     await corrupt.locator('#search').fill('Cycle');
