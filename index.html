@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101411">
-<meta name="description" content="STALZONE Loot Tracker — kody, giveaway'e, Twitch Drops i okazje dla regionu EU.">
+<meta name="description" content="STALZONE Loot Tracker — kody, giveaway'e, Twitch Drops, kalkulator artefaktów i okazje dla regionu EU.">
 <title>STALZONE // Loot Tracker</title>
 <style>
 :root{--bg:#0b100d;--panel:#141b16;--panel2:#1a241d;--line:#344438;--text:#e6ebdf;--muted:#a1ad9e;--lime:#c5e36b;--amber:#e7b85b;--red:#e27662;--blue:#85b9d8;--shadow:0 18px 50px #0008}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#263628 0,transparent 38%),linear-gradient(135deg,#0a0e0b,#111813 55%,#0a0e0b);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#71816d22 1px,transparent 1px),linear-gradient(90deg,#71816d22 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
 .wrap{width:min(1160px,calc(100% - 32px));margin:auto;position:relative}.top{padding:24px 0 16px;border-bottom:1px solid #354338}.brand{display:flex;align-items:center;gap:14px}.sigil{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--lime);color:var(--lime);font-weight:900;font-size:21px;transform:rotate(-3deg);box-shadow:4px 4px 0 #71833b33}.eyebrow{color:var(--lime);font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.2em}.brand h1{margin:3px 0 0;font-size:clamp(21px,4vw,31px);letter-spacing:.035em}.brand h1 span{color:var(--lime)}.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:17px;color:var(--muted);font:11px ui-monospace,monospace;letter-spacing:.09em}.live{color:var(--lime)}.hero{padding:34px 0 24px;display:grid;grid-template-columns:1.35fr .65fr;gap:18px}.hero-main,.hero-side,.toolbar,.loot-card,.empty{background:linear-gradient(145deg,#1b261eeb,#111813f2);border:1px solid var(--line);box-shadow:var(--shadow)}.hero-main{padding:26px;position:relative;overflow:hidden}.hero-main:after{content:"ZONE // EU";position:absolute;right:16px;bottom:0;color:#b7ca9b0c;font:900 55px ui-monospace,monospace;letter-spacing:-.08em}.hero h2{font-size:clamp(24px,4vw,38px);line-height:1.1;margin:10px 0 12px;max-width:650px}.hero h2 em{font-style:normal;color:var(--lime)}.hero p{color:var(--muted);max-width:600px;margin:0}.hero-side{padding:22px;display:flex;flex-direction:column;justify-content:space-between}.stat-label{color:var(--muted);font:11px ui-monospace,monospace;letter-spacing:.13em}.stat{font-size:36px;font-weight:800;color:var(--lime);line-height:1.2;margin:7px 0}.small{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 12px}.section-head h3{margin:0;font-size:19px;letter-spacing:.04em}.section-head p{margin:0;color:var(--muted);font-size:12px}.toolbar{padding:12px;display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{background:#0c120e;color:var(--text);border:1px solid #405144;border-radius:3px;padding:10px 12px;font:inherit;min-height:40px}.toolbar input{flex:1;min-width:180px}.toolbar select{min-width:145px}.toolbar input:focus,.toolbar select:focus{outline:1px solid var(--lime);border-color:var(--lime)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.loot-card{padding:18px;position:relative}.card-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:11px}.tag,.status{font:700 10px ui-monospace,monospace;letter-spacing:.08em;padding:5px 8px;border:1px solid #52624e;text-transform:uppercase}.tag{color:var(--blue)}.status.confirmed{color:var(--lime);border-color:#718b49}.status.uncertain{color:var(--amber);border-color:#8b713e}.status.expired{color:var(--red);border-color:#8a4b40}.loot-card h4{font-size:19px;margin:0 0 7px}.loot-card p{margin:0 0 13px;color:var(--muted);font-size:13px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-top:12px;border-top:1px solid #344438;color:var(--muted);font-size:12px}.meta b{display:block;color:var(--text);font-weight:600;margin-top:2px}.card-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.code{font:700 13px ui-monospace,monospace;color:var(--lime);letter-spacing:.06em}.link{color:var(--lime);text-decoration:none;font-size:12px;border-bottom:1px solid #819a4e;padding-bottom:2px}.link:hover{color:white}.empty{padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}.notice{border-left:3px solid var(--amber);padding:12px 15px;background:#1b1b12;color:#c9c2a8;font-size:12px;margin:18px 0 30px}.footer{border-top:1px solid var(--line);padding:20px 0 30px;color:#849184;font:11px ui-monospace,monospace;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer b{color:var(--lime)}@media(max-width:760px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero-main{padding:21px}.hero-side{gap:15px}.section-head{align-items:start;flex-direction:column}.meta{grid-template-columns:1fr 1fr}}
-
 
 /* STALZONE visual direction: official game imagery, grounded tactical UI */
 :root{--bg:#0b100e;--panel:#171e1a;--panel2:#202923;--line:#48564b;--text:#e9eee7;--muted:#a5afa5;--lime:#b8ca83;--amber:#d79a5a;--red:#d87968;--blue:#91b4bd;--shadow:0 18px 48px #0009}
@@ -25,7 +24,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;ba
 .topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font:11px ui-monospace,monospace;letter-spacing:.09em}.live{color:#c3d88e}
 .hero{padding:30px 0 23px;display:grid;grid-template-columns:1.35fr .65fr;gap:16px}
 .hero-main,.hero-side,.toolbar,.loot-card,.empty{background:linear-gradient(145deg,#1b261eeb,#111813f2);border:1px solid var(--line);box-shadow:var(--shadow)}
-.hero-main{padding:30px;min-height:300px;position:relative;overflow:hidden;background:linear-gradient(90deg,#080e0bea 0%,#0b110dc9 43%,#0b110d20 100%),linear-gradient(0deg,#080e0d99,transparent 60%),url('https://stalzone.com/front_stalzone/build/assets/1_xl-DKw2-_2X.webp') center 44%/cover no-repeat}
+.hero-main{padding:30px;min-height:300px;position:relative;overflow:hidden;background:linear-gradient(90deg,#080e0bea 0%,#0b110dc9 43%,#0b110d20 100%),linear-gradient(0deg,#080e0d99,transparent 60%),url('https://stalzone.com') center 44%/cover no-repeat}
 .hero-main:after{content:"STALZONE // EU";position:absolute;right:16px;bottom:12px;color:#e3e8d044;font:800 12px ui-monospace,monospace;letter-spacing:.18em}
 .hero h2{font-size:clamp(25px,4vw,39px);line-height:1.1;margin:12px 0;max-width:650px;text-shadow:0 3px 14px #000}.hero h2 em{font-style:normal;color:#d2dfa0}.hero p{color:#d0d6cc;max-width:600px;margin:0}
 .hero-side{padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#202a22,#111813)}
@@ -38,232 +37,3 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;ba
 .card-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:11px}.tag,.status{font:700 10px ui-monospace,monospace;letter-spacing:.08em;padding:5px 8px;border:1px solid #52624e;border-radius:2px;text-transform:uppercase}.tag{color:var(--blue)}.status.confirmed{color:var(--lime);border-color:#718b49}.status.uncertain{color:var(--amber);border-color:#8b713e}.status.expired{color:var(--red);border-color:#8a4b40}
 .loot-card h4{font-size:19px;margin:0 0 7px}.loot-card p{margin:0 0 13px;color:var(--muted);font-size:13px}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-top:12px;border-top:1px solid #344438;color:var(--muted);font-size:12px}.meta b{display:block;color:var(--text);font-weight:600;margin-top:2px}
-.card-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.code{font:700 13px ui-monospace,monospace;color:var(--lime);letter-spacing:.06em}.link{color:var(--lime);text-decoration:none;font-size:12px;border:1px solid #718451;border-radius:2px;padding:6px 9px}.link:hover{color:#101610;background:var(--lime)}
-.empty{padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}.notice{border-left:3px solid var(--amber);padding:12px 15px;background:#1b1b12;color:#c9c2a8;font-size:12px;margin:18px 0 30px}
-.footer{border-top:1px solid var(--line);padding:20px 0 30px;color:#849184;font:11px ui-monospace,monospace;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer b{color:var(--lime)}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero-main{padding:22px;min-height:260px;background-position:58% center}.hero-side{gap:15px}.section-head{align-items:start;flex-direction:column}.meta{grid-template-columns:1fr 1fr}}
-
-/* FINAL ART DIRECTION — actual STALZONE game screenshots */
-body{background:#101311!important;background-image:radial-gradient(ellipse at 50% 0%,#343a35 0,transparent 45%),linear-gradient(180deg,#111613,#090c0a)!important}
-body:before{opacity:.035!important;background-size:48px 48px!important}
-.hero-main{min-height:330px!important;padding:30px!important;background:
-linear-gradient(90deg,rgba(7,10,9,.94) 0%,rgba(7,10,9,.72) 45%,rgba(7,10,9,.12) 100%),
-linear-gradient(0deg,rgba(7,10,9,.58),transparent 50%),
-url("https://clan.fastly.steamstatic.com/images/41581512/1b46e491ccbff75e5860d383d05fd55e956ead01.png") center 43%/cover no-repeat!important;
-border:1px solid #51564d!important;box-shadow:0 18px 48px #000b!important}
-.hero-main:after{content:"STALZONE • FIELD INTELLIGENCE"!important;color:#ffffff8c!important;font:700 11px ui-monospace,monospace!important;letter-spacing:.16em!important;right:18px!important;bottom:14px!important}
-.hero h2{color:#f0f0e8!important;text-shadow:0 2px 14px #000!important}
-.hero h2 em{color:#d8c28a!important}
-.hero p{color:#d3d4cb!important}
-.hero-side{background:linear-gradient(145deg,#242a26,#121714)!important;border-color:#4a514b!important}
-.sigil{border-color:#c5b18a!important;color:#d9c79d!important;background:linear-gradient(145deg,#353a34,#171b18)!important;box-shadow:0 4px 12px #0008!important}
-.eyebrow,.brand h1 span,.stat,.code{color:#d5c18f!important}
-.loot-card,.toolbar,.empty{background:linear-gradient(145deg,#202522,#131815)!important;border-color:#454d47!important}
-.loot-card{border-left:3px solid #9a8a68!important}
-.tag{color:#b7c7d0!important;border-color:#59656a!important}
-.status.confirmed{color:#b8cb91!important;border-color:#71845c!important}
-.link{color:#d7c28f!important;border-color:#817253!important}
-.notice{background:#211e17!important;border-left-color:#c49a5c!important}
-@media(max-width:760px){.hero-main{min-height:290px!important;background-position:56% center!important}}
-
-
-.archive-section{margin:34px 0 26px;padding-top:8px;border-top:1px solid #50594f}
-.archive-section .section-head{margin-top:22px}
-.archive-empty{padding:22px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#1b211d,#111613);border:1px dashed #50594f;grid-column:1/-1;font-size:13px}
-.archive-section .loot-card{opacity:.88}
-.archive-section .status.expired{color:#e1a08f;border-color:#936357}
-/* INTERACTIVE FIELD CRATES */
-.crate-section{margin:30px 0 26px}.crate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.crate-tile{appearance:none;text-align:left;padding:0;overflow:hidden;cursor:pointer;color:var(--text);background:#171d19;border:1px solid #50594f;border-radius:4px;box-shadow:0 12px 32px #0008;transition:transform .2s,border-color .2s}
-.crate-tile:hover,.crate-tile:focus-visible{transform:translateY(-4px);border-color:#c7b17e;outline:none}
-.crate-art{height:180px;background:#0b0e0c;overflow:hidden}.crate-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.crate-tile:hover img{transform:scale(1.045)}
-.crate-copy{padding:14px 15px 16px}.crate-copy .eyebrow{font-size:10px}.crate-copy h4{margin:7px 0 5px;font-size:17px}.crate-copy p{margin:0;color:#aeb7ad;font-size:12px}.crate-open{display:inline-block;margin-top:12px;color:#d7c28f;font:700 11px ui-monospace,monospace;letter-spacing:.08em}
-.guide-page{margin:28px 0 32px;padding:clamp(18px,4vw,32px);background:linear-gradient(145deg,#202722,#111713);border:1px solid #596254;box-shadow:0 18px 48px #0009}
-.guide-back{appearance:none;border:1px solid #827354;background:#171b17;color:#dfcca0;padding:9px 12px;cursor:pointer;font:700 11px ui-monospace,monospace;letter-spacing:.08em}
-.guide-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.8fr);gap:22px;align-items:start;margin-top:20px}
-.guide-layout img{width:100%;max-height:330px;object-fit:contain;background:#0b0d0b;border:1px solid #414a40}
-.guide-page h2{font-size:clamp(25px,4vw,36px);margin:9px 0}.guide-page p,.guide-page li{color:#c0c8bd;font-size:14px}.guide-page h3{font-size:14px;color:#d9c79d;letter-spacing:.1em;text-transform:uppercase;margin:22px 0 8px}.guide-note{padding:12px 14px;background:#292419;border-left:3px solid #c49a5c;color:#d5cbb5;font-size:12px;margin-top:16px}.guide-source{color:#e0ca91;text-decoration:none;border-bottom:1px solid #8d7953}
-@media(max-width:800px){.crate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-layout{grid-template-columns:1fr}}
-@media(max-width:520px){.crate-grid{grid-template-columns:1fr}.crate-art{height:200px}}
-
-
-/* GRAPHIC CATEGORY HUB + IN-PAGE SECTION NAVIGATION */
-.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:16px 0 34px}
-.category-tile{min-height:230px;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;padding:20px;overflow:hidden;cursor:pointer;color:#f0f0e8;border:1px solid #535d53;border-radius:3px;background-image:linear-gradient(0deg,rgba(5,8,7,.96) 0%,rgba(5,8,7,.58) 58%,rgba(5,8,7,.12) 100%),var(--tile-image);background-position:center;background-size:cover;box-shadow:0 14px 34px #0009;transition:transform .2s,border-color .2s,filter .2s}
-.category-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 50%,#d7c28f22);pointer-events:none}
-.category-tile:hover,.category-tile:focus-visible{transform:translateY(-4px);border-color:#d5c18f;filter:brightness(1.12);outline:none}
-.tile-kicker,.tile-name,.tile-desc,.tile-enter{position:relative;z-index:1}.tile-kicker{font:700 10px ui-monospace,monospace;letter-spacing:.18em;color:#d6c393}.tile-name{font-size:27px;font-weight:850;line-height:1.1;margin:9px 0 6px;text-shadow:0 2px 12px #000}.tile-desc{font-size:12px;color:#d1d5ce;max-width:260px}.tile-enter{margin-top:17px;padding-top:10px;border-top:1px solid #d5c18f88;width:100%;font:700 10px ui-monospace,monospace;letter-spacing:.12em;color:#e2d2a8}
-.category-view{margin:26px 0 34px;min-height:380px}.back-button{appearance:none;background:#1b211d;border:1px solid #847454;color:#e0cca0;padding:10px 14px;cursor:pointer;font:700 11px ui-monospace,monospace;letter-spacing:.1em}.back-button:hover{background:#d5c18f;color:#111}
-.detail-head{display:block;margin:22px 0 17px;padding:20px 22px;border:1px solid #4b554b;background:linear-gradient(90deg,#202923,#141a16)}.detail-head h3{font-size:clamp(26px,4vw,38px);margin:7px 0}.detail-head p{max-width:760px;line-height:1.6}
-.detail-tools{margin:0 0 14px}.detail-tools input{width:100%;max-width:440px;background:#0c120e;color:var(--text);border:1px solid #4a594c;padding:12px 14px;font:inherit}
-.detail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.detail-card{padding:20px;background:linear-gradient(145deg,#202722,#121815);border:1px solid #4b554b;border-left:3px solid #9a8a68;box-shadow:0 12px 30px #0007}
-.detail-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.detail-tag,.detail-status{font:700 10px ui-monospace,monospace;letter-spacing:.1em;padding:5px 8px;border:1px solid #5a665b}.detail-tag{color:#c3cdbd}.detail-status.live{color:#c3d99a;border-color:#788b5d}.detail-status.ended{color:#d8a092;border-color:#936357}
-.detail-card h4{font-size:20px;margin:14px 0 8px}.detail-reward{color:#c4cdc1;font-size:13px;line-height:1.6;margin:0 0 16px}
-.promo-code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;margin:14px 0;background:#0b110d;border:1px dashed #9aa978}.promo-code span{font:800 15px ui-monospace,monospace;color:#d8c58f;letter-spacing:.05em;overflow-wrap:anywhere}.copy-code{flex:none;background:#d2c08f;color:#141812;border:0;padding:8px 10px;cursor:pointer;font:700 10px ui-monospace,monospace}
-.detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #3d493f;padding-top:14px;color:#9eaa9d;font-size:10px;letter-spacing:.07em}.detail-meta strong{display:block;color:#e4e8df;font-size:12px;letter-spacing:0;font-weight:600;line-height:1.5;margin-top:5px}
-.detail-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;color:#9da99c;font-size:11px}.detail-foot a{color:#d9c692;text-decoration:none;border-bottom:1px solid #8d7953;padding-bottom:3px}
-.detail-empty{grid-column:1/-1;text-align:center;padding:48px 20px;background:linear-gradient(145deg,#1b231d,#111713);border:1px dashed #596456}.empty-mark{font-size:34px;color:#c6b17f}.detail-empty h4{font-size:19px;margin:10px 0}.detail-empty p{color:#aeb8ac;max-width:580px;margin:0 auto;font-size:13px}
-[hidden]{display:none!important}
-@media(max-width:850px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-list{grid-template-columns:1fr}}
-@media(max-width:540px){.category-grid{grid-template-columns:1fr}.category-tile{min-height:205px}.detail-meta{grid-template-columns:1fr}.detail-foot{align-items:flex-start;flex-direction:column}.promo-code{align-items:flex-start;flex-direction:column}}
-
-/* KODY — pełny kadr oficjalnego ekranu nagród po aktywacji kodu */
-.category-tile[data-category="Kod"]{background-image:linear-gradient(0deg,rgba(5,8,7,.88) 0%,rgba(5,8,7,.18) 68%,rgba(5,8,7,.08) 100%),var(--tile-image)!important;background-size:cover,contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#080b09!important}
-
-/* KODY: kompaktowa lista pionowa zamiast osobnych kart */
-.detail-list.code-list{display:flex;flex-direction:column;gap:0;border:1px solid #4b554b;background:#121815}
-.code-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 18px;border-bottom:1px solid #3b453d;background:linear-gradient(90deg,#202722,#151b17)}
-.code-row:last-child{border-bottom:0}
-.code-row-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.code-row-title strong{font-size:15px;color:#ecefe7}
-.code-state{font:700 9px ui-monospace,monospace;letter-spacing:.08em;padding:4px 6px;border:1px solid}
-.code-state.confirmed{color:#c4d79a;border-color:#71845c}
-.code-state.uncertain{color:#e0b77b;border-color:#927347}
-.code-row p{margin:6px 0;color:#b9c3b7;font-size:12px}
-.code-row-meta{display:flex;gap:8px 18px;flex-wrap:wrap;color:#a5b09f;font-size:11px}
-.code-row-foot{margin-top:7px;color:#899588;font:10px ui-monospace,monospace}
-.code-row-foot a{color:#d7c28f;text-decoration:none}
-.code-row-action{display:flex;align-items:center;gap:10px;min-width:190px;justify-content:flex-end}
-.code-row-action code{font:800 13px ui-monospace,monospace;color:#d8c58f;overflow-wrap:anywhere}
-@media(max-width:650px){.code-row{grid-template-columns:1fr;gap:12px}.code-row-action{justify-content:space-between;min-width:0}}
-
-/* WINTER EVENT BACKDROP — official X-Mas Tree 2026 in-game scene */
-body{
- background-color:#091018!important;
- background-image:
-  linear-gradient(180deg,rgba(5,10,15,.70) 0%,rgba(7,12,17,.78) 48%,rgba(7,10,12,.91) 100%),
-  radial-gradient(ellipse at 16% 20%,rgba(197,151,86,.22),transparent 38%),
-  radial-gradient(ellipse at 84% 68%,rgba(104,153,174,.18),transparent 42%),
-  url("https://clan.akamai.steamstatic.com/images/41581512/89e944c79a0eff3a60b82e5347737fb716298981.jpg")!important;
- background-position:center,center,center,center 40%!important;
- background-size:cover,cover,cover,cover!important;
- background-attachment:fixed,fixed,fixed,fixed!important;
-}
-body:before{
- opacity:.14!important;
- background-image:
-  radial-gradient(circle,rgba(232,241,246,.5) 0 1px,transparent 1.8px),
-  radial-gradient(circle,rgba(232,241,246,.28) 0 1px,transparent 1.8px),
-  linear-gradient(90deg,rgba(184,207,216,.045) 1px,transparent 1px),
-  linear-gradient(rgba(184,207,216,.045) 1px,transparent 1px)!important;
- background-size:118px 118px,173px 173px,48px 48px,48px 48px!important;
- background-position:0 0,52px 37px,center,center!important;
- mask-image:linear-gradient(to bottom,black 0%,black 72%,transparent 100%)!important;
-}
-.top{background:rgba(7,12,17,.84)!important;backdrop-filter:blur(9px)}
-.hero-main,.hero-side,.category-tile,.detail-card,.code-list,.detail-empty,.notice{backdrop-filter:blur(5px)}
-.hero-side{background:linear-gradient(145deg,rgba(30,42,48,.95),rgba(12,19,23,.95))!important}
-.category-tile{box-shadow:0 16px 42px rgba(0,0,0,.46)!important}
-.notice{background:rgba(24,27,25,.9)!important}
-.footer{background:linear-gradient(90deg,rgba(7,12,16,.62),rgba(7,12,16,.2))}
-@media(max-width:760px){
- body{background-attachment:scroll,scroll,scroll,scroll!important;background-position:center,center,center,58% center!important}
-}
-</style>
-</head>
-<body>
-<header class="top"><div class="wrap">
- <div class="brand"><div class="sigil">SZ</div><div><div class="eyebrow">BLOCKWORLD INTEL // EU SECTOR</div><h1>STALZONE <span>LOOT TRACKER</span></h1></div></div>
- <div class="topline"><span>EXBO LAUNCHER // REGION EU</span><span class="live">● SYSTEM ONLINE — PUBLIC BOARD</span></div>
-</div></header>
-<main class="wrap">
- <section class="hero">
-  <div class="hero-main"><div class="eyebrow">STREFA OKAZJI / RAPORT Z TERENU</div><h2>Nie trać czasu na grind.<br><em>Poluj na darmowe fanty.</em></h2><p>Wybierz kategorię. Najpierw szybki przegląd, szczegóły dopiero po wejściu do środka.</p></div>
-  <div class="hero-side"><div><div class="stat-label">POTWIERDZONE OKAZJE</div><div class="stat" id="activeCount">—</div><div class="small">Aktywne wpisy dla regionu EU</div></div><div><div class="stat-label">OSTATNIA KONTROLA</div><div style="font-weight:700;margin-top:7px" id="updated">—</div><div class="small">Źródła oficjalne i twórcy</div></div></div>
- </section>
- <section id="homeView">
-  <div class="section-head"><div><div class="eyebrow">SELECT YOUR CATEGORY</div><h3>Tablica wypraw</h3></div><p>Wybierz sekcję, aby zobaczyć aktualne znaleziska.</p></div>
-  <div class="category-grid">
-   <button class="category-tile" data-category="Kod" style="--tile-image:url('https://clan.fastly.steamstatic.com/images/41581512/c0451699f413464c7f8519bc489b5edc4996ca7e.png')"><span class="tile-kicker">01 // REDEEM</span><span class="tile-name">Kody</span><span class="tile-desc">Kody promocyjne i terminy aktywacji</span><span class="tile-enter">WEJDŹ DO SEKCJI ↗</span></button>
-   <button class="category-tile" data-category="Wydarzenie" style="--tile-image:url('https://clan.akamai.steamstatic.com/images/41581512/89e944c79a0eff3a60b82e5347737fb716298981.jpg')"><span class="tile-kicker">02 // EVENTS HUB</span><span class="tile-name">Wydarzenia</span><span class="tile-desc">Sezony, zadania, rankingi i nagrody</span><span class="tile-enter">WEJDŹ DO SEKCJI ↗</span></button>
-   <button class="category-tile" data-category="Promocja" style="--tile-image:url('https://clan.fastly.steamstatic.com/images/41581512/5915ab6209772baa3306b9c4a551359c46f93192.png')"><span class="tile-kicker">03 // THE SHOP</span><span class="tile-name">Promocje</span><span class="tile-desc">Pakiety, bonusy i oferty ograniczone czasowo</span><span class="tile-enter">WEJDŹ DO SEKCJI ↗</span></button>
-   <button class="category-tile" data-category="Twitch Drops" style="--tile-image:url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1818450/2289f63a9a0e19d1f3c56e68b726d4f99894e38d/ss_2289f63a9a0e19d1f3c56e68b726d4f99894e38d.1920x1080.jpg')"><span class="tile-kicker">04 // WATCH & CLAIM</span><span class="tile-name">Twitch Drops</span><span class="tile-desc">Oglądaj transmisje, odbieraj nagrody</span><span class="tile-enter">WEJDŹ DO SEKCJI ↗</span></button>
-   <button class="category-tile" data-category="Giveaway" style="--tile-image:url('https://clan.fastly.steamstatic.com/images/41581512/1b46e491ccbff75e5860d383d05fd55e956ead01.png')"><span class="tile-kicker">05 // COMMUNITY</span><span class="tile-name">Giveaway i konkursy</span><span class="tile-desc">Akcje twórców i nagrody społeczności</span><span class="tile-enter">WEJDŹ DO SEKCJI ↗</span></button>
-   <button class="category-tile" data-category="Archiwum" style="--tile-image:url('https://clan.fastly.steamstatic.com/images/41581512/e94dc13dd0850213ca8589fc743e600d18cfcc11.png')"><span class="tile-kicker">06 // FIELD RECORDS</span><span class="tile-name">Archiwum</span><span class="tile-desc">Zakończone okazje z ostatnich 30 dni</span><span class="tile-enter">WEJDŹ DO SEKCJI ↗</span></button>
-  </div>
- </section>
- <section id="categoryView" class="category-view" hidden aria-live="polite">
-  <button class="back-button" id="backHome" type="button">← POWRÓT DO TABLICY</button>
-  <div class="section-head detail-head"><div><div class="eyebrow" id="categoryEyebrow">CATEGORY // EU</div><h3 id="categoryTitle">Kody</h3><p id="categoryIntro"></p></div></div>
-  <div class="detail-tools" id="detailTools"><input id="detailSearch" type="search" placeholder="Szukaj w tej sekcji…"></div>
-  <div class="detail-list" id="detailList"></div>
- </section>
- <div class="notice"><b>STANDARD WERYFIKACJI:</b> aktywne są wyłącznie okazje z potwierdzonym źródłem i terminem. Daty podajemy w strefie organizatora. Zakończone promocje trafiają do archiwum na 30 dni. Nie traktujemy starych poradników ani archiwalnych grafik jako aktualnych ofert.</div>
-</main>
-<footer class="wrap footer"><span><b>STALZONE // LOOT TRACKER</b> — COMMUNITY INTEL BOARD</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH EXBO</span></footer>
-<script>
-const opportunities = [
- {title:"Kod świąteczny — SZ-CHRISTMAS-2026",type:"Kod",status:"Potwierdzone",reward:"Kod promocyjny od zespołu EXBO. Nagroda: pakiet świątecznych przedmiotów opisany w komunikacie.",requirements:"Aktywuj na koncie STALZONE. Jedna aktywacja na konto.",deadline:"Do 7 stycznia 2027, 20:59 UTC",code:"SZ-CHRISTMAS-2026",source:"https://t.me/s/stalzone_eng",checked:"28.12.2026",basis:"Oficjalny kanał STALZONE | ENG"},
- {title:"Christmas Chaos — świąteczne wyzwania",type:"Wydarzenie",status:"Potwierdzone",reward:"Season Crates, punkty Season Pass, świąteczne potrawy i prezenty.",requirements:"Wykonuj wyzwania w Events Hub: walcz z NPC i mutantami oraz badaj Proto-Discharges.",deadline:"17 grudnia 2026, 08:00 UTC – 1 stycznia 2027, 08:00 UTC",source:"https://store.steampowered.com/news/app/1818450/",checked:"28.12.2026",basis:"Oficjalny komunikat EXBO"},
- {title:"X-Mas Tree — prezenty i skrzynie sezonowe",type:"Wydarzenie",status:"Potwierdzone",reward:"Prezenty, dekoracje drzewka, nagrody ligowe i cztery główne skrzynie X-Mas Tree w loterii Snowmana.",requirements:"Zbieraj prezenty w otwartym świecie, wydarzeniach, zrzutach, logowaniu, przepustce i trybach sesyjnych.",deadline:"Wydarzenie do 13 stycznia 2027; ligi Platinum i Ice do 30 grudnia 2026, 23:59 czasu serwera.",source:"https://store.steampowered.com/news/app/1818450/view/719049336226320024",checked:"28.12.2026",basis:"Oficjalne Patch Notes [09.12.26]"},
- {title:"Gift Zone — wymiana Wrappers",type:"Promocja",status:"Potwierdzone",reward:"Sezonowe kosmetyki, materiały eksploatacyjne i rzadkie przedmioty.",requirements:"Zdobądź Wrappers w wydarzeniu i wymień je w Gift Zone. Sprawdź terminy odbioru prezentów w poczcie.",deadline:"Sklep do 28 stycznia 2027; prezenty z poczty otwórz do 21 stycznia.",source:"https://store.steampowered.com/news/app/1818450/view/719049336226320024",checked:"28.12.2026",basis:"Oficjalne Patch Notes [09.12.26]"},
- {title:"This is For New Year's Pack",type:"Promocja",status:"Potwierdzone",reward:"Fireworks Boxes, szampany, pakiet personalizacji profilu, 25 poziomów sezonu, 15 skrzyń sezonowych i prezenty pod X-Mas Tree.",requirements:"Oferta w sklepie gry. Sprawdź cenę i dostępność w kliencie przed zakupem.",deadline:"Start 30 grudnia 2026; końcowej daty nie podano w sprawdzonym komunikacie.",source:"https://stalverse.com/news/patchnotes",checked:"28.12.2026",basis:"Oficjalne Patch Notes [23.12.26]"},
- {title:"SM26BLUE",type:"Kod",status:"Niepewne",reward:"Kod wymieniany w aktualizowanych zestawieniach społecznościowych. Dokładna zawartość nagrody i termin nie zostały wiarygodnie potwierdzone.",requirements:"Sprawdź w kliencie EU. Jeśli kod nie zadziała, może być wygasły lub mieć ograniczenia konta.",deadline:"Brak potwierdzonego terminu.",code:"SM26BLUE",source:"https://earncodex.com/games/stalzone/",checked:"29.12.2026",basis:"Zestawienie społecznościowe — niepotwierdzony"},
- {title:"STALZONESTART — kod powitalny",type:"Kod",status:"Potwierdzone",reward:"Bonus powitalny dla nowych graczy. Szczegółowa zawartość nagrody nie została podana w oficjalnym opisie kanału.",requirements:"Kod powitalny; może być dostępny tylko przy rozpoczynaniu gry / na nowych kontach. Jednorazowa aktywacja.",deadline:"Brak terminu podanego przez oficjalny kanał.",code:"STALZONESTART",source:"https://t.me/stalzone_eng",checked:"29.12.2026",basis:"Opis oficjalnego kanału STALZONE | ENG"},
- {title:"FRND-EPIV-1255 — STALKER (EU)",type:"Kod",status:"Niepewne",reward:"Bonus powitalny / referral dla nowego gracza po stronie STALKER.",requirements:"EU; tylko dla nowych kont i odpowiedniej frakcji. Bonus powitalny można wybrać tylko raz — nie jest to zwykły kod dla każdego konta.",deadline:"Brak potwierdzonego terminu.",code:"FRND-EPIV-1255",source:"https://insider-gaming.com/stalzone-promo-codes-stalcraft-codes/",checked:"29.12.2026",basis:"Lista kodów powitalnych — źródło zewnętrzne"},
- {title:"FRND-YGCP-7741 — BANDIT (EU)",type:"Kod",status:"Niepewne",reward:"Bonus powitalny / referral dla nowego gracza po stronie BANDIT.",requirements:"EU; tylko dla nowych kont i odpowiedniej frakcji. Bonus powitalny można wybrać tylko raz — nie jest to zwykły kod dla każdego konta.",deadline:"Brak potwierdzonego terminu.",code:"FRND-YGCP-7741",source:"https://insider-gaming.com/stalzone-promo-codes-stalcraft-codes/",checked:"29.12.2026",basis:"Lista kodów powitalnych — źródło zewnętrzne"}
-
-];
-const archive=[];
-const categories={
- "Kod":{title:"Kody promocyjne",intro:"Sprawdzone kody, nagrody, warunki aktywacji i dokładne terminy. Nie pokazujemy kodów, których ważności nie udało się potwierdzić.",eyebrow:"REDEEM // PROMO CODES"},
- "Wydarzenie":{title:"Wydarzenia",intro:"Aktualne sezony, wyzwania, rankingi i nagrody. Szczegóły oraz terminy pochodzą z komunikatów organizatora.",eyebrow:"EVENTS HUB // SEASON"},
- "Promocja":{title:"Promocje i pakiety",intro:"Oferty sklepu, bonusy i pakiety ograniczone czasowo. Informujemy, kiedy oferta startuje i co zawiera.",eyebrow:"SHOP // LIMITED OFFERS"},
- "Twitch Drops":{title:"Twitch Drops",intro:"Kampanie oglądania, uczestniczący twórcy, wymagany czas i sposób odebrania nagród.",eyebrow:"WATCH // EARN // CLAIM"},
- "Giveaway":{title:"Giveaway i konkursy",intro:"Akcje społeczności, rozdania streamerów i konkursy. Oddzielamy inicjatywy twórców od oficjalnych akcji EXBO.",eyebrow:"COMMUNITY // CREATOR EVENTS"},
- "Archiwum":{title:"Archiwum promocji",intro:"Zakończone akcje przechowywane przez 30 dni. Archiwum nie oznacza, że można jeszcze odebrać nagrodę.",eyebrow:"FIELD RECORDS // LAST 30 DAYS"}
-};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function codeRow(x){
- const uncertain=x.status!=="Potwierdzone";
- return `<article class="code-row"><div class="code-row-main"><div class="code-row-title"><strong>${esc(x.title)}</strong><span class="code-state ${uncertain?"uncertain":"confirmed"}">${uncertain?"DO SPRAWDZENIA":"POTWIERDZONY"}</span></div><p>${esc(x.reward)}</p><div class="code-row-meta">${esc(x.requirements)} <span>Termin: ${esc(x.deadline)}</span></div><div class="code-row-foot">${esc(x.basis||"Źródło")} · sprawdzono: ${esc(x.checked||"—")} · <a href="${esc(x.source)}" target="_blank" rel="noopener">ŹRÓDŁO ↗</a></div></div><div class="code-row-action"><code>${esc(x.code||"")}</code><button type="button" class="copy-code" data-copy="${esc(x.code||"")}">KOPIUJ</button></div></article>`;
-}
-function card(x,expired=false){
- return `<article class="detail-card"><div class="detail-card-top"><span class="detail-tag">${esc(x.type)}</span><span class="detail-status ${expired?"ended":"live"}">${expired?"ZAKOŃCZONE":esc(x.status)}</span></div><h4>${esc(x.title)}</h4><p class="detail-reward">${esc(x.reward)}</p>${x.code?`<div class="promo-code"><span>${esc(x.code)}</span><button type="button" class="copy-code" data-copy="${esc(x.code)}">KOPIUJ KOD</button></div>`:""}<div class="detail-meta"><div>WYMAGANIA<strong>${esc(x.requirements)}</strong></div><div>TERMIN<strong>${esc(expired?x.endedAt||x.deadline:x.deadline)}</strong></div><div>SPRAWDZONO<strong>${esc(x.checked||"Brak daty")}</strong></div></div><div class="detail-foot"><span>${esc(x.basis||"Źródło")}</span>${x.source?`<a href="${esc(x.source)}" target="_blank" rel="noopener">ŹRÓDŁO PIERWOTNE ↗</a>`:""}</div></article>`;
-}
-function showHome(){
- $("categoryView").hidden=true;$("homeView").hidden=false;
- $("homeView").scrollIntoView({behavior:"smooth",block:"start"});
-}
-function openCategory(key,addHistory=true){
- const cfg=categories[key];if(!cfg)return;
- $("homeView").hidden=true;$("categoryView").hidden=false;
- $("categoryEyebrow").textContent=cfg.eyebrow;$("categoryTitle").textContent=cfg.title;$("categoryIntro").textContent=cfg.intro;
- $("detailSearch").value="";$("detailSearch").hidden=key==="Archiwum";
- $("detailTools").hidden=key==="Archiwum";
- $("categoryView").dataset.category=key;
- renderDetail();
- const hash="#"+key.toLowerCase().replaceAll(" ","-");
- if(addHistory&&location.hash!==hash)history.pushState({category:key},"",hash);
- $("categoryView").scrollIntoView({behavior:"smooth",block:"start"});
-}
-function syncViewWithHistory(){
- const key=Object.keys(categories).find(k=>"#"+k.toLowerCase().replaceAll(" ","-")===location.hash);
- if(key)openCategory(key,false);else showHome();
-}
-function renderDetail(){
- const key=$("categoryView").dataset.category;
- const q=$("detailSearch").value.trim().toLowerCase();
- let items=key==="Archiwum"?archive.filter(x=>{const t=Date.parse(x.endedAt||"");return Number.isFinite(t)&&t<=Date.now()&&t>=Date.now()-30*86400000;}):opportunities.filter(x=>x.type===key);
- items=items.filter(x=>[x.title,x.reward,x.requirements,x.code,x.deadline].join(" ").toLowerCase().includes(q));
- $("detailList").classList.toggle("code-list",key==="Kod");
- $("detailList").innerHTML=items.length?items.map(x=>key==="Kod"?codeRow(x):card(x,key==="Archiwum")).join(""):`<div class="detail-empty"><div class="empty-mark">◈</div><h4>${key==="Kod"?"Brak kolejnych potwierdzonych kodów":key==="Twitch Drops"?"Brak potwierdzonej aktywnej kampanii Drops":key==="Giveaway"?"Brak potwierdzonego aktywnego rozdania":"W tej sekcji nie ma obecnie wpisów"}</h4><p>Nie będziemy uzupełniać tej listy starymi lub niezweryfikowanymi informacjami. Wróć później — sekcja zostanie uzupełniona po potwierdzeniu nowej okazji.</p></div>`;
-}
-document.addEventListener("click",e=>{
- const target=e.target instanceof Element?e.target:null;if(!target)return;
- const back=target.closest("#backHome");
- if(back){e.preventDefault();if(history.state&&history.state.category)history.back();else{history.replaceState(null,"",location.pathname+location.search);showHome();}return;}
- const tile=target.closest(".category-tile[data-category]");
- if(tile){e.preventDefault();openCategory(tile.dataset.category);}
-});
-window.addEventListener("popstate",syncViewWithHistory);
-window.addEventListener("hashchange",syncViewWithHistory);
-$("detailSearch").addEventListener("input",renderDetail);
-document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){navigator.clipboard?.writeText(b.dataset.copy);b.textContent="SKOPIOWANO";setTimeout(()=>b.textContent="KOPIUJ KOD",1400);}});
-$("activeCount").textContent=opportunities.filter(x=>x.status==="Potwierdzone").length;
-$("updated").textContent="28.12.2026";
-if(location.hash){const key=Object.keys(categories).find(k=>"#"+k.toLowerCase().replaceAll(" ","-")===location.hash);if(key)openCategory(key,false);}
-</script>
-</body></html>
