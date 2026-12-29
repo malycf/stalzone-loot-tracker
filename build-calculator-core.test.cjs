@@ -33,7 +33,7 @@ test('inner protection reduces positive non-frost accumulation but never frost',
 test('beneficial negative contamination is scaled by quality and level, not container effectiveness',()=>{
  const a=artifact(150,15);
  const hazards=C.contaminationTotals([a],80);
- const purge=hazards.find(x=>x.key.endsWith('biological_accumulation'));
+ const purge=hazards.find(x=>x.key.endsWith('psycho_accumulation'));
  assert.ok(Math.abs(purge.min-(-39))<1e-9);
  assert.ok(Math.abs(purge.max-(-29.25))<1e-9);
  assert.deepEqual(purge.afterInnerProtection,{min:-39,max:-29.25});
