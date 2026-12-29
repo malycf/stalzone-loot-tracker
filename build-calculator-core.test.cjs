@@ -200,3 +200,5 @@ test('legacy saved builds without armorSettings restore armor at level zero',()=
  const ui=fs.readFileSync('build-calculator.js','utf8');
  assert.match(ui,/build\.armorSettings\?\.level\?\?0/);
 });
+
+// Armor upgrade UI tests cover the item-specific level setting and legacy build defaults.
