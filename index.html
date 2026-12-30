@@ -200,12 +200,42 @@ body:before{
  .hero-main{background-position:center,center,58% center!important}
 }
 
+
+/* DEVICE-STYLE SECTION NAVIGATION */
+.topline{position:relative;min-height:58px}
+.topline-origin,.topline-status{flex:1}
+.topline-status{text-align:right}
+.section-nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;justify-content:center;align-items:center;gap:12px}
+.device-button{
+ position:relative;display:flex;align-items:center;gap:11px;min-width:174px;padding:9px 13px;
+ color:#e8eddf;text-decoration:none;overflow:hidden;
+ background:linear-gradient(180deg,#46534a 0%,#29352e 13%,#17221c 48%,#0d1511 100%);
+ border:1px solid #819078;border-top-color:#a8b69a;border-bottom:2px solid #080d0a;
+ border-radius:5px;box-shadow:inset 0 1px 0 #ffffff24,inset 0 -5px 10px #0008,0 3px 0 #080d0a,0 7px 16px #0008;
+ transition:transform .16s,filter .16s,box-shadow .16s;
+}
+.device-button:before{content:"";position:absolute;inset:3px;border:1px solid #d5e2c51a;border-radius:3px;pointer-events:none}
+.device-button:hover,.device-button:focus-visible{color:#fff;filter:brightness(1.18);transform:translateY(-2px);box-shadow:inset 0 1px 0 #ffffff35,inset 0 -5px 10px #0008,0 5px 0 #080d0a,0 11px 20px #0009;outline:none}
+.device-button:active{transform:translateY(1px);box-shadow:inset 0 2px 8px #0009,0 1px 0 #080d0a,0 3px 8px #0008}
+.device-button-light{width:8px;height:8px;flex:none;border-radius:50%;background:#d5e99a;box-shadow:0 0 5px #d5e99a,0 0 12px #a8d66a;outline:3px solid #b9d18a18}
+.device-button-copy{display:flex;flex-direction:column;gap:2px;line-height:1.15}
+.device-button-copy strong{font:800 12px ui-monospace,monospace;letter-spacing:.12em;color:#e5edcf}
+.device-button-copy small{font:700 8px ui-monospace,monospace;letter-spacing:.1em;color:#aab99d}
+.device-button-arrow{margin-left:auto;color:#d5e99a;font-size:23px;line-height:1;text-shadow:0 0 8px #a8d66a55}
+@media(max-width:760px){
+ .topline{min-height:0;display:flex;justify-content:center;gap:12px}
+ .topline-origin,.topline-status{flex:1 1 100%;text-align:center}
+ .section-nav{position:static;transform:none;order:2}
+ .topline-status{order:3}
+ .device-button{min-width:184px}
+}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
  <div class="brand"><div class="sigil">SZ</div><div><div class="eyebrow">BLOCKWORLD INTEL // EU SECTOR</div><h1>STALZONE <span>LOOT TRACKER</span></h1></div></div>
- <div class="topline"><span>EXBO LAUNCHER // REGION EU</span><span><a href="build-calculator.html" style="color:#d7c28f;text-decoration:none;border:1px solid #817253;padding:7px 10px">BUILD LAB ↗</a> <span class="live">● SYSTEM ONLINE — PUBLIC BOARD</span></span></div>
+ <div class="topline"><span class="topline-origin">EXBO LAUNCHER // REGION EU</span><nav class="section-nav" aria-label="Działy strony"><a class="device-button active" href="build-calculator.html"><span class="device-button-light"></span><span class="device-button-copy"><strong>BUILD LAB</strong><small>OTWÓRZ MODUŁ ↗</small></span><span class="device-button-arrow">›</span></a></nav><span class="topline-status"><span class="live">● SYSTEM ONLINE — PUBLIC BOARD</span></span></div>
 </div></header>
 <main class="wrap">
  <section class="hero">
