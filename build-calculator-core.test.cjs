@@ -202,3 +202,32 @@ test('legacy saved builds without armorSettings restore armor at level zero',()=
 });
 
 // Armor upgrade UI tests cover the item-specific level setting and legacy build defaults.
+
+test('Final Stats use EXBO container thresholds rather than a shared percentage',()=>{
+ const tr=(key,en)=>({key,lines:{en}});
+ const container={infoBlocks:[{elements:[
+  {type:'threshold',name:tr('stalker.artefact_properties.factor.radiation_accumulation','Radiation'),value:0,limit:10,withinLimit:true},
+  {type:'threshold',name:tr('stalker.artefact_properties.factor.frost_accumulation','Frost'),value:0,limit:0,withinLimit:true}
+ ]}]};
+ const artifact=(radiation,frost)=>({_quality:100,_level:0,infoBlocks:[{elements:[
+  {type:'numeric',name:{...tr('stalker.artefact_properties.factor.radiation_accumulation','Radiation')},value:radiation,formatted:{nameColor:'C15252',valueColor:'C15252'}},
+  {type:'numeric',name:{...tr('stalker.artefact_properties.factor.frost_accumulation','Frost')},value:frost,formatted:{nameColor:'C15252',valueColor:'C15252'}}
+ ]}]});
+ const safe=C.evaluateBuildStats([artifact(6,-2)],container,100,0);
+ assert.equal(safe.find(x=>x.key.endsWith('radiation_accumulation')).status,'beneficial');
+ assert.equal(safe.find(x=>x.key.endsWith('frost_accumulation')).status,'beneficial');
+ const over=C.evaluateBuildStats([artifact(11,1)],container,100,0);
+ assert.equal(over.find(x=>x.key.endsWith('radiation_accumulation')).status,'harmful');
+ assert.equal(over.find(x=>x.key.endsWith('frost_accumulation')).status,'harmful');
+});
+test('Final Stats keep threshold-crossing ranges neutral and non-contamination colors semantic',()=>{
+ const tr=(key,en)=>({key,lines:{en}});
+ const container={infoBlocks:[{elements:[{type:'threshold',name:tr('stalker.artefact_properties.factor.radiation_accumulation','Radiation'),value:0,limit:10,withinLimit:true}]}]};
+ const artifact={_quality:100,_level:0,infoBlocks:[{elements:[
+  {type:'range',name:tr('stalker.artefact_properties.factor.radiation_accumulation','Radiation'),min:8,max:12,formatted:{nameColor:'C15252',valueColor:'C15252'}},
+  {type:'numeric',name:tr('stalker.artefact_properties.factor.stamina_bonus','Stamina'),value:4,formatted:{nameColor:'53C353',valueColor:'53C353'}}
+ ]}]};
+ const rows=C.evaluateBuildStats([artifact],container,100,0);
+ assert.equal(rows.find(x=>x.key.endsWith('radiation_accumulation')).status,'neutral');
+ assert.equal(rows.find(x=>x.key.endsWith('stamina_bonus')).status,'beneficial');
+});
