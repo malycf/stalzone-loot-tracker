@@ -53,7 +53,7 @@ function sumArtifactStats(artifacts,effectiveness=100){
    if(!row.property||isContamination(row.key))continue;
    const range=calculateArtifactRange(row,artifact._quality,artifact._level,effectiveness);
    if(range===null)continue;
-   totals[row.key]??={key:row.key,label:row.label,min:0,max:0,value:0,range:false};
+   totals[row.key]??={key:row.key,label:row.label,color:row.color||'',min:0,max:0,value:0,range:false};
    totals[row.key].min+=range.min;totals[row.key].max+=range.max;totals[row.key].value+=range.max;totals[row.key].range=totals[row.key].range||row.type==='range';
   }
  }
@@ -107,8 +107,8 @@ function evaluateBuildStats(artifacts,container,effectiveness=100,innerProtectio
   const threshold=thresholds[row.key];
   const min=row.afterInnerProtection.min,max=row.afterInnerProtection.max;
   const limit=threshold?.limit;
-  const safe=typeof limit==='number'&&max<=limit;
-  result.push({...row,kind:'contamination',limit,status:typeof limit==='number'?(safe?'beneficial':'harmful'):'neutral'});
+  const safe=typeof limit==='number'&&max<=limit;const harmful=typeof limit==='number'&&min>limit;
+  result.push({...row,kind:'contamination',limit,status:typeof limit==='number'?(safe?'beneficial':harmful?'harmful':'neutral'):'neutral'});
  }
  return result;
 }
