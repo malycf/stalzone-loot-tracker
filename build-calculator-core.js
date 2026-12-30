@@ -9,7 +9,7 @@ function readProperties(item){
    const name=english(element?.name||element?.key);
    const prefix='stalker.artefact_properties.factor.';const property=key.startsWith(prefix)?key.slice(prefix.length):null;
    const formatted=element?.formatted?.value?.en||element?.formatted?.en||(typeof element?.formatted==='string'?element.formatted:'');
-   const common={key,label:name,property,block:blockIndex,color:element?.formatted?.nameColor||''};
+   const common={key,label:name,property,block:blockIndex,color:element?.formatted?.nameColor||'',valueColor:element?.formatted?.valueColor||''};
    if(element.type==='numeric'&&typeof element.value==='number')rows.push({...common,type:'numeric',value:element.value,formatted:formatted||String(element.value)});
    else if(element.type==='range'&&typeof element.min==='number'&&typeof element.max==='number')rows.push({...common,type:'range',min:element.min,max:element.max,formatted:formatted||'['+element.min+'; '+element.max+']'});
    else if(element.type==='key-value')rows.push({...common,type:'key-value',valueText:english(element.value)});
@@ -82,6 +82,36 @@ function contaminationTotals(artifacts,innerProtection=0){
   return {...row,frost,afterInnerProtection:{min:apply(row.min),max:apply(row.max)}};
  });
 }
-root.StalzoneCalculatorCore={readProperties,isBeneficial,isContamination,calculateArtifactStat,calculateArtifactRange,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals};
+function containerThresholds(item){
+ const thresholds={};
+ for(const row of readProperties(item)){
+  if(row.type!=='threshold'||!isContamination(row.key)||typeof row.limit!=='number')continue;
+  thresholds[row.key]={limit:row.limit,withinLimit:row.withinLimit};
+ }
+ return thresholds;
+}
+function classifyBuildValue(key,value,sourceColor,limit){
+ if(typeof value!=='number'||Math.abs(value)<1e-9)return 'neutral';
+ if(typeof limit==='number')return value<=limit?'beneficial':'harmful';
+ const color=String(sourceColor||'').toUpperCase();
+ if(/^53C/.test(color))return 'beneficial';
+ if(/^C1|^C15|^D[0-9A-F]/.test(color))return 'harmful';
+ return 'neutral';
+}
+function evaluateBuildStats(artifacts,container,effectiveness=100,innerProtection=0){
+ const thresholds=containerThresholds(container);
+ const totals=sumArtifactStats(artifacts,effectiveness);
+ const hazards=contaminationTotals(artifacts,innerProtection);
+ const result=[...totals.map(row=>({...row,kind:'stat',status:classifyBuildValue(row.key,row.value,row.color)}))];
+ for(const row of hazards){
+  const threshold=thresholds[row.key];
+  const min=row.afterInnerProtection.min,max=row.afterInnerProtection.max;
+  const limit=threshold?.limit;
+  const safe=typeof limit==='number'&&max<=limit;
+  result.push({...row,kind:'contamination',limit,status:typeof limit==='number'?(safe?'beneficial':'harmful'):'neutral'});
+ }
+ return result;
+}
+root.StalzoneCalculatorCore={readProperties,isBeneficial,isContamination,calculateArtifactStat,calculateArtifactRange,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals,containerThresholds,evaluateBuildStats};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.StalzoneCalculatorCore;
 })(globalThis);
