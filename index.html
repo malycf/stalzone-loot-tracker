@@ -160,6 +160,46 @@ body:before{
 @media(max-width:760px){
  body{background-attachment:scroll,scroll,scroll,scroll!important;background-position:center,center,center,58% center!important}
 }
+
+/* CLEAN CINEMATIC BACKDROP — seasonal STALZONE artwork, no in-game HUD or screenshot frames */
+body{
+ background-color:#071019!important;
+ background-image:
+  linear-gradient(180deg,rgba(5,10,15,.76) 0%,rgba(6,12,17,.80) 46%,rgba(5,9,12,.94) 100%),
+  url("https://clan.fastly.steamstatic.com/images/41581512/5844974817ac76f5ec51905d6320b1ef3f84a28e.png")!important;
+ background-position:center,center 36%!important;
+ background-size:cover,cover!important;
+ background-attachment:fixed,fixed!important;
+}
+body:before{
+ opacity:.10!important;
+ background-image:
+  radial-gradient(circle,rgba(235,246,255,.56) 0 1px,transparent 1.7px),
+  radial-gradient(circle,rgba(235,246,255,.30) 0 1px,transparent 1.7px)!important;
+ background-size:120px 120px,185px 185px!important;
+ background-position:0 0,57px 43px!important;
+ mask-image:linear-gradient(to bottom,black 0%,black 76%,transparent 100%)!important;
+}
+.top{background:rgba(5,11,16,.76)!important;border-bottom:1px solid rgba(190,210,220,.18)!important;backdrop-filter:blur(8px)}
+.hero-main{
+ background:
+  linear-gradient(90deg,rgba(5,10,14,.91) 0%,rgba(5,10,14,.68) 47%,rgba(5,10,14,.10) 100%),
+  linear-gradient(0deg,rgba(5,10,14,.45),transparent 62%),
+  url("https://clan.fastly.steamstatic.com/images/41581512/45c20b2ba0a43d1b80d50ae5935bcef96dfae20d.jpg") center 42%/cover no-repeat!important;
+ border:1px solid rgba(190,210,220,.22)!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.48)!important;
+}
+.hero-main:after{content:none!important}
+.hero-side{background:linear-gradient(145deg,rgba(27,39,45,.94),rgba(9,16,21,.94))!important;border-color:rgba(190,210,220,.20)!important}
+.category-tile{border-color:rgba(190,210,220,.22)!important}
+.detail-card,.detail-head,.detail-empty,.code-row,.notice,.toolbar{
+ backdrop-filter:blur(7px);
+}
+@media(max-width:760px){
+ body{background-attachment:scroll,scroll!important;background-position:center,58% center!important}
+ .hero-main{background-position:center,center,58% center!important}
+}
+
 </style>
 </head>
 <body>
