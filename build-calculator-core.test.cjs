@@ -191,7 +191,7 @@ test('armor upgrade controls support integer levels 0–15 and persist settings'
  assert.match(ui,/data-armor-level-value/);
  assert.match(ui,/data-armor-level/);
  assert.match(ui,/armorSettings:state\.items\.armor\?\{path:state\.items\.armor\._path,level:state\.items\.armor\._level\?\?0\}:null/);
- assert.match(ui,/next\.armor\._level=clamp\(build\.armorSettings\?\.level\?\?0,0,15\)/);
+ assert.match(ui,/next\\.armor\\._level=clampArmorLevel\\(build\\.armorSettings\\?\\.level\\?\\?0\\)/);
  assert.match(ui,/item\._level=0;state\.items\.armor=item/);
  assert.match(ui,/state\.items\.armor\._level=clampArmorLevel\(\(state\.items\.armor\._level\?\?0\)\+Number\(button\.dataset\.armorLevelStep\)\)/);
 });
