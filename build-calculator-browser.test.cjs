@@ -48,8 +48,11 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     assert.match(totals, /Bullet resistance/i);
     assert.match(totals, /Capacity/i);
     assert.match(totals, /Inner protection/i);
+    assert.match(totals, /Frost/i);
     const staminaRow = page.locator('#totals .final-stat').filter({ hasText: 'Stamina' }).first();
     assert.match(await staminaRow.locator('b').getAttribute('class'), /beneficial/);
+    const frostRow = page.locator('#totals .final-stat').filter({ hasText: 'Frost' }).first();
+    assert.match(await frostRow.locator('b').getAttribute('class'), /harmful/);
 
     const quality = page.locator('[data-quality="0"]');
     await quality.evaluate(el => {
