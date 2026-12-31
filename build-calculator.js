@@ -51,20 +51,78 @@ function renderDetails(){
  $('#effectiveness').textContent=state.items.container?Number(getValue(state.items.container,'effectiveness')).toLocaleString('pl-PL',{maximumFractionDigits:1})+'%':'—';$('#inner').textContent=state.items.container?Number(getValue(state.items.container,'inner_protection')).toLocaleString('pl-PL',{maximumFractionDigits:1})+'%':'—';$('#artifactNote').hidden=!state.items.artifacts.length;renderTotals();renderSupplies();
 }
 function renderTotals(){
- const effectiveness=state.items.container?Core.containerProperties(state.items.container).effectiveness:100;
- const inner=state.items.container?Core.containerProperties(state.items.container).innerProtection:0;
- const evaluated=Core.evaluateBuildStats(state.items.artifacts,state.items.container,effectiveness,inner);
- const rows=evaluated.filter(row=>row.kind==='stat');
- const hazards=evaluated.filter(row=>row.kind==='contamination');
- const renderValue=row=>row.range?formatRange(row.min,row.max):((row.value>=0?'+':'')+formatNumber(row.value));
- const renderStatus=row=>row.status==='beneficial'?'beneficial':row.status==='harmful'?'harmful':'neutral';
- $('#totals').innerHTML=evaluated.length?evaluated.map(row=>{
-  const value=row.kind==='contamination'?(row.min===row.max?formatNumber(row.max):formatNumber(row.min)+' do '+formatNumber(row.max)):renderValue(row);
-  return '<div class="final-stat"><span>'+escapeHtml(row.label)+'</span><b class="final-stat-value '+renderStatus(row)+'">'+escapeHtml(value)+'</b></div>';
- }).join(''):'<p class="hint">Dodaj artefakty, aby zobaczyć końcowe parametry buildu.</p>';
+ const container=state.items.container;
+ const containerProps=container?Core.containerProperties(container):{capacity:0,effectiveness:100,innerProtection:0};
+ const thresholds=container?Core.containerThresholds(container):{};
+ const totals=new Map();
+ const colorStatus=row=>{
+  const color=String(row.color||'').toUpperCase();
+  if(/^53C/.test(color))return 'beneficial';
+  if(/^(C1|D[0-9A-F])/.test(color))return 'harmful';
+  return 'neutral';
+ };
+ const addStat=(row,min,max,status)=>{
+  if(typeof min!=='number'||typeof max!=='number')return;
+  const key=row.key||row.label;
+  const current=totals.get(key)||{key,label:row.label,min:0,max:0,range:false,goodSign:null,conflict:false};
+  current.min+=min;current.max+=max;current.range=current.range||row.type==='range'||min!==max;
+  const sign=min>0&&max>0?1:max<0&&min<0?-1:null;
+  const goodSign=sign===null?null:(status==='beneficial'?sign:status==='harmful'?-sign:null);
+  if(goodSign!==null){if(current.goodSign!==null&&current.goodSign!==goodSign)current.conflict=true;else current.goodSign=goodSign;}
+  totals.set(key,current);
+ };
+ for(const item of [state.items.armor,container].filter(Boolean)){
+  for(const row of statRows(item)){
+   if(!row.property||Core.isContamination(row.key))continue;
+   const min=typeof row.min==='number'?row.min:row.value;
+   const max=typeof row.max==='number'?row.max:row.value;
+   addStat(row,min,max,colorStatus(row));
+  }
+ }
+ for(const artifact of state.items.artifacts){
+  for(const row of statRows(artifact)){
+   if(!row.property||Core.isContamination(row.key))continue;
+   const calculated=calculateArtifactRow(row,artifact);
+   const min=calculated?.min??(typeof row.min==='number'?row.min:row.value);
+   const max=calculated?.max??(typeof row.max==='number'?row.max:row.value);
+   addStat(row,min,max,colorStatus(row));
+  }
+ }
+ if(container){
+  addStat({key:'build.container.capacity',label:'Capacity',type:'numeric'},containerProps.capacity,containerProps.capacity,'neutral');
+  addStat({key:'build.container.effectiveness',label:'Effectiveness',type:'numeric'},containerProps.effectiveness,containerProps.effectiveness,'neutral');
+  addStat({key:'build.container.inner_protection',label:'Inner protection',type:'numeric'},containerProps.innerProtection,containerProps.innerProtection,'neutral');
+ }
+ const hazards=new Map();
+ const addHazard=(row,min,max)=>{
+  const current=hazards.get(row.key)||{key:row.key,label:row.label,min:0,max:0};
+  current.min+=min;current.max+=max;hazards.set(row.key,current);
+ };
+ if(state.items.armor){
+  for(const row of statRows(state.items.armor).filter(item=>Core.isContamination(item.key))){
+   addHazard(row,typeof row.min==='number'?row.min:row.value,typeof row.max==='number'?row.max:row.value);
+  }
+ }
+ for(const row of Core.contaminationTotals(state.items.artifacts,0))addHazard(row,row.min,row.max);
+ const inner=Math.min(100,Math.max(0,Number(containerProps.innerProtection)||0));
+ const finalRows=[...totals.values()].map(row=>{
+  const actualSign=row.min>0?1:row.max<0?-1:null;
+  const status=!row.conflict&&row.goodSign!==null&&actualSign!==null?(actualSign===row.goodSign?'beneficial':'harmful'):'neutral';
+  return {...row,status,value:row.max};
+ });
+ for(const row of hazards.values()){
+  const frost=row.key.includes('frost');
+  const apply=value=>value>0&&!frost?value*(1-inner/100):value;
+  const min=apply(row.min),max=apply(row.max),limit=thresholds[row.key]?.limit;
+  const safe=typeof limit==='number'&&max<=limit;
+  const harmful=typeof limit==='number'&&min>limit;
+  finalRows.push({...row,min,max,range:min!==max,status:typeof limit==='number'?(safe?'beneficial':harmful?'harmful':'neutral'):'neutral',value:max});
+ }
+ const renderValue=row=>row.range?formatRange(row.min,row.max):((row.value>0&&row.status==='beneficial'?'+':'')+formatNumber(row.value));
+ $('#totals').innerHTML=finalRows.length?finalRows.map(row=>'<div class="final-stat"><span>'+escapeHtml(row.label)+'</span><b class="final-stat-value '+row.status+'">'+escapeHtml(renderValue(row))+'</b></div>').join(''):'<p class="hint">Dodaj wyposażenie lub artefakty, aby zobaczyć końcowe parametry buildu.</p>';
  $('#hazards').innerHTML='';
 }
-function renderSupplies(){const list=state.items.supplies||[];$('#supplies').innerHTML=list.map((item,index)=>{const rows=flatten(item),purpose=rows.find(row=>row.key.endsWith('.effect_type'))?.valueText||'—',priority=rows.find(row=>row.key.endsWith('.priority'))?.value,duration=rows.find(row=>row.key.endsWith('.duration'))?.value,stats=rows.filter(row=>row.property&&row.type==='numeric'&&Core.isBeneficial(row));const image=itemImage(item);return '<div class="saved"><div class="supply-info">'+(image?'<img src="'+escapeHtml(image)+'" alt="" width="36" height="36">':'')+'<div><strong>'+escapeHtml(en(item.name))+'</strong><div class="hint">'+escapeHtml(purpose)+' · Priorytet '+escapeHtml(priority??'—')+' · '+(duration?Math.round(duration/60)+' min':'nieznany czas działania')+'</div><div class="hint">'+stats.map(row=>escapeHtml(row.label)+' '+escapeHtml(row.formatted)).join(' · ')+'</div></div></div><button data-clear="supply" data-index="'+index+'">Usuń</button></div>'}).join('')||'<p class="hint">Nie wybrano buffów.</p>'}
+function renderSupplies(){const list=state.items.supplies||[];$('#supplies').innerHTML=list.map((item,index)=>{const rows=flatten(item),purpose=rows.find(row=>row.key.endsWith('.effect_type'))?.valueText||'—',priority=rows.find(row=>row.key.endsWith('.priority'))?.value,duration=rows.find(row=>row.key.endsWith('.duration'))?.value,stats=rows.filter(row=>row.property&&(row.type==='numeric'||row.type==='range'));const image=itemImage(item);return '<div class="saved"><div class="supply-info">'+(image?'<img src="'+escapeHtml(image)+'" alt="" width="36" height="36">':'')+'<div><strong>'+escapeHtml(en(item.name))+'</strong><div class="hint">'+escapeHtml(purpose)+' · Priorytet '+escapeHtml(priority??'—')+' · '+(duration?Math.round(duration/60)+' min':'nieznany czas działania')+'</div><div class="hint">'+stats.map(row=>escapeHtml(row.label)+' '+escapeHtml(row.formatted)).join(' · ')+'</div></div></div><button data-clear="supply" data-index="'+index+'">Usuń</button></div>'}).join('')||'<p class="hint">Nie wybrano buffów.</p>'}
 async function choose(path){if(state.busy)return;state.busy=true;showStatus('Ładowanie szczegółów przedmiotu…');try{const item=await getItem(path);item._path=path;item._icon=iconUrl(findListing(path));const category=categoryOf('/'+path);if(category==='armor'||category.startsWith('armor/')){item._level=0;state.items.armor=item;}else if(category==='containers'||category==='backpacks')state.items.container=item;else if(category==='artefact'||category.startsWith('artefact/')){const capacity=state.items.container?getCapacity(state.items.container):10;if(state.items.artifacts.length>=capacity){showStatus(state.items.container?'Wybrany kontener nie ma wolnych slotów na artefakty.':'Osiągnięto tymczasowy limit 10 artefaktów bez kontenera.');return}item._quality=175;item._level=0;state.items.artifacts.push(item)}else if(category.startsWith('supply/')){if(!state.items.supplies.some(existing=>existing._path===path))state.items.supplies.push(item);else{showStatus('Ten przedmiot jest już wybrany.');return}}else{showStatus('Ten typ przedmiotu nie jest obsługiwany w Build Lab.');return}renderDetails();renderList();const over=state.items.container&&state.items.artifacts.length>getCapacity(state.items.container);showStatus(over?'Uwaga: zestaw przekracza pojemność wybranego kontenera.':'Dodano: '+en(item.name))}catch(error){showStatus(error.message)}finally{state.busy=false}}
 function saveInventory(){if(state.inventoryCorrupt){showStatus('Dane ekwipunku są uszkodzone. Nie zostały nadpisane.');return false}try{localStorage.setItem('sz-build-inventory',JSON.stringify([...state.inventory]));return true}catch(error){showStatus('Nie udało się zapisać ekwipunku: '+error.message);return false}}
 function renderSaved(){const saved=readStoredArray('sz-build-saved');if(saved===null){$('#saved').innerHTML='<p class="hint">Dane zapisanych zestawów są uszkodzone. Nie zostały zmienione.</p>';return}$('#saved').innerHTML=saved.map((item,index)=>item&&typeof item==='object'&&!Array.isArray(item)?'<div class="saved"><span>'+escapeHtml(item.name||'Zestaw bez nazwy')+' · '+(Number(item.count)||0)+' przedmiotów</span><button data-load="'+index+'">Wczytaj</button></div>':'').join('')||'<p class="hint">Brak zapisanych zestawów na tym urządzeniu.</p>'}
