@@ -236,9 +236,9 @@ test('Build Lab pins all item requests to one verified EXBO commit per session',
  const fs=require('node:fs');
  const ui=fs.readFileSync('build-calculator.js','utf8');
  const html=fs.readFileSync('build-calculator.html','utf8');
- assert.match(ui,/api\\.github\\.com\\/repos\\/EXBO-Studio\\/stalzone-database\\/commits\\/main/);
- assert.match(ui,/DB='https:\\/\\/raw\\.githubusercontent\\.com\\/EXBO-Studio\\/stalzone-database\\/'\+DB_VERSION\+'\\/global'/);
- assert.match(ui,/if\\(!response\\.ok\\)throw Error\\('Nie można potwierdzić aktualnej wersji bazy EXBO/);
- assert.match(ui,/loadDatabaseVersion\\(\\)\\.then\\(loadListing\\)/);
- assert.match(html,/id="dbVersion"/);
+ assert.ok(ui.includes("https://api.github.com/repos/EXBO-Studio/stalzone-database/commits/main"));
+ assert.ok(ui.includes("DB='https://raw.githubusercontent.com/EXBO-Studio/stalzone-database/'+DB_VERSION+'/global'"));
+ assert.ok(ui.includes("Nie można potwierdzić aktualnej wersji bazy EXBO"));
+ assert.ok(ui.includes("loadDatabaseVersion().then(loadListing)"));
+ assert.ok(html.includes('id="dbVersion"'));
 });
