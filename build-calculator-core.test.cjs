@@ -268,3 +268,38 @@ test('Build Lab pins all item requests to one verified EXBO commit per session',
  assert.ok(ui.includes("loadDatabaseVersion().then(loadListing)"));
  assert.ok(html.includes('id="dbVersion"'));
 });
+
+
+// Regression fixtures copied from the pinned EXBO global item records
+// (commit 516f784d1ddc3e69b3d7311424383a32751b914d).
+test('pinned EXBO Spiral and White Rose records preserve official English labels and semantic colors',()=>{
+ const spiral={infoBlocks:[{type:'list',elements:[
+  {type:'range',name:{type:'translation',key:'stalker.artefact_properties.factor.health_bonus',args:{},lines:{en:'Vitality'}},min:-0.5,max:-0.425,formatted:{value:{en:'[-0.5%; -0.42%]'},nameColor:'C15252',valueColor:'C15252'}},
+  {type:'range',name:{type:'translation',key:'stalker.artefact_properties.factor.speed_modifier',args:{},lines:{en:'Movement speed'}},min:0.85,max:1,formatted:{value:{en:'[+0.85%; +1%]'},nameColor:'53C353',valueColor:'53C353'}},
+  {type:'range',name:{type:'translation',key:'stalker.artefact_properties.factor.radiation_accumulation',args:{},lines:{en:'Radiation'}},min:21.25,max:25,formatted:{value:{en:'[+21.25; +25]'},nameColor:'C15252',valueColor:'C15252'}}
+ ]}]};
+ const whiteRose={infoBlocks:[{type:'list',elements:[
+  {type:'range',name:{type:'translation',key:'stalker.artefact_properties.factor.stamina_bonus',args:{},lines:{en:'Stamina'}},min:6.46,max:7.6,formatted:{value:{en:'[+6.46%; +7.6%]'},nameColor:'53C353',valueColor:'53C353'}},
+  {type:'range',name:{type:'translation',key:'stalker.artefact_properties.factor.psycho_accumulation',args:{},lines:{en:'Psyonics'}},min:-43.2,max:-36.72,formatted:{value:{en:'[-43.2; -36.72]'},nameColor:'53C353',valueColor:'53C353'}}
+ ]}]};
+ const spiralRows=C.readProperties(spiral), roseRows=C.readProperties(whiteRose);
+ assert.deepEqual(spiralRows.map(x=>x.label),['Vitality','Movement speed','Radiation']);
+ assert.deepEqual(roseRows.map(x=>x.label),['Stamina','Psyonics']);
+ assert.equal(spiralRows[0].color,'C15252');
+ assert.equal(spiralRows[1].color,'53C353');
+ assert.equal(roseRows[1].key,'stalker.artefact_properties.factor.psycho_accumulation');
+});
+
+test('pinned EXBO Tri-Zip thresholds retain all five contamination limits and official labels',()=>{
+ const triZip={infoBlocks:[{type:'list',elements:[
+  {type:'threshold',key:{type:'translation',key:'stalker.artefact_properties.factor.radiation_accumulation',args:{},lines:{en:'Radiation'}},value:0,limit:25.000027,withinLimit:true},
+  {type:'threshold',key:{type:'translation',key:'stalker.artefact_properties.factor.biological_accumulation',args:{},lines:{en:'Biological infection'}},value:0,limit:25.000027,withinLimit:true},
+  {type:'threshold',key:{type:'translation',key:'stalker.artefact_properties.factor.psycho_accumulation',args:{},lines:{en:'Psyonics'}},value:0,limit:25.000027,withinLimit:true},
+  {type:'threshold',key:{type:'translation',key:'stalker.artefact_properties.factor.thermal_accumulation',args:{},lines:{en:'Temperature'}},value:0,limit:25.000027,withinLimit:true},
+  {type:'threshold',key:{type:'translation',key:'stalker.artefact_properties.factor.frost_accumulation',args:{},lines:{en:'Frost'}},value:0,limit:20,withinLimit:true}
+ ]}]};
+ const rows=C.readProperties(triZip);
+ assert.deepEqual(rows.map(x=>x.label),['Radiation','Biological infection','Psyonics','Temperature','Frost']);
+ assert.deepEqual(rows.map(x=>x.limit),[25.000027,25.000027,25.000027,25.000027,20]);
+ assert.deepEqual(rows.map(x=>x.withinLimit),[true,true,true,true,true]);
+});
