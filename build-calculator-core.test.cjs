@@ -35,6 +35,25 @@ test('real EXBO translation-shaped item properties are parsed and labels preserv
  assert.equal(row.type,'range');
  assert.equal(C.calculateArtifactRange(row,175,0,97).min,22.220275);
 });
+test('current raw EXBO schema reads string keys, labels, colors and formatted values',()=>{
+ const item={infoBlocks:[{elements:[
+  {type:'range',key:'stalker.artefact_properties.factor.stamina_bonus',label:'Stamina',min:13.09,max:15.4,color:'53C353',valueColor:'53C353',formatted:'[+13.09%; +15.4%]'},
+  {type:'range',key:'stalker.artefact_properties.factor.health_bonus',label:'Vitality',min:-0.5,max:-0.425,color:'C15252',valueColor:'C15252',formatted:'[-0.5%; -0.42%]'},
+  {type:'threshold',key:'stalker.artefact_properties.factor.radiation_accumulation',label:'Radiation',value:0,limit:25.000027,withinLimit:true}
+ ]}]};
+ const rows=C.readProperties(item);
+ assert.equal(rows.length,3);
+ assert.equal(rows[0].key,'stalker.artefact_properties.factor.stamina_bonus');
+ assert.equal(rows[0].label,'Stamina');
+ assert.equal(rows[0].color,'53C353');
+ assert.equal(rows[0].formatted,'[+13.09%; +15.4%]');
+ assert.equal(C.isBeneficial(rows[0]),true);
+ assert.equal(rows[1].color,'C15252');
+ assert.equal(C.isBeneficial(rows[1]),false);
+ assert.equal(rows[2].type,'threshold');
+ assert.equal(rows[2].limit,25.000027);
+});
+
 test('EXBO Cycle and Sheaf Container sample produce a stable build result',()=>{
  const cycle={_quality:175,_level:0,infoBlocks:[{elements:[
   {type:'range',name:{key:'stalker.artefact_properties.factor.stamina_bonus',lines:{en:'Stamina'}},min:13.09,max:15.4,formatted:{nameColor:'53C353',value:{en:'[+13.09%; +15.4%]'}}},
