@@ -43,8 +43,13 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     assert.match(await page.locator('#inner').textContent(), /60/);
     const totals = await page.locator('#totals').innerText();
     assert.match(totals, /Stamina/i);
-    assert.match(totals, /22,22/);
-    assert.match(totals, /26,14/);
+    assert.match(totals, /17,22/);
+    assert.match(totals, /21,14/);
+    assert.match(totals, /Bullet resistance/i);
+    assert.match(totals, /Capacity/i);
+    assert.match(totals, /Inner protection/i);
+    const staminaRow = page.locator('#totals .final-stat').filter({ hasText: 'Stamina' }).first();
+    assert.match(await staminaRow.locator('b').getAttribute('class'), /beneficial/);
 
     const quality = page.locator('[data-quality="0"]');
     await quality.evaluate(el => {
