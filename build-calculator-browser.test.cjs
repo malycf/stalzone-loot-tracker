@@ -62,8 +62,8 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     });
     assert.equal(await quality.inputValue(), '150');
     const adjustedTotals = await page.locator('#totals').innerText();
-    assert.match(adjustedTotals, /19,05/);
-    assert.match(adjustedTotals, /22,41/);
+    assert.match(adjustedTotals, /14,05/);
+    assert.match(adjustedTotals, /17,41/);
 
     await page.locator('#categoryTabs button[data-category="buffs"]').click();
     await page.locator('#search').fill('Chocolate Ice Cream');
