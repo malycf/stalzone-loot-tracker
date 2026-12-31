@@ -5,11 +5,11 @@ function readProperties(item){
  const rows=[];
  for(const [blockIndex,block] of (item?.infoBlocks||[]).entries()){
   for(const element of block?.elements||[]){
-   const key=element?.name?.key||element?.key?.key||'';
-   const name=english(element?.name||element?.key);
+   const key=element?.name?.key||element?.key?.key||(typeof element?.key==='string'?element.key:'');
+   const name=english(element?.name||element?.key)||element?.label||'';
    const prefix='stalker.artefact_properties.factor.';const property=key.startsWith(prefix)?key.slice(prefix.length):null;
    const formatted=element?.formatted?.value?.en||element?.formatted?.en||(typeof element?.formatted==='string'?element.formatted:'');
-   const common={key,label:name,property,block:blockIndex,color:element?.formatted?.nameColor||'',valueColor:element?.formatted?.valueColor||''};
+   const common={key,label:name,property,block:blockIndex,color:element?.formatted?.nameColor||element?.color||'',valueColor:element?.formatted?.valueColor||element?.valueColor||''};
    if(element.type==='numeric'&&typeof element.value==='number')rows.push({...common,type:'numeric',value:element.value,formatted:formatted||String(element.value)});
    else if(element.type==='range'&&typeof element.min==='number'&&typeof element.max==='number')rows.push({...common,type:'range',min:element.min,max:element.max,formatted:formatted||'['+element.min+'; '+element.max+']'});
    else if(element.type==='key-value')rows.push({...common,type:'key-value',valueText:english(element.value)});
