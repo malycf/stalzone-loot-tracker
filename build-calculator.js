@@ -1,4 +1,6 @@
-const DB='https://raw.githubusercontent.com/EXBO-Studio/stalzone-database/main/global';
+let DB='https://raw.githubusercontent.com/EXBO-Studio/stalzone-database/main/global';
+let DB_VERSION=null;
+let DB_UPDATED_AT=null;
 const Core=window.StalzoneCalculatorCore;
 const $=s=>document.querySelector(s);
 function readStoredArray(key){try{const raw=localStorage.getItem(key);if(raw===null)return [];const value=JSON.parse(raw);if(!Array.isArray(value))throw Error('Stored value is not an array');return value}catch(e){return null}}
@@ -23,6 +25,22 @@ function findListing(path){return state.listing.find(x=>pathOf(x)===path)}
 function itemImage(item){return item?._icon||iconUrl(findListing(item?._path))}
 function showStatus(message){$('#status').textContent=message}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadDatabaseVersion(){
+ showStatus('Sprawdzanie najnowszej wersji bazy EXBO…');
+ const response=await fetch('https://api.github.com/repos/EXBO-Studio/stalzone-database/commits/main',{headers:{Accept:'application/vnd.github+json'}});
+ if(!response.ok)throw Error('Nie można potwierdzić aktualnej wersji bazy EXBO ('+response.status+'). Kalkulator nie użyje niezweryfikowanych danych.');
+ const commit=await response.json();
+ if(!/^[0-9a-f]{40}$/i.test(commit.sha||''))throw Error('EXBO zwróciło nieprawidłowy identyfikator wersji bazy.');
+ DB_VERSION=commit.sha;
+ DB_UPDATED_AT=commit.commit?.committer?.date||commit.commit?.author?.date||null;
+ DB='https://raw.githubusercontent.com/EXBO-Studio/stalzone-database/'+DB_VERSION+'/global';
+ const version=$('#dbVersion');
+ if(version){
+  const date=DB_UPDATED_AT?new Date(DB_UPDATED_AT).toLocaleString('pl-PL',{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'})+' UTC':'data niedostępna';
+  version.textContent='Wersja bazy EXBO: '+DB_VERSION.slice(0,12)+' · '+date;
+  version.title='Pełny commit EXBO: '+DB_VERSION;
+ }
+}
 async function loadListing(){showStatus('Ładowanie bazy EXBO…');const response=await fetch(DB+'/listing.json');if(!response.ok)throw Error('Nie udało się pobrać bazy EXBO ('+response.status+').');const all=await response.json();state.listing=all.filter(x=>['armor','containers','backpacks','artefact'].some(group=>categoryOf(x.data)===group||categoryOf(x.data).startsWith(group+'/'))||categoryOf(x.data).startsWith('supply/'));$('#catalogCount').textContent=state.listing.length;showStatus('Załadowano bazę: '+state.listing.length+' przedmiotów.');renderList()}
 function visibleItems(){const query=$('#search').value.trim().toLocaleLowerCase();return state.listing.filter(x=>categoryMatches(x.data,state.category)&&!(state.category==='armor'&&/\bNVG\b/i.test(en(x.name)))&&(!query||en(x.name).toLocaleLowerCase().includes(query))&&(state.mode==='all'||state.inventory.has(x.data))&&(!state.rankFilter||rankInfo(x).className===state.rankFilter)).sort((a,b)=>en(a.name).localeCompare(en(b.name),'pl',{sensitivity:'base'})||pathOf(a).localeCompare(pathOf(b),'en'))}
 function renderList(){const list=visibleItems();$('#items').innerHTML=list.slice(0,120).map(entry=>{const path=pathOf(entry),owned=state.inventory.has(entry.data),icon=iconUrl(entry),chosen=[state.items.armor,state.items.container,...state.items.artifacts,...state.items.supplies].some(item=>item?._path===path);const rank=rankInfo(entry);return '<article class="item item-card '+rank.className+' '+(chosen?'selected':'')+'"><div class="item-art">'+(icon?'<img loading="lazy" src="'+escapeHtml(icon)+'" alt="" onerror="this.remove()">':'<span class="no-icon">Brak grafiki</span>')+'</div><div class="item-copy"><strong>'+escapeHtml(en(entry.name))+'</strong><small>'+escapeHtml(rank.label||'Przedmiot STALZONE')+'</small><div class="item-actions"><button class="choose-button" data-add="'+escapeHtml(path)+'">'+(chosen?'Wybrano':'Wybierz')+'</button><button class="owned-button" data-own="'+escapeHtml(entry.data)+'">'+(owned?'✓ Mam':'＋ Mam')+'</button></div></div></article>'}).join('')||'<div class="empty">Brak przedmiotów w tej kategorii.</div>';$('#more').textContent=list.length>120?'Wyświetlono 120 z '+list.length+' przedmiotów. Doprecyzuj wyszukiwanie.':''}
@@ -139,4 +157,4 @@ $('#save').addEventListener('click',saveBuild);
 $('#reset').addEventListener('click',()=>{state.items={armor:null,container:null,artifacts:[],supplies:[]};renderDetails();renderList();showStatus('Zestaw wyczyszczony.')});
 document.addEventListener('input',event=>{let recalculate=false;if(event.target.dataset.quality!==undefined){const artifact=state.items.artifacts[Number(event.target.dataset.quality)];if(artifact&&event.target.value!==''){artifact._quality=clampQuality(event.target.value);recalculate=true;const label=document.querySelector('[data-quality-value="'+Number(event.target.dataset.quality)+'"]');if(label)label.textContent=formatQuality(artifact._quality)+'%'}}if(event.target.dataset.level!==undefined){const artifact=state.items.artifacts[Number(event.target.dataset.level)];if(artifact&&event.target.value!==''){artifact._level=clamp(event.target.value,0,15);recalculate=true;const label=document.querySelector('[data-level-value="'+Number(event.target.dataset.level)+'"]');if(label)label.textContent='+'+artifact._level}}if(event.target.dataset.armorLevel!==undefined&&state.items.armor&&event.target.value!==''){state.items.armor._level=clampArmorLevel(event.target.value);const label=document.querySelector('[data-armor-level-value]');if(label)label.textContent='+'+state.items.armor._level}if(recalculate){renderCalculatedStats();renderTotals()}});
 document.addEventListener('change',event=>{if(event.target.matches('[data-quality],[data-level]')){const index=Number(event.target.dataset.quality??event.target.dataset.level),artifact=state.items.artifacts[index];if(artifact){if(event.target.dataset.quality!==undefined)artifact._quality=clampQuality(event.target.value);else artifact._level=clamp(event.target.value,0,15);renderDetails()}}if(event.target.matches('[data-armor-level]')&&state.items.armor){state.items.armor._level=clampArmorLevel(event.target.value);renderDetails()}});
-renderSaved();renderDetails();renderRankFilters();loadListing().catch(error=>showStatus(error.message));
+renderSaved();renderDetails();renderRankFilters();loadDatabaseVersion().then(loadListing).catch(error=>showStatus(error.message));
