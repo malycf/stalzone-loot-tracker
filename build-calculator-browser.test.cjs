@@ -15,6 +15,9 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
     await page.waitForURL('**/build-calculator.html');
     await page.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) > 0, { timeout: 30000 });
     assert.match(await page.locator('#status').textContent(), /Załadowano bazę/);
+    const databaseVersion = await page.locator('#dbVersion').textContent();
+    assert.match(databaseVersion, /Wersja bazy EXBO: [0-9a-f]{12} ·/);
+    assert.match(await page.locator('#dbVersion').getAttribute('title'), /Pełny commit EXBO: [0-9a-f]{40}/);
 
     // Armor has its own level control and the setting survives save/reload.
     await page.locator('#search').fill('Rigel Exoarmor');
