@@ -231,3 +231,14 @@ test('Final Stats keep threshold-crossing ranges neutral and non-contamination c
  assert.equal(rows.find(x=>x.key.endsWith('radiation_accumulation')).status,'neutral');
  assert.equal(rows.find(x=>x.key.endsWith('stamina_bonus')).status,'beneficial');
 });
+
+test('Build Lab pins all item requests to one verified EXBO commit per session',()=>{
+ const fs=require('node:fs');
+ const ui=fs.readFileSync('build-calculator.js','utf8');
+ const html=fs.readFileSync('build-calculator.html','utf8');
+ assert.match(ui,/api\\.github\\.com\\/repos\\/EXBO-Studio\\/stalzone-database\\/commits\\/main/);
+ assert.match(ui,/DB='https:\\/\\/raw\\.githubusercontent\\.com\\/EXBO-Studio\\/stalzone-database\\/'\+DB_VERSION\+'\\/global'/);
+ assert.match(ui,/if\\(!response\\.ok\\)throw Error\\('Nie można potwierdzić aktualnej wersji bazy EXBO/);
+ assert.match(ui,/loadDatabaseVersion\\(\\)\\.then\\(loadListing\\)/);
+ assert.match(html,/id="dbVersion"/);
+});
