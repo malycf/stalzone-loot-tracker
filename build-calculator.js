@@ -98,8 +98,8 @@ function renderTotals(){
   const current=hazards.get(row.key)||{key:row.key,label:row.label,min:0,max:0};
   current.min+=min;current.max+=max;hazards.set(row.key,current);
  };
- if(state.items.armor){
-  for(const row of statRows(state.items.armor).filter(item=>Core.isContamination(item.key))){
+ for(const item of [state.items.armor,container].filter(Boolean)){
+  for(const row of statRows(item).filter(itemRow=>Core.isContamination(itemRow.key))){
    addHazard(row,typeof row.min==='number'?row.min:row.value,typeof row.max==='number'?row.max:row.value);
   }
  }
