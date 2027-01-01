@@ -94,12 +94,6 @@ function contaminationTotals(artifacts,innerProtection=0){
    if(isBeneficial(row)){
     const multiplier=quality*(1+0.02*level);
     min=baseMin*multiplier;max=baseMax*multiplier;
-   }else if(isHarmful(row)){
-    const {fraction}=qualityTierPosition(artifact._quality);
-    const lessHarmful=baseMin<0?baseMax:baseMin;
-    const moreHarmful=baseMin<0?baseMin:baseMax;
-    const value=moreHarmful+(lessHarmful-moreHarmful)*fraction;
-    min=value;max=value;
    }
    totals[row.key]??={key:row.key,label:row.label,min:0,max:0};
    totals[row.key].min+=min;totals[row.key].max+=max;
