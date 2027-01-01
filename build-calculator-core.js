@@ -19,7 +19,13 @@ function readProperties(item){
  return rows;
 }
 function isBeneficial(row){return /^53C/i.test(row.color)}
+function isHarmful(row){return /^(C1|D[0-9A-F])/i.test(String(row?.color||''))}
 function isContamination(key){return /(radiation|thermal|biological|psycho|frost)_accumulation$/.test(key||'')}
+function qualityTierPosition(quality){
+ const q=Math.min(175,Math.max(90,Number(quality)||90));
+ const tier=Math.min(6,Math.floor((q-85)/15));
+ return {tier,fraction:Math.max(0,Math.min(1,(q-(85+tier*15))/15))};
+}
 function artifactMultiplier(row,quality=175,level=0,effectiveness=100){
  if(!isBeneficial(row))return null;
  const q=Math.min(175,Math.max(90,Number(quality)||90))/100;
@@ -29,12 +35,23 @@ function artifactMultiplier(row,quality=175,level=0,effectiveness=100){
  return q*levelMultiplier*effectMultiplier;
 }
 function calculateArtifactRange(row,quality=175,level=0,effectiveness=100){
- const multiplier=artifactMultiplier(row,quality,level,effectiveness);
- if(multiplier===null)return null;
  const min=typeof row.min==='number'?row.min:row.value;
  const max=typeof row.max==='number'?row.max:row.value;
  if(typeof min!=='number'||typeof max!=='number')return null;
- return {min:min*multiplier,max:max*multiplier};
+ if(isBeneficial(row)){
+  const multiplier=artifactMultiplier(row,quality,level,effectiveness);
+  return {min:min*multiplier,max:max*multiplier};
+ }
+ if(isHarmful(row)&&!isContamination(row.key)){
+  const {fraction}=qualityTierPosition(quality);
+  const lessHarmful=min<0?max:min;
+  const moreHarmful=min<0?min:max;
+  const base=lessHarmful+(moreHarmful-lessHarmful)*fraction;
+  const multiplier=(Number(effectiveness)||100)/100;
+  const value=base*multiplier;
+  return {min:value,max:value};
+ }
+ return null;
 }
 function calculateArtifactStat(row,quality=175,level=0,effectiveness=100){
  const range=calculateArtifactRange(row,quality,level,effectiveness);
@@ -130,6 +147,6 @@ function evaluateBuildStats(artifacts,container,effectiveness=100,innerProtectio
  }
  return result;
 }
-root.StalzoneCalculatorCore={readProperties,isBeneficial,isContamination,calculateArtifactStat,calculateArtifactRange,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals,buildContaminationTotals,containerThresholds,evaluateBuildStats};
+root.StalzoneCalculatorCore={readProperties,isBeneficial,isHarmful,isContamination,qualityTierPosition,calculateArtifactStat,calculateArtifactRange,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals,buildContaminationTotals,containerThresholds,evaluateBuildStats};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.StalzoneCalculatorCore;
 })(globalThis);
