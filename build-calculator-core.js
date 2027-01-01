@@ -50,7 +50,7 @@ function calculateArtifactRange(row,quality=175,level=0,effectiveness=100){
   const {fraction}=qualityTierPosition(quality);
   const lessHarmful=min<0?max:min;
   const moreHarmful=min<0?min:max;
-  const base=lessHarmful+(moreHarmful-lessHarmful)*fraction;
+  const base=moreHarmful+(lessHarmful-moreHarmful)*fraction;
   const multiplier=(Number(effectiveness)||100)/100;
   const value=base*multiplier;
   return {min:value,max:value};
