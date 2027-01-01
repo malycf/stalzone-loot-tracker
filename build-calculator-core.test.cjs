@@ -303,3 +303,28 @@ test('pinned EXBO Tri-Zip thresholds retain all five contamination limits and of
  assert.deepEqual(rows.map(x=>x.limit),[25.000027,25.000027,25.000027,25.000027,20]);
  assert.deepEqual(rows.map(x=>x.withinLimit),[true,true,true,true,true]);
 });
+
+
+// Regression fixture from the pinned EXBO Yorsh Protective Armored Suit record.
+test('pinned EXBO Yorsh armor retains official combat stats and neutral protection values',()=>{
+ const tr=(key,en)=>({type:'translation',key,args:{},lines:{en}});
+ const yorsh={infoBlocks:[
+  {type:'list',elements:[
+   {type:'numeric',name:tr('stalker.artefact_properties.factor.stamina_bonus','Stamina'),value:20,formatted:{value:{en:'+20%'},nameColor:'53C353',valueColor:'53C353'}},
+   {type:'numeric',name:tr('stalker.artefact_properties.factor.speed_modifier','Movement speed'),value:-1,formatted:{value:{en:'-1%'},nameColor:'C15252',valueColor:'C15252'}},
+   {type:'numeric',name:tr('stalker.artefact_properties.factor.max_weight_bonus','Carry weight'),value:25,formatted:{value:{en:'+25'},nameColor:'53C353',valueColor:'53C353'}}
+  ]},
+  {type:'list',elements:[
+   {type:'numeric',name:tr('stalker.artefact_properties.factor.bullet_dmg_factor','Bullet resistance'),value:190,formatted:{value:{en:'190'},nameColor:'838383',valueColor:'EEEEEE'}},
+   {type:'numeric',name:tr('stalker.artefact_properties.factor.tear_dmg_factor','Laceration protection'),value:240,formatted:{value:{en:'240'},nameColor:'838383',valueColor:'EEEEEE'}}
+  ]}
+ ]};
+ const rows=C.readProperties(yorsh);
+ assert.deepEqual(rows.map(x=>x.label),['Stamina','Movement speed','Carry weight','Bullet resistance','Laceration protection']);
+ assert.deepEqual(rows.map(x=>x.property),['stamina_bonus','speed_modifier','max_weight_bonus','bullet_dmg_factor','tear_dmg_factor']);
+ assert.equal(C.isBeneficial(rows[0]),true);
+ assert.equal(C.isBeneficial(rows[1]),false);
+ assert.equal(rows[3].color,'838383');
+ assert.equal(rows[3].valueColor,'EEEEEE');
+ assert.equal(C.classifyBuildValue(rows[3].key,rows[3].value,rows[3].color),'neutral');
+});
