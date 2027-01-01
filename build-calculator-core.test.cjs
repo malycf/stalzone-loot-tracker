@@ -376,5 +376,6 @@ test('harmful contamination ranges are preserved and are not scaled by artifact 
  const high=C.contaminationTotals([artifact(100,15)],80)[0];
  assert.deepEqual({min:low.min,max:low.max},{min:10,max:20});
  assert.deepEqual({min:high.min,max:high.max},{min:10,max:20});
- assert.deepEqual(high.afterInnerProtection,{min:2,max:4});
+ assert.ok(Math.abs(high.afterInnerProtection.min-2)<1e-9);
+ assert.ok(Math.abs(high.afterInnerProtection.max-4)<1e-9);
 });
