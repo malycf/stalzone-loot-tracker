@@ -328,3 +328,17 @@ test('pinned EXBO Yorsh armor retains official combat stats and neutral protecti
  assert.equal(rows[3].valueColor,'EEEEEE');
  assert.equal(C.isBeneficial(rows[3]),false); // EXBO marks this protection value neutral (838383 / EEEEEE), not beneficial.
 });
+
+test('inner protection applies to artifact contamination only, not armor contamination',()=>{
+ const tr=(key,en)=>({key,lines:{en}});
+ const artifactItem={_quality:100,_level:0,infoBlocks:[{elements:[
+  {type:'numeric',name:tr('stalker.artefact_properties.factor.radiation_accumulation','Radiation'),value:10}
+ ]}]};
+ const armor={infoBlocks:[{elements:[
+  {type:'numeric',name:tr('stalker.artefact_properties.factor.radiation_accumulation','Radiation'),value:4}
+ ]}]};
+ const totals=C.buildContaminationTotals([artifactItem],[armor],50);
+ const radiation=totals.find(x=>x.key.endsWith('radiation_accumulation'));
+ assert.equal(radiation.min,9);
+ assert.equal(radiation.max,9);
+});
