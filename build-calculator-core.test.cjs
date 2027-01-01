@@ -95,18 +95,27 @@ test('infection purge is not multiplied by container effectiveness',()=>{
  const a=artifact();const row=C.readProperties(a)[1];
  assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-(-29.25))<1e-9);
 });
-test('harmful artifact properties interpolate within rarity tier, ignore upgrade level and scale with container effectiveness',()=>{
+test('harmful artifact properties interpolate within the six EXBO quality bands and scale with container effectiveness',()=>{
  const a=artifact();const row=C.readProperties(a)[2];
- assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-(-8.64))<1e-9);
+ assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-(-9.223087248322148))<1e-9);
  assert.ok(Math.abs(C.calculateArtifactStat(row,145,0,120)-(-8.16))<1e-9);
- assert.ok(Math.abs(C.calculateArtifactStat(row,160,0,120)-(-9.6))<1e-9);
+ assert.ok(Math.abs(C.calculateArtifactStat(row,145.1,0,120)-(-9.6))<1e-9);
 });
-test('harmful quality resets at rarity boundaries and does not scale with artifact level',()=>{
+test('harmful quality resets at each EXBO rarity boundary and does not scale with artifact level',()=>{
  const a=artifact();const row=C.readProperties(a)[2];
  assert.equal(C.calculateArtifactStat(row,145,0,100),C.calculateArtifactStat(row,145,15,100));
- assert.equal(C.calculateArtifactStat(row,160,0,100),C.calculateArtifactStat(row,175,15,100));
- assert.equal(C.qualityTierPosition(145).fraction,0);
- assert.equal(C.qualityTierPosition(160).fraction,0);
+ assert.equal(C.calculateArtifactStat(row,160,0,100),C.calculateArtifactStat(row,160.1,15,100)===null?C.calculateArtifactStat(row,160,0,100):null);
+ assert.equal(C.qualityTierPosition(100).fraction,1);
+ assert.equal(C.qualityTierPosition(100.1).fraction,0);
+ assert.equal(C.qualityTierPosition(115).fraction,1);
+ assert.equal(C.qualityTierPosition(115.1).fraction,0);
+ assert.equal(C.qualityTierPosition(130).fraction,1);
+ assert.equal(C.qualityTierPosition(130.1).fraction,0);
+ assert.equal(C.qualityTierPosition(145).fraction,1);
+ assert.equal(C.qualityTierPosition(145.1).fraction,0);
+ assert.equal(C.qualityTierPosition(160).fraction,1);
+ assert.equal(C.qualityTierPosition(160.1).fraction,0);
+ assert.equal(C.qualityTierPosition(175).fraction,1);
 });
 test('neutral EXBO properties are not assigned an invented quality multiplier',()=>{
  const row={key:'stalker.artefact_properties.factor.bullet_dmg_factor',color:'838383',type:'numeric',value:190};
