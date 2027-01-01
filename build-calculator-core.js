@@ -82,6 +82,24 @@ function contaminationTotals(artifacts,innerProtection=0){
   return {...row,frost,afterInnerProtection:{min:apply(row.min),max:apply(row.max)}};
  });
 }
+function buildContaminationTotals(artifacts,otherItems=[],innerProtection=0){
+ const totals={};
+ const add=(row,min,max)=>{
+  totals[row.key]??={key:row.key,label:row.label,min:0,max:0};
+  totals[row.key].min+=min;totals[row.key].max+=max;
+ };
+ for(const item of otherItems||[]){
+  if(!item)continue;
+  for(const row of readProperties(item)){
+   if(!isContamination(row.key)||(row.type!=='numeric'&&row.type!=='range'))continue;
+   const min=typeof row.min==='number'?row.min:row.value;
+   const max=typeof row.max==='number'?row.max:row.value;
+   if(typeof min==='number'&&typeof max==='number')add(row,min,max);
+  }
+ }
+ for(const row of contaminationTotals(artifacts,innerProtection))add(row,row.afterInnerProtection.min,row.afterInnerProtection.max);
+ return Object.values(totals);
+}
 function containerThresholds(item){
  const thresholds={};
  for(const row of readProperties(item)){
@@ -112,6 +130,6 @@ function evaluateBuildStats(artifacts,container,effectiveness=100,innerProtectio
  }
  return result;
 }
-root.StalzoneCalculatorCore={readProperties,isBeneficial,isContamination,calculateArtifactStat,calculateArtifactRange,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals,containerThresholds,evaluateBuildStats};
+root.StalzoneCalculatorCore={readProperties,isBeneficial,isContamination,calculateArtifactStat,calculateArtifactRange,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals,buildContaminationTotals,containerThresholds,evaluateBuildStats};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.StalzoneCalculatorCore;
 })(globalThis);
