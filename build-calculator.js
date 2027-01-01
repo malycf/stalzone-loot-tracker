@@ -116,13 +116,8 @@ function renderTotals(){
   const current=hazards.get(row.key)||{key:row.key,label:row.label,min:0,max:0};
   current.min+=min;current.max+=max;hazards.set(row.key,current);
  };
- for(const item of [state.items.armor,container].filter(Boolean)){
-  for(const row of statRows(item).filter(itemRow=>Core.isContamination(itemRow.key))){
-   addHazard(row,typeof row.min==='number'?row.min:row.value,typeof row.max==='number'?row.max:row.value);
-  }
- }
  const inner=Math.min(100,Math.max(0,Number(containerProps.innerProtection)||0));
- for(const row of Core.contaminationTotals(state.items.artifacts,inner))addHazard(row,row.afterInnerProtection.min,row.afterInnerProtection.max);
+ for(const row of Core.buildContaminationTotals(state.items.artifacts,[state.items.armor,container],inner))addHazard(row,row.min,row.max);
  const finalRows=[...totals.values()].map(row=>{
   const actualSign=row.min>0?1:row.max<0?-1:null;
   const status=!row.conflict&&row.goodSign!==null&&actualSign!==null?(actualSign===row.goodSign?'beneficial':'harmful'):'neutral';
