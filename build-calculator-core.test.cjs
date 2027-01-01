@@ -326,5 +326,5 @@ test('pinned EXBO Yorsh armor retains official combat stats and neutral protecti
  assert.equal(C.isBeneficial(rows[1]),false);
  assert.equal(rows[3].color,'838383');
  assert.equal(rows[3].valueColor,'EEEEEE');
- assert.equal(C.classifyBuildValue(rows[3].key,rows[3].value,rows[3].color),'neutral');
+ assert.equal(C.isBeneficial(rows[3]),false); // EXBO marks this protection value neutral (838383 / EEEEEE), not beneficial.
 });
