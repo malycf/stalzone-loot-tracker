@@ -23,8 +23,12 @@ function isHarmful(row){return /^(C1|D[0-9A-F])/i.test(String(row?.color||''))}
 function isContamination(key){return /(radiation|thermal|biological|psycho|frost)_accumulation$/.test(key||'')}
 function qualityTierPosition(quality){
  const q=Math.min(175,Math.max(90,Number(quality)||90));
- const tier=Math.min(6,Math.floor((q-85)/15));
- return {tier,fraction:Math.max(0,Math.min(1,(q-(85+tier*15))/15))};
+ if(q<=100)return {tier:0,fraction:(q-85)/15};
+ const starts=[100.1,115.1,130.1,145.1,160.1];
+ const ends=[115,130,145,160,175];
+ let tier=starts.findIndex((start,index)=>q>=start&&(index===starts.length-1||q<starts[index+1]));
+ if(tier<0)tier=4;
+ return {tier:tier+1,fraction:Math.max(0,Math.min(1,(q-starts[tier])/(ends[tier]-starts[tier])))};
 }
 function artifactMultiplier(row,quality=175,level=0,effectiveness=100){
  if(!isBeneficial(row))return null;
