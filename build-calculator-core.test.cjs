@@ -104,7 +104,8 @@ test('harmful artifact properties interpolate within the six EXBO quality bands 
 test('harmful quality resets at each EXBO rarity boundary and does not scale with artifact level',()=>{
  const a=artifact();const row=C.readProperties(a)[2];
  assert.equal(C.calculateArtifactStat(row,145,0,100),C.calculateArtifactStat(row,145,15,100));
- assert.equal(C.calculateArtifactStat(row,160,0,100),C.calculateArtifactStat(row,160.1,15,100)===null?C.calculateArtifactStat(row,160,0,100):null);
+ assert.equal(C.calculateArtifactStat(row,160,0,100),-6.8);
+ assert.equal(C.calculateArtifactStat(row,160.1,15,100),-8);
  assert.equal(C.qualityTierPosition(100).fraction,1);
  assert.equal(C.qualityTierPosition(100.1).fraction,0);
  assert.equal(C.qualityTierPosition(115).fraction,1);
