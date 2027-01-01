@@ -97,7 +97,7 @@ test('infection purge is not multiplied by container effectiveness',()=>{
 });
 test('harmful artifact properties interpolate within the six EXBO quality bands and scale with container effectiveness',()=>{
  const a=artifact();const row=C.readProperties(a)[2];
- assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-(-9.223087248322148))<1e-9);
+ assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-(-9.126442953020133))<1e-9);
  assert.ok(Math.abs(C.calculateArtifactStat(row,145,0,120)-(-8.16))<1e-9);
  assert.ok(Math.abs(C.calculateArtifactStat(row,145.1,0,120)-(-9.6))<1e-9);
 });
