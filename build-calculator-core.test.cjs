@@ -95,8 +95,21 @@ test('infection purge is not multiplied by container effectiveness',()=>{
  const a=artifact();const row=C.readProperties(a)[1];
  assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-(-29.25))<1e-9);
 });
-test('red downside is not incorrectly scaled as a benefit',()=>{
+test('harmful artifact properties interpolate within rarity tier, ignore upgrade level and scale with container effectiveness',()=>{
  const a=artifact();const row=C.readProperties(a)[2];
+ assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-(-8.64))<1e-9);
+ assert.ok(Math.abs(C.calculateArtifactStat(row,145,0,120)-(-8.16))<1e-9);
+ assert.ok(Math.abs(C.calculateArtifactStat(row,160,0,120)-(-9.6))<1e-9);
+});
+test('harmful quality resets at rarity boundaries and does not scale with artifact level',()=>{
+ const a=artifact();const row=C.readProperties(a)[2];
+ assert.equal(C.calculateArtifactStat(row,145,0,100),C.calculateArtifactStat(row,145,15,100));
+ assert.equal(C.calculateArtifactStat(row,160,0,100),C.calculateArtifactStat(row,175,15,100));
+ assert.equal(C.qualityTierPosition(145).fraction,0);
+ assert.equal(C.qualityTierPosition(160).fraction,0);
+});
+test('neutral EXBO properties are not assigned an invented quality multiplier',()=>{
+ const row={key:'stalker.artefact_properties.factor.bullet_dmg_factor',color:'838383',type:'numeric',value:190};
  assert.equal(C.calculateArtifactStat(row,150,15,120),null);
 });
 test('inner protection reduces positive non-frost accumulation but never frost',()=>{
