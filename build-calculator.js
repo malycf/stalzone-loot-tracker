@@ -121,17 +121,15 @@ function renderTotals(){
    addHazard(row,typeof row.min==='number'?row.min:row.value,typeof row.max==='number'?row.max:row.value);
   }
  }
- for(const row of Core.contaminationTotals(state.items.artifacts,0))addHazard(row,row.min,row.max);
  const inner=Math.min(100,Math.max(0,Number(containerProps.innerProtection)||0));
+ for(const row of Core.contaminationTotals(state.items.artifacts,inner))addHazard(row,row.afterInnerProtection.min,row.afterInnerProtection.max);
  const finalRows=[...totals.values()].map(row=>{
   const actualSign=row.min>0?1:row.max<0?-1:null;
   const status=!row.conflict&&row.goodSign!==null&&actualSign!==null?(actualSign===row.goodSign?'beneficial':'harmful'):'neutral';
   return {...row,status,value:row.max};
  });
  for(const row of hazards.values()){
-  const frost=row.key.includes('frost');
-  const apply=value=>value>0&&!frost?value*(1-inner/100):value;
-  const min=apply(row.min),max=apply(row.max),limit=thresholds[row.key]?.limit;
+  const min=row.min,max=row.max,limit=thresholds[row.key]?.limit;
   const safe=typeof limit==='number'&&max<=limit;
   const harmful=typeof limit==='number'&&min>limit;
   finalRows.push({...row,min,max,range:min!==max,status:typeof limit==='number'?(safe?'beneficial':harmful?'harmful':'neutral'):'neutral',value:max});
