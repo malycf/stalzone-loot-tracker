@@ -585,3 +585,23 @@ input:focus{border-color:#9eae77;box-shadow:0 0 0 2px #9eae7724,inset 0 2px 5px 
   max-width:760px;
   line-height:1.45;
 }
+
+/* BUILD LAB — compact Final Stats values colored by EXBO semantics and container thresholds */
+.final-stats{display:grid;gap:0}
+.final-stat{
+ display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+ padding:7px 2px;border-bottom:1px solid #394436;
+ background:transparent;
+}
+.final-stat:last-child{border-bottom:0}
+.final-stat span{
+ color:#a6b098;font-size:10px;letter-spacing:.025em;
+ text-transform:none;min-width:0;
+}
+.final-stat-value{
+ flex:0 0 auto;font-family:ui-monospace,Consolas,monospace;
+ font-size:12px;font-weight:700;color:#e0e6d8;
+}
+.final-stat-value.beneficial{color:#53c353}
+.final-stat-value.harmful{color:#c15252}
+.final-stat-value.neutral{color:#eeeeee}
