@@ -451,3 +451,20 @@ test('missing container properties use defaults while explicit zero remains zero
  const empty=C.containerProperties({infoBlocks:[]});
  assert.deepEqual(empty,{capacity:0,effectiveness:100,innerProtection:0});
 });
+
+test('Spiral EXBO variants keep harmful Vitality and Radiation fixed while upgrading beneficial stats',()=>{
+ const makeVariant=(movement,running,carry)=>({infoBlocks:[{elements:[
+  range('stalker.artefact_properties.factor.health_bonus','Vitality',-0.5,-0.425,'C15252'),
+  range('stalker.artefact_properties.factor.speed_modifier','Movement speed',movement,movement+0.195,'53C353'),
+  range('stalker.artefact_properties.factor.running_speed_modifier','Running speed',running,running+0.20655,'53C353'),
+  range('stalker.artefact_properties.factor.max_weight_bonus','Carry weight',carry,carry+0.762,'53C353'),
+  range('stalker.artefact_properties.factor.radiation_accumulation','Radiation',21.25,25,'C15252')
+ ]}]});
+ const spiral={_quality:100,_level:1,_artifactVariants:{1:makeVariant(0.867,1.17045,7.5429),15:makeVariant(1.105,1.49175,9.6135)}};
+ const level1=C.artifactProperties(spiral),level15=C.artifactProperties({...spiral,_level:15});
+ assert.equal(level1.find(x=>x.label==='Vitality').min,level15.find(x=>x.label==='Vitality').min);
+ assert.equal(level1.find(x=>x.label==='Radiation').max,level15.find(x=>x.label==='Radiation').max);
+ assert.equal(level1.find(x=>x.label==='Movement speed').min,0.867);
+ assert.equal(level15.find(x=>x.label==='Movement speed').min,1.105);
+ assert.equal(level15.find(x=>x.label==='Carry weight').min,9.6135);
+});
