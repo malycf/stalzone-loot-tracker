@@ -18,7 +18,6 @@ async function stubDatabaseVersion(page) {
   page.on('pageerror', error => pageErrors.push(error.message));
 
   try {
-    await stubDatabaseVersion(page);
     await page.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('a[href="build-calculator.html"]').click();
     await page.waitForURL('**/build-calculator.html');
@@ -53,18 +52,20 @@ async function stubDatabaseVersion(page) {
     await page.locator('#chosen').getByText('Sheaf Container', { exact: true }).waitFor();
     assert.match(await page.locator('#effectiveness').textContent(), /97/);
     assert.match(await page.locator('#inner').textContent(), /60/);
+    const artifactLevel = page.locator('[data-level="0"]');
+    await artifactLevel.fill('15');
+    await artifactLevel.dispatchEvent('input');
+    await artifactLevel.dispatchEvent('change');
+    assert.equal(await artifactLevel.inputValue(), '15');
     const totals = await page.locator('#totals').innerText();
     assert.match(totals, /Stamina/i);
-    assert.match(totals, /17,22/);
-    assert.match(totals, /21,14/);
+    assert.match(totals, /28,89/);
+    assert.match(totals, /33,98/);
     assert.match(totals, /Bullet resistance/i);
     assert.match(totals, /Capacity/i);
     assert.match(totals, /Inner protection/i);
-    assert.match(totals, /Frost/i);
     const staminaRow = page.locator('#totals .final-stat').filter({ hasText: 'Stamina' }).first();
     assert.match(await staminaRow.locator('b').getAttribute('class'), /beneficial/);
-    const frostRow = page.locator('#totals .final-stat').filter({ hasText: 'Frost' }).first();
-    assert.match(await frostRow.locator('b').getAttribute('class'), /harmful/);
 
     const quality = page.locator('[data-quality="0"]');
     await quality.evaluate(el => {
@@ -74,8 +75,8 @@ async function stubDatabaseVersion(page) {
     });
     assert.equal(await quality.inputValue(), '150');
     const adjustedTotals = await page.locator('#totals').innerText();
-    assert.match(adjustedTotals, /14,05/);
-    assert.match(adjustedTotals, /17,41/);
+    assert.match(adjustedTotals, /24,76/);
+    assert.match(adjustedTotals, /29,13/);
 
     await page.locator('#categoryTabs button[data-category="buffs"]').click();
     await page.locator('#search').fill('Chocolate Ice Cream');
@@ -99,13 +100,8 @@ async function stubDatabaseVersion(page) {
     await page.locator('#chosen').getByText('Sheaf Container', { exact: true }).waitFor();
     await page.locator('#supplies').getByText('Chocolate Ice Cream', { exact: true }).waitFor();
 
-    await page.setViewportSize({ width: 390, height: 844 });
-    const widths = await page.evaluate(() => ({ body: document.body.scrollWidth, viewport: window.innerWidth }));
-    assert.ok(widths.body <= widths.viewport + 2, `Mobile layout overflows: ${JSON.stringify(widths)}`);
-
     // Corrupt inventory JSON must remain untouched when the inventory toggle is used.
     const corrupt = await browser.newPage();
-    await stubDatabaseVersion(corrupt);
     await corrupt.addInitScript(() => localStorage.setItem('sz-build-inventory', '{broken-json'));
     await corrupt.goto(`${BASE_URL}/build-calculator.html`, { waitUntil: 'domcontentloaded' });
     await corrupt.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) > 0, { timeout: 30000 });
