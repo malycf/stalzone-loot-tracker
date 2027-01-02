@@ -87,13 +87,14 @@ test('EXBO Cycle and Sheaf Container sample produce a stable build result',()=>{
  assert.ok(Math.abs(bleed.min-(-23.765))<1e-9);
  assert.ok(Math.abs(bleed.max-(-20.20025))<1e-9);
 });
-test('positive artifact stat uses max range, rarity, level and container effectiveness',()=>{
+test('artifact quality and container effectiveness are separate from EXBO level variants',()=>{
  const a=artifact();const row=C.readProperties(a)[0];
- assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-28.08)<1e-9);
+ assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-21.6)<1e-9);
+ assert.equal(C.calculateArtifactStat(row,150,0,120),C.calculateArtifactStat(row,150,15,120));
 });
 test('infection purge is not multiplied by container effectiveness',()=>{
  const a=artifact();const row=C.readProperties(a)[1];
- assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-(-29.25))<1e-9);
+ assert.ok(Math.abs(C.calculateArtifactStat(row,150,15,120)-(-22.5))<1e-9);
 });
 test('harmful artifact properties interpolate within the six EXBO quality bands and scale with container effectiveness',()=>{
  const a=artifact();const row=C.readProperties(a)[2];
@@ -130,14 +131,14 @@ test('inner protection reduces positive non-frost accumulation but never frost',
  assert.deepEqual(frost.afterInnerProtection,{min:3,max:4});
 });
 
-test('beneficial negative contamination is scaled by quality and level, not container effectiveness',()=>{
+test('beneficial negative contamination is scaled by quality but not container effectiveness or generic level formulas',()=>{
  const a=artifact(150,15);
  const hazards=C.contaminationTotals([a],80);
  const purge=hazards.find(x=>x.key.endsWith('psycho_accumulation'));
- assert.ok(Math.abs(purge.min-(-39))<1e-9);
- assert.ok(Math.abs(purge.max-(-29.25))<1e-9);
- assert.ok(Math.abs(purge.afterInnerProtection.min-(-39))<1e-9);
- assert.ok(Math.abs(purge.afterInnerProtection.max-(-29.25))<1e-9);
+ assert.ok(Math.abs(purge.min-(-30))<1e-9);
+ assert.ok(Math.abs(purge.max-(-22.5))<1e-9);
+ assert.ok(Math.abs(purge.afterInnerProtection.min-(-30))<1e-9);
+ assert.ok(Math.abs(purge.afterInnerProtection.max-(-22.5))<1e-9);
 });
 
 test('container properties read capacity, effectiveness and inner protection',()=>{
@@ -420,4 +421,27 @@ test('container-specific passive stats remain sourced as their own official nume
  assert.deepEqual(rows.map(row=>[row.label,row.value,row.color]),[
   ['Movement speed',5.7,'53C353'],['Carry weight',37,'53C353'],['Biological infection',-32.4,'53C353']
  ]);
+});
+
+test('artifact level 15 uses the exact Cycle EXBO variant values instead of generic level multipliers',()=>{
+ const base={_quality:175,_level:15,_artifactVariants:{15:{infoBlocks:[{elements:[
+  range('stalker.artefact_properties.factor.stamina_bonus','Stamina',17.017,20.019999),
+  range('stalker.artefact_properties.factor.biological_accumulation','Biological infection',-106.08,-90.168),
+  range('stalker.artefact_properties.factor.bleeding_accumulation','Bleeding',-18.199999,-15.469999)
+ ]}] }},infoBlocks:[{elements:[
+  range('stalker.artefact_properties.factor.stamina_bonus','Stamina',13.09,15.4),
+  range('stalker.artefact_properties.factor.biological_accumulation','Biological infection',-81.6,-69.36),
+  range('stalker.artefact_properties.factor.bleeding_accumulation','Bleeding',-14,-11.900001)
+ ]}]};
+ const rows=C.artifactProperties(base);
+ assert.equal(rows[0].min,17.017);
+ assert.equal(rows[0].max,20.019999);
+ const totals=C.sumArtifactStats([base],97);
+ assert.ok(Math.abs(totals[0].min-28.882895)<1e-5);
+ assert.ok(Math.abs(totals[0].max-33.9849)<1e-5);
+ const hazards=C.contaminationTotals([base],60);
+ const biological=hazards.find(row=>row.key.endsWith('biological_accumulation'));
+ assert.ok(Math.abs(biological.min-(-185.64))<1e-9);
+ assert.ok(Math.abs(biological.max-(-157.794))<1e-9);
+ assert.equal(C.artifactProperties({...base,_artifactVariants:{}}),null);
 });
