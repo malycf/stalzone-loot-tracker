@@ -34,10 +34,14 @@ function qualityTierPosition(quality){
 function artifactMultiplier(row,quality=175,level=0,effectiveness=100){
  if(!isBeneficial(row))return null;
  const q=Math.min(175,Math.max(90,Number(quality)||90))/100;
- const l=Math.min(15,Math.max(0,Number(level)||0));
- const levelMultiplier=1+0.3*l/15;
  const effectMultiplier=isContamination(row.key)?1:finiteOr(effectiveness,100)/100;
- return q*levelMultiplier*effectMultiplier;
+ return q*effectMultiplier;
+}
+function artifactProperties(artifact){
+ const level=Math.min(15,Math.max(0,Number(artifact?._level)||0));
+ if(level===0)return readProperties(artifact);
+ const variant=artifact?._artifactVariants?.[level];
+ return variant?readProperties(variant):null;
 }
 function calculateArtifactRange(row,quality=175,level=0,effectiveness=100){
  const min=typeof row.min==='number'?row.min:row.value;
@@ -71,7 +75,7 @@ function sumRawStats(items){const totals={};for(const item of items||[]){for(con
 function sumArtifactStats(artifacts,effectiveness=100){
  const totals={};
  for(const artifact of artifacts||[]){
-  for(const row of readProperties(artifact)){
+  for(const row of (artifactProperties(artifact)||[])){
    if(!row.property||isContamination(row.key))continue;
    const range=calculateArtifactRange(row,artifact._quality,artifact._level,effectiveness);
    if(range===null)continue;
@@ -84,16 +88,15 @@ function sumArtifactStats(artifacts,effectiveness=100){
 function contaminationTotals(artifacts,innerProtection=0){
  const totals={};
  for(const artifact of artifacts||[]){
-  for(const row of readProperties(artifact)){
+  for(const row of (artifactProperties(artifact)||[])){
    if(!row.property||!isContamination(row.key))continue;
    const baseMin=typeof row.min==='number'?row.min:row.value;
    const baseMax=typeof row.max==='number'?row.max:row.value;
    if(typeof baseMin!=='number'||typeof baseMax!=='number')continue;
    const quality=Math.min(175,Math.max(90,Number(artifact._quality)||90))/100;
-   const level=Math.min(15,Math.max(0,Number(artifact._level)||0));
    let min=baseMin,max=baseMax;
    if(isBeneficial(row)){
-    const multiplier=quality*(1+0.02*level);
+    const multiplier=quality;
     min=baseMin*multiplier;max=baseMax*multiplier;
    }
    totals[row.key]??={key:row.key,label:row.label,min:0,max:0};
@@ -161,6 +164,6 @@ function armorBulletResistance(item){
  const absolute=rows.find(row=>String(row.color||'').toUpperCase()!=='F1AA21'&&String(row.valueColor||'').toUpperCase()!=='F1AA21');
  return absolute&&typeof absolute.value==='number'?absolute.value:null;
 }
-root.StalzoneCalculatorCore={readProperties,isBeneficial,isHarmful,isContamination,qualityTierPosition,calculateArtifactStat,calculateArtifactRange,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals,buildContaminationTotals,containerThresholds,evaluateBuildStats,armorBulletResistance};
+root.StalzoneCalculatorCore={readProperties,artifactProperties,isBeneficial,isHarmful,isContamination,qualityTierPosition,calculateArtifactStat,calculateArtifactRange,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals,buildContaminationTotals,containerThresholds,evaluateBuildStats,armorBulletResistance};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.StalzoneCalculatorCore;
 })(globalThis);
