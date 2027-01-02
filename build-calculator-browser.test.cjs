@@ -2,6 +2,14 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
+const EXBO_TEST_COMMIT = '516f784d1ddc3e69b3d7311424383a32751b914d';
+async function stubDatabaseVersion(page) {
+  await page.route('https://api.github.com/repos/EXBO-Studio/stalzone-database/commits/main', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ sha: EXBO_TEST_COMMIT, commit: { committer: { date: '2026-12-23T00:00:00Z' } } })
+  }));
+}
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -10,6 +18,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
   page.on('pageerror', error => pageErrors.push(error.message));
 
   try {
+    await stubDatabaseVersion(page);
     await page.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('a[href="build-calculator.html"]').click();
     await page.waitForURL('**/build-calculator.html');
@@ -96,6 +105,7 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
 
     // Corrupt inventory JSON must remain untouched when the inventory toggle is used.
     const corrupt = await browser.newPage();
+    await stubDatabaseVersion(corrupt);
     await corrupt.addInitScript(() => localStorage.setItem('sz-build-inventory', '{broken-json'));
     await corrupt.goto(`${BASE_URL}/build-calculator.html`, { waitUntil: 'domcontentloaded' });
     await corrupt.waitForFunction(() => Number(document.querySelector('#catalogCount')?.textContent) > 0, { timeout: 30000 });
