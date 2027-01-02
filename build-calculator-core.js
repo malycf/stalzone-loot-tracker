@@ -153,6 +153,13 @@ function evaluateBuildStats(artifacts,container,effectiveness=100,innerProtectio
  }
  return result;
 }
-root.StalzoneCalculatorCore={readProperties,isBeneficial,isHarmful,isContamination,qualityTierPosition,calculateArtifactStat,calculateArtifactRange,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals,buildContaminationTotals,containerThresholds,evaluateBuildStats};
+function armorBulletResistance(item){
+ // Variant files contain both the final absolute value and a yellow bonus delta.
+ // Only the neutral absolute Bullet resistance row is valid for Final Stats.
+ const rows=readProperties(item).filter(row=>row.key==='stalker.artefact_properties.factor.bullet_dmg_factor'&&row.type==='numeric');
+ const absolute=rows.find(row=>String(row.color||'').toUpperCase()!=='F1AA21'&&String(row.valueColor||'').toUpperCase()!=='F1AA21');
+ return absolute&&typeof absolute.value==='number'?absolute.value:null;
+}
+root.StalzoneCalculatorCore={readProperties,isBeneficial,isHarmful,isContamination,qualityTierPosition,calculateArtifactStat,calculateArtifactRange,containerProperties,sumArtifactStats,sumRawStats,contaminationTotals,buildContaminationTotals,containerThresholds,evaluateBuildStats,armorBulletResistance};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.StalzoneCalculatorCore;
 })(globalThis);
