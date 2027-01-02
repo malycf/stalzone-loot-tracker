@@ -393,7 +393,7 @@ test('armor variants without a final absolute Bullet resistance return null rath
 });
 test('armor upgrade source is pinned to a reviewed EXBO commit and does not call GitHub main',()=>{
  const fs=require('node:fs');const ui=fs.readFileSync('build-calculator.js','utf8');
- assert.match(ui,/const DB_VERSION='516f784d1ddc3e69b3d7311424383a32751b914d'/);
- assert.doesNotMatch(ui,/commits\\/main/);
- assert.match(ui,/item\\._armorBulletVariants=Object\\.fromEntries\\(entries\\)/);
+ assert.ok(ui.includes("const DB_VERSION='516f784d1ddc3e69b3d7311424383a32751b914d'"));
+ assert.ok(!ui.includes('commits/main'));
+ assert.ok(ui.includes('item._armorBulletVariants=Object.fromEntries(entries)'));
 });
