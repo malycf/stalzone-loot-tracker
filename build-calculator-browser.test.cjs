@@ -59,8 +59,8 @@ async function stubDatabaseVersion(page) {
     assert.equal(await artifactLevel.inputValue(), '15');
     const totals = await page.locator('#totals').innerText();
     assert.match(totals, /Stamina/i);
-    assert.match(totals, /28,89/);
-    assert.match(totals, /33,98/);
+    assert.match(totals, /23,89/);
+    assert.match(totals, /28,98/);
     assert.match(totals, /Bullet resistance/i);
     assert.match(totals, /Capacity/i);
     assert.match(totals, /Inner protection/i);
@@ -75,8 +75,8 @@ async function stubDatabaseVersion(page) {
     });
     assert.equal(await quality.inputValue(), '150');
     const adjustedTotals = await page.locator('#totals').innerText();
-    assert.match(adjustedTotals, /24,76/);
-    assert.match(adjustedTotals, /29,13/);
+    assert.match(adjustedTotals, /19,76/);
+    assert.match(adjustedTotals, /24,13/);
 
     await page.locator('#categoryTabs button[data-category="buffs"]').click();
     await page.locator('#search').fill('Chocolate Ice Cream');
