@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const C=require('./build-calculator-core.js');
 const tr=(key,en)=>({key,lines:{en}});
 const range=(key,en,min,max,color='53C353')=>({type:'range',name:tr(key,en),min,max,formatted:{nameColor:color,value:{en:'['+min+'; '+max+']'}}});
-const artifact=(quality=150,level=15)=>({_quality:quality,_level:level,infoBlocks:[{elements:[
+const artifact=(quality=150,level=0)=>({_quality:quality,_level:level,infoBlocks:[{elements:[
  range('stalker.artefact_properties.factor.stamina_bonus','Stamina',10,12),
  range('stalker.artefact_properties.factor.psycho_accumulation','Psyonics',-20,-15),
  range('stalker.artefact_properties.factor.health_bonus','Vitality',-8,-6.8,'C15252'),
@@ -132,7 +132,7 @@ test('inner protection reduces positive non-frost accumulation but never frost',
 });
 
 test('beneficial negative contamination is scaled by quality but not container effectiveness or generic level formulas',()=>{
- const a=artifact(150,15);
+ const a=artifact(150,0);
  const hazards=C.contaminationTotals([a],80);
  const purge=hazards.find(x=>x.key.endsWith('psycho_accumulation'));
  assert.ok(Math.abs(purge.min-(-30))<1e-9);
@@ -444,4 +444,9 @@ test('artifact level 15 uses the exact Cycle EXBO variant values instead of gene
  assert.ok(Math.abs(biological.min-(-185.64))<1e-9);
  assert.ok(Math.abs(biological.max-(-157.794))<1e-9);
  assert.equal(C.artifactProperties({...base,_artifactVariants:{}}),null);
+});
+
+test('missing container properties use defaults while explicit zero remains zero',()=>{
+ const empty=C.containerProperties({infoBlocks:[]});
+ assert.deepEqual(empty,{capacity:0,effectiveness:100,innerProtection:0});
 });
