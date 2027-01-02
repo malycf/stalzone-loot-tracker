@@ -374,7 +374,8 @@ test('harmful contamination ranges are preserved and are not scaled by artifact 
   {type:'range',name:tr('stalker.artefact_properties.factor.radiation_accumulation','Radiation'),min:10,max:20,formatted:{nameColor:'C15252',valueColor:'C15252'}}
  ]}]});
  const low=C.contaminationTotals([artifact(90,0)],0)[0];
- const high=C.contaminationTotals([artifact(100,15)],80)[0];
+ const highArtifact=artifact(100,15);highArtifact._artifactVariants={15:{infoBlocks:highArtifact.infoBlocks}};
+ const high=C.contaminationTotals([highArtifact],80)[0];
  assert.deepEqual({min:low.min,max:low.max},{min:10,max:20});
  assert.deepEqual({min:high.min,max:high.max},{min:10,max:20});
  assert.ok(Math.abs(high.afterInnerProtection.min-2)<1e-9);
