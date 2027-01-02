@@ -379,3 +379,21 @@ test('harmful contamination ranges are preserved and are not scaled by artifact 
  assert.ok(Math.abs(high.afterInnerProtection.min-2)<1e-9);
  assert.ok(Math.abs(high.afterInnerProtection.max-4)<1e-9);
 });
+
+test('armor variants select the final absolute Bullet resistance and ignore the yellow bonus delta',()=>{
+ const item={infoBlocks:[{elements:[
+  {type:'numeric',name:tr('stalker.artefact_properties.factor.bullet_dmg_factor','Bullet resistance'),value:335.58,formatted:{nameColor:'838383',valueColor:'EEEEEE'}},
+  {type:'numeric',name:tr('stalker.artefact_properties.factor.bullet_dmg_factor','Bullet resistance'),value:100.58,formatted:{nameColor:'F1AA21',valueColor:'F1AA21'}}
+ ]}]};
+ assert.equal(C.armorBulletResistance(item),335.58);
+});
+test('armor variants without a final absolute Bullet resistance return null rather than guessing',()=>{
+ const item={infoBlocks:[{elements:[{type:'numeric',name:tr('stalker.artefact_properties.factor.bullet_dmg_factor','Bullet resistance'),value:100.58,formatted:{nameColor:'F1AA21',valueColor:'F1AA21'}}]}]};
+ assert.equal(C.armorBulletResistance(item),null);
+});
+test('armor upgrade source is pinned to a reviewed EXBO commit and does not call GitHub main',()=>{
+ const fs=require('node:fs');const ui=fs.readFileSync('build-calculator.js','utf8');
+ assert.match(ui,/const DB_VERSION='516f784d1ddc3e69b3d7311424383a32751b914d'/);
+ assert.doesNotMatch(ui,/commits\\/main/);
+ assert.match(ui,/item\\._armorBulletVariants=Object\\.fromEntries\\(entries\\)/);
+});
