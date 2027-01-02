@@ -119,9 +119,10 @@ test('harmful quality resets at each EXBO rarity boundary and does not scale wit
  assert.equal(C.qualityTierPosition(160.1).fraction,0);
  assert.equal(C.qualityTierPosition(175).fraction,1);
 });
-test('neutral EXBO properties are not assigned an invented quality multiplier',()=>{
+test('neutral EXBO properties remain visible at their source value without invented multipliers',()=>{
  const row={key:'stalker.artefact_properties.factor.bullet_dmg_factor',color:'838383',type:'numeric',value:190};
- assert.equal(C.calculateArtifactStat(row,150,15,120),null);
+ assert.deepEqual(C.calculateArtifactRange(row,150,15,120),{min:190,max:190});
+ assert.equal(C.calculateArtifactStat(row,150,15,120),190);
 });
 test('inner protection reduces positive non-frost accumulation but never frost',()=>{
  const hazards=C.contaminationTotals([artifact()],50);
