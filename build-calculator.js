@@ -41,11 +41,11 @@ function getCapacity(item){return Number(getValue(item,'backpack.info.size'))||0
 function slotCount(){return Math.min(10,Math.max(getCapacity(state.items.container),state.items.artifacts.length))}
 function artifactQualityColor(value){return [...qualityTiers].reverse().find(tier=>Number(value)>=tier.min)?.color||'white'}
 function selectedCard(item,label,kind,index){if(!item)return '<div class="selected-card"><div class="selected-placeholder">'+label+' · Nie wybrano</div><span></span></div>';const image=itemImage(item),rank=rankInfo(item),qualityClass=kind==='artifact'?' artifact-quality-'+artifactQualityColor(item._quality):'';const levelText=kind==='artifact'?' · Jakość '+formatQuality(item._quality)+'% · Poziom +'+item._level:kind==='armor'?' · Poziom +'+(item._level??0):'';return '<div class="selected-card '+rank.className+qualityClass+'">'+(image?'<img src="'+escapeHtml(image)+'" alt="" onerror="this.remove()">':'<div class="item-art"></div>')+'<div><strong>'+escapeHtml(en(item.name))+'</strong><small>'+label+(rank.label?' · '+rank.label:'')+levelText+'</small></div><button data-clear="'+kind+'"'+(index!==undefined?' data-index="'+index+'"':'')+'>Usuń</button></div>'}
-function calculateArtifactRow(row,artifact){const effectiveness=state.items.container?Core.containerProperties(state.items.container).effectiveness:100;return Core.calculateArtifactRange(row,artifact._quality,artifact._level,effectiveness)}
+function calculateArtifactRow(row,artifact){const effectiveness=state.items.container?Core.containerProperties(state.items.container).effectiveness:100;const rows=Core.artifactProperties(artifact);const source=rows?.find(candidate=>candidate.key===row.key);return source?Core.calculateArtifactRange(source,artifact._quality,artifact._level,effectiveness):null}
 
 function renderCalculatedStats(){
  const chosen=[state.items.armor,state.items.container,...state.items.artifacts,...state.items.supplies].filter(Boolean);
- const summary=chosen.flatMap(item=>statRows(item).map(row=>({itemObject:item,item:en(item.name),...row})));
+ const summary=chosen.flatMap(item=>(state.items.artifacts.includes(item)?(Core.artifactProperties(item)||[]):statRows(item)).map(row=>({itemObject:item,item:en(item.name),...row})));
  $('#stats').innerHTML=summary.length?summary.map(row=>{const artifact=state.items.artifacts.includes(row.itemObject)?row.itemObject:null;const calculated=artifact?calculateArtifactRow(row,artifact):null;const armorLevel=row.itemObject===state.items.armor?(row.itemObject._level??0):0;const armorBullet=row.itemObject===state.items.armor&&row.key==='stalker.artefact_properties.factor.bullet_dmg_factor'&&armorLevel>0?row.itemObject._armorBulletVariants?.[armorLevel]:null;const shown=row.itemObject===state.items.armor&&row.key==='stalker.artefact_properties.factor.bullet_dmg_factor'&&armorLevel>0?(typeof armorBullet==='number'?formatNumber(armorBullet):'Brak danych EXBO'):(calculated===null?(row.itemObject===state.items.container?formatContainerValue(row):row.formatted):(row.type==='range'?formatRange(calculated.min,calculated.max):((calculated.max>=0?'+':'')+formatNumber(calculated.max))));return '<div class="stat"><span>'+escapeHtml(row.label)+' · '+escapeHtml(row.item)+(calculated===null&&artifact?' · zakres źródłowy':'')+'</span><b>'+escapeHtml(shown)+'</b></div>'}).join(''):'<div class="empty">Wybierz przedmioty, aby zobaczyć ich parametry.</div>';
 }
 function renderDetails(){
@@ -86,12 +86,11 @@ function renderTotals(){
   }
  }
  for(const artifact of state.items.artifacts){
-  for(const row of statRows(artifact)){
+  for(const row of (Core.artifactProperties(artifact)||[])){
    if(!row.property||Core.isContamination(row.key))continue;
    const calculated=calculateArtifactRow(row,artifact);
-   const min=calculated?.min??(typeof row.min==='number'?row.min:row.value);
-   const max=calculated?.max??(typeof row.max==='number'?row.max:row.value);
-   addStat(row,min,max,colorStatus(row));
+   if(!calculated)continue;
+   addStat(row,calculated.min,calculated.max,colorStatus(row));
   }
  }
  if(container){
