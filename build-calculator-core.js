@@ -21,7 +21,7 @@ function readProperties(item){
 function isBeneficial(row){return /^53C/i.test(row.color)}
 function isHarmful(row){return /^(C1|D[0-9A-F])/i.test(String(row?.color||''))}
 function isContamination(key){return /(radiation|thermal|biological|psycho|frost)_accumulation$/.test(key||'')}
-function finiteOr(value,fallback){const number=Number(value);return Number.isFinite(number)?number:fallback;}
+function finiteOr(value,fallback){if(value===null||value===undefined||value==='')return fallback;const number=Number(value);return Number.isFinite(number)?number:fallback;}
 function qualityTierPosition(quality){
  const q=Math.min(175,Math.max(90,Number(quality)||90));
  if(q<=100)return {tier:0,fraction:(q-85)/15};
