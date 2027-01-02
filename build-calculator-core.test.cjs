@@ -281,14 +281,14 @@ test('Final Stats keep threshold-crossing ranges neutral and non-contamination c
  assert.equal(rows.find(x=>x.key.endsWith('stamina_bonus')).status,'beneficial');
 });
 
-test('Build Lab pins all item requests to one verified EXBO commit per session',()=>{
+test('Build Lab pins all item requests to the reviewed EXBO commit without a runtime GitHub API dependency',()=>{
  const fs=require('node:fs');
  const ui=fs.readFileSync('build-calculator.js','utf8');
  const html=fs.readFileSync('build-calculator.html','utf8');
- assert.ok(ui.includes("https://api.github.com/repos/EXBO-Studio/stalzone-database/commits/main"));
+ assert.ok(ui.includes("const DB_VERSION='516f784d1ddc3e69b3d7311424383a32751b914d'"));
  assert.ok(ui.includes("DB='https://raw.githubusercontent.com/EXBO-Studio/stalzone-database/'+DB_VERSION+'/global'"));
- assert.ok(ui.includes("Nie można potwierdzić aktualnej wersji bazy EXBO"));
- assert.ok(ui.includes("loadDatabaseVersion().then(loadListing)"));
+ assert.ok(!ui.includes('commits/main'));
+ assert.ok(ui.includes('loadDatabaseVersion();loadListing().catch'));
  assert.ok(html.includes('id="dbVersion"'));
 });
 
