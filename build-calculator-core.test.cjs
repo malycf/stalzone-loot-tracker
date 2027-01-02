@@ -437,8 +437,8 @@ test('artifact level 15 uses the exact Cycle EXBO variant values instead of gene
  assert.equal(rows[0].min,17.017);
  assert.equal(rows[0].max,20.019999);
  const totals=C.sumArtifactStats([base],97);
- assert.ok(Math.abs(totals[0].min-28.882895)<1e-5);
- assert.ok(Math.abs(totals[0].max-33.9849)<1e-5);
+ assert.ok(Math.abs(totals[0].min-28.8863575)<1e-8);
+ assert.ok(Math.abs(totals[0].max-33.9839483025)<1e-8);
  const hazards=C.contaminationTotals([base],60);
  const biological=hazards.find(row=>row.key.endsWith('biological_accumulation'));
  assert.ok(Math.abs(biological.min-(-185.64))<1e-9);
