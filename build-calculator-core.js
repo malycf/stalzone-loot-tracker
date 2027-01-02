@@ -60,7 +60,7 @@ function calculateArtifactRange(row,quality=175,level=0,effectiveness=100){
   const value=base*multiplier;
   return {min:value,max:value};
  }
- return null;
+ return {min,max};
 }
 function calculateArtifactStat(row,quality=175,level=0,effectiveness=100){
  const range=calculateArtifactRange(row,quality,level,effectiveness);
