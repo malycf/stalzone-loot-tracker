@@ -397,3 +397,27 @@ test('armor upgrade source is pinned to a reviewed EXBO commit and does not call
  assert.ok(!ui.includes('commits/main'));
  assert.ok(ui.includes('item._armorBulletVariants=Object.fromEntries(entries)'));
 });
+
+
+test('container and artifact effectiveness preserve an explicit zero instead of defaulting to 100',()=>{
+ const item={infoBlocks:[{elements:[
+  {type:'numeric',name:tr('stalker.tooltip.backpack.info.size','Capacity'),value:0},
+  {type:'numeric',name:tr('stalker.tooltip.backpack.stat_name.effectiveness','Effectiveness'),value:0},
+  {type:'numeric',name:tr('stalker.tooltip.backpack.stat_name.inner_protection','Inner protection'),value:0}
+ ]}]};
+ assert.deepEqual(C.containerProperties(item),{capacity:0,effectiveness:0,innerProtection:0});
+ const row={key:'stalker.artefact_properties.factor.stamina_bonus',color:'53C353',type:'numeric',value:10};
+ assert.equal(C.calculateArtifactStat(row,100,0,0),0);
+});
+
+test('container-specific passive stats remain sourced as their own official numeric properties',()=>{
+ const item={infoBlocks:[{elements:[
+  {type:'numeric',name:tr('stalker.artefact_properties.factor.speed_modifier','Movement speed'),value:5.7,formatted:{nameColor:'53C353',valueColor:'53C353'}},
+  {type:'numeric',name:tr('stalker.artefact_properties.factor.max_weight_bonus','Carry weight'),value:37,formatted:{nameColor:'53C353',valueColor:'53C353'}},
+  {type:'numeric',name:tr('stalker.artefact_properties.factor.biological_accumulation','Biological infection'),value:-32.4,formatted:{nameColor:'53C353',valueColor:'53C353'}}
+ ]}]};
+ const rows=C.readProperties(item);
+ assert.deepEqual(rows.map(row=>[row.label,row.value,row.color]),[
+  ['Movement speed',5.7,'53C353'],['Carry weight',37,'53C353'],['Biological infection',-32.4,'53C353']
+ ]);
+});
