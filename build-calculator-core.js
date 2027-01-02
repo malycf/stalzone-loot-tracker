@@ -20,7 +20,7 @@ function readProperties(item){
 }
 function isBeneficial(row){return /^53C/i.test(row.color)}
 function isHarmful(row){return /^(C1|D[0-9A-F])/i.test(String(row?.color||''))}
-function isContamination(key){return /(radiation|thermal|biological|psycho|frost)_accumulation$/.test(key||'')}
+function isContamination(key){return /(radiation|thermal|biological|psycho|frost)_accumulation$/.test(key||'')}\nfunction finiteOr(value,fallback){const number=Number(value);return Number.isFinite(number)?number:fallback;}
 function qualityTierPosition(quality){
  const q=Math.min(175,Math.max(90,Number(quality)||90));
  if(q<=100)return {tier:0,fraction:(q-85)/15};
@@ -35,7 +35,7 @@ function artifactMultiplier(row,quality=175,level=0,effectiveness=100){
  const q=Math.min(175,Math.max(90,Number(quality)||90))/100;
  const l=Math.min(15,Math.max(0,Number(level)||0));
  const levelMultiplier=1+0.3*l/15;
- const effectMultiplier=isContamination(row.key)?1:(Number(effectiveness)||100)/100;
+ const effectMultiplier=isContamination(row.key)?1:finiteOr(effectiveness,100)/100;
  return q*levelMultiplier*effectMultiplier;
 }
 function calculateArtifactRange(row,quality=175,level=0,effectiveness=100){
@@ -51,7 +51,7 @@ function calculateArtifactRange(row,quality=175,level=0,effectiveness=100){
   const lessHarmful=min<0?max:min;
   const moreHarmful=min<0?min:max;
   const base=moreHarmful+(lessHarmful-moreHarmful)*fraction;
-  const multiplier=(Number(effectiveness)||100)/100;
+  const multiplier=finiteOr(effectiveness,100)/100;
   const value=base*multiplier;
   return {min:value,max:value};
  }
@@ -64,7 +64,7 @@ function calculateArtifactStat(row,quality=175,level=0,effectiveness=100){
 function containerProperties(item){
  const rows=readProperties(item);
  const value=(needle)=>rows.find(row=>row.key.includes(needle))?.value??null;
- return {capacity:Number(value('backpack.info.size'))||0,effectiveness:Number(value('effectiveness'))||100,innerProtection:Number(value('inner_protection'))||0};
+ return {capacity:finiteOr(value('backpack.info.size'),0),effectiveness:finiteOr(value('effectiveness'),100),innerProtection:finiteOr(value('inner_protection'),0)};
 }
 function sumRawStats(items){const totals={};for(const item of items||[]){for(const row of readProperties(item)){if(!row.property||typeof row.value!=='number')continue;totals[row.key]??={key:row.key,label:row.label,value:0};totals[row.key].value+=row.value}}return Object.values(totals)}
 function sumArtifactStats(artifacts,effectiveness=100){
